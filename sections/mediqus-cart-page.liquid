@@ -17,19 +17,32 @@
     {%- else -%}
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-8 border border-ink divide-y divide-hairline bg-parchment">
+          {%- assign seen_vids = '' -%}
           {%- for item in cart.items -%}
-            <div class="p-5 flex items-center justify-between gap-4">
-              <div class="flex items-center gap-4 min-w-0">
-                {%- if item.image -%}
-                  <img src="{{ item.image | image_url: width: 200 }}" width="80" height="80" alt="{{ item.title | escape }}" class="w-16 h-16 border border-hairline object-cover shrink-0">
+            {%- assign vid_token = ',' | append: item.variant_id | append: ',' -%}
+            {%- unless seen_vids contains vid_token -%}
+              {%- assign seen_vids = seen_vids | append: vid_token -%}
+              {%- assign grp_qty = 0 -%}
+              {%- assign grp_price = 0 -%}
+              {%- for sub in cart.items -%}
+                {%- if sub.variant_id == item.variant_id -%}
+                  {%- assign grp_qty = grp_qty | plus: sub.quantity -%}
+                  {%- assign grp_price = grp_price | plus: sub.final_line_price -%}
                 {%- endif -%}
-                <div class="min-w-0">
-                  <div class="font-semibold text-sm truncate">{{ item.product.title }}</div>
-                  <div class="font-mono text-xs text-graphite">{{ item.variant.title }} · Qty {{ item.quantity }}</div>
+              {%- endfor -%}
+              <div class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  {%- if item.image -%}
+                    <img src="{{ item.image | image_url: width: 200 }}" width="80" height="80" alt="{{ item.title | escape }}" class="w-16 h-16 border border-hairline object-cover shrink-0">
+                  {%- endif -%}
+                  <div class="min-w-0">
+                    <div class="font-semibold text-sm truncate">{{ item.product.title }}</div>
+                    <div class="font-mono text-xs text-graphite">{{ item.variant.title }} · Qty {{ grp_qty }}</div>
+                  </div>
                 </div>
+                <div class="font-mono text-sm font-semibold shrink-0">{{ grp_price | money_without_trailing_zeros }}</div>
               </div>
-              <div class="font-mono text-sm font-semibold shrink-0">{{ item.final_line_price | money_without_trailing_zeros }}</div>
-            </div>
+            {%- endunless -%}
           {%- endfor -%}
         </div>
         <div class="lg:col-span-4 border border-ink bg-linen p-6 flex flex-col justify-between">

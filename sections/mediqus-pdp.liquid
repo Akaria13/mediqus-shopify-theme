@@ -1,37 +1,43 @@
 {%- assign p_var = product.selected_or_first_available_variant -%}
 {%- assign is_sun = false -%}
 {%- if product.handle == 'daily-shield' -%}{%- assign is_sun = true -%}{%- endif -%}
+{%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
 
 {%- if is_sun -%}
+  {%- assign other_prod = all_products['balancing-cleanser'] -%}
   {%- assign other_short = 'Balancing Cleanser' -%}
   {%- assign other_format = '150 ml' -%}
-  {%- assign other_addon = '₹800' -%}
-  {%- assign other_reg = '₹999' -%}
   {%- assign other_thumb = '02-balancing-cleanser-bag-200x200.webp' | asset_url -%}
   {%- assign step_tag = '01 · SHIELD & PROTECT' -%}
   {%- assign short_name = 'Daily Shield' -%}
   {%- assign sub_format = 'SPF 50+ PA++++ · 50 ml Airless Pump' -%}
   {%- assign proof_line = '✓ In-Vivo ISO Tested' -%}
   {%- assign daily_line = '~45–60 days (~₹22/day)' -%}
-  {%- assign save_pct = '13% OFF' -%}
   {%- assign fig1_cap = '50 ml airless pump · >98% formula evacuation · protects photostable UV filters from air' -%}
   {%- assign fig2_cap = '45-sec breathable dry-down · zero silicones · layers without pilling' -%}
   {%- assign fig3_cap = 'Unretouched real-skin proof · invisible satin-matte across Fitzpatrick III–V in 38°C+ heat' -%}
 {%- else -%}
+  {%- assign other_prod = all_products['daily-shield'] -%}
   {%- assign other_short = 'Daily Shield' -%}
   {%- assign other_format = '50 ml' -%}
-  {%- assign other_addon = '₹1,100' -%}
-  {%- assign other_reg = '₹1,299' -%}
   {%- assign other_thumb = '01-daily-shield-bag-200x200.webp' | asset_url -%}
   {%- assign step_tag = '02 · WASH & RESET' -%}
   {%- assign short_name = 'Balancing Cleanser' -%}
   {%- assign sub_format = 'pH 5.5 Gel Cleanser · 150 ml Pump' -%}
   {%- assign proof_line = '✓ Derm-Tested · pH 5.5' -%}
   {%- assign daily_line = '~60–75 days (~₹15/day)' -%}
-  {%- assign save_pct = '17% OFF' -%}
   {%- assign fig1_cap = '150 ml apothecary pump · calibrated 1–2 pump dosage · shatter-safe transit packaging' -%}
   {%- assign fig2_cap = 'Crystal-clear aqueous gel · cushioned micro-lather · zero sulfate stripping' -%}
   {%- assign fig3_cap = 'Unretouched real-skin proof · calm, balanced post-rinse comfort without rebound oil' -%}
+{%- endif -%}
+
+{%- assign other_var = other_prod.selected_or_first_available_variant -%}
+{%- assign other_addon_paise = other_var.price | minus: duo_disc_paise -%}
+{%- assign duo_total_paise = p_var.price | plus: other_var.price | minus: duo_disc_paise -%}
+{%- assign save_pct_num = 0 -%}
+{%- if p_var.compare_at_price > p_var.price -%}
+  {%- assign save_amt_paise = p_var.compare_at_price | minus: p_var.price -%}
+  {%- assign save_pct_num = save_amt_paise | times: 100 | divided_by: p_var.compare_at_price -%}
 {%- endif -%}
 
 {%- assign img_vessel = product.images[0] -%}
@@ -75,12 +81,12 @@
             </div>
             <div class="hidden w-full h-full flex items-center justify-center overflow-hidden" data-pdp-slide="1">
               {%- if img_texture -%}
-                <img src="{{ img_texture | image_url: width: 1000 }}" srcset="{{ img_texture | image_url: width: 640 }} 640w, {{ img_texture | image_url: width: 1000 }} 1000w" sizes="92vw" width="1120" height="836" alt="{{ img_texture.alt | default: product.title | escape }}" loading="eager" class="w-full h-full object-cover">
+                <img src="{{ img_texture | image_url: width: 1120 }}" srcset="{{ img_texture | image_url: width: 640 }} 640w, {{ img_texture | image_url: width: 1120 }} 1120w" sizes="(min-width: 1024px) 25vw, 92vw" width="1120" height="836" alt="{{ img_texture.alt | default: product.title | escape }}" loading="lazy" decoding="async" class="w-full h-full object-cover">
               {%- endif -%}
             </div>
             <div class="hidden w-full h-full flex items-center justify-center overflow-hidden" data-pdp-slide="2">
               {%- if img_skin -%}
-                <img src="{{ img_skin | image_url: width: 1000 }}" srcset="{{ img_skin | image_url: width: 640 }} 640w, {{ img_skin | image_url: width: 1000 }} 1000w" sizes="92vw" width="1120" height="836" alt="{{ img_skin.alt | default: product.title | escape }}" loading="eager" class="w-full h-full object-cover">
+                <img src="{{ img_skin | image_url: width: 1120 }}" srcset="{{ img_skin | image_url: width: 640 }} 640w, {{ img_skin | image_url: width: 1120 }} 1120w" sizes="(min-width: 1024px) 25vw, 92vw" width="1120" height="836" alt="{{ img_skin.alt | default: product.title | escape }}" loading="lazy" decoding="async" class="w-full h-full object-cover">
               {%- endif -%}
             </div>
             <div class="hidden w-full h-full px-10 flex items-center justify-center overflow-hidden" data-pdp-slide="3">
@@ -183,7 +189,9 @@
           {%- if p_var.compare_at_price > p_var.price -%}
             <span class="text-sm text-graphite line-through">{{ p_var.compare_at_price | money_without_trailing_zeros }}</span>
           {%- endif -%}
-          <span class="text-[11px] px-2 py-0.5 bg-ink text-parchment font-semibold tracking-wider">{{ save_pct }}</span>
+          {%- if save_pct_num > 0 -%}
+            <span class="text-[11px] px-2 py-0.5 bg-ink text-parchment font-semibold tracking-wider">{{ save_pct_num }}% OFF</span>
+          {%- endif -%}
         </div>
         <div class="text-[11px] text-graphite mt-1">
           Incl. taxes · {{ daily_line }}
@@ -219,28 +227,42 @@
         </p>
       </form>
 
-      <!-- Daily Duo Cross-Sell -->
+      <!-- Daily Duo Cross-Sell (OOS-Aware) -->
       <div class="pt-4 border-t border-hairline">
-        <div class="border border-ink bg-linen p-4">
-          <div class="flex items-center justify-between font-mono text-xs tracking-[0.12em] mb-1">
-            <span class="text-amberpharma font-semibold">COMPLETE YOUR ROUTINE · SAVE ₹{{ settings.duo_discount_inr | default: 199 }} EXTRA</span>
-            <span class="text-olive font-semibold">₹2,099</span>
-          </div>
-          <div class="flex items-center gap-3.5 my-2.5">
-            <div class="w-14 h-14 bg-parchment border border-hairline shrink-0 flex items-center justify-center overflow-hidden">
-              <img src="{{ other_thumb }}" width="200" height="200" alt="MEDIQUS {{ other_short }}" loading="lazy" class="w-full h-full object-cover">
+        {%- if product.available and other_prod.available -%}
+          <div class="border border-ink bg-linen p-4">
+            <div class="flex items-center justify-between font-mono text-xs tracking-[0.12em] mb-1">
+              <span class="text-amberpharma font-semibold">COMPLETE YOUR ROUTINE · SAVE ₹{{ settings.duo_discount_inr | default: 199 }} EXTRA</span>
+              <span class="text-olive font-semibold">{{ duo_total_paise | money_without_trailing_zeros }}</span>
             </div>
-            <div>
-              <div class="text-sm font-semibold text-ink">Pair with {{ other_short }} ({{ other_format }})</div>
-              <p class="text-xs text-graphite mt-1 mb-3.5 leading-relaxed">
-                Add {{ other_short }} for <strong class="text-ink">{{ other_addon }}</strong> (instead of {{ other_reg }}). Unlocks The Daily Duo + automatic checkout savings.
-              </p>
+            <div class="flex items-center gap-3.5 my-2.5">
+              <div class="w-14 h-14 bg-parchment border border-hairline shrink-0 flex items-center justify-center overflow-hidden">
+                <img src="{{ other_thumb }}" width="200" height="200" alt="MEDIQUS {{ other_short }}" loading="lazy" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-ink">Pair with {{ other_short }} ({{ other_format }})</div>
+                <p class="text-xs text-graphite mt-1 mb-3.5 leading-relaxed">
+                  Add {{ other_short }} for <strong class="text-ink">{{ other_addon_paise | money_without_trailing_zeros }}</strong> (instead of {{ other_var.price | money_without_trailing_zeros }}). Unlocks The Daily Duo + automatic checkout savings.
+                </p>
+              </div>
             </div>
+            <button type="button" onclick="mqAddDailyDuo(this)" class="w-full btn-checkout py-3 text-xs font-semibold">
+              + COMPLETE THE DAILY DUO — {{ duo_total_paise | money_without_trailing_zeros }} TOTAL
+            </button>
           </div>
-          <button type="button" onclick="mqAddDailyDuo(this)" class="w-full btn-checkout py-3 text-xs font-semibold">
-            + COMPLETE THE DAILY DUO — ₹2,099 TOTAL
-          </button>
-        </div>
+        {%- elsif product.available and other_prod.available == false -%}
+          <div class="border border-ink bg-linen p-4">
+            <div class="text-sm font-semibold mb-1">{{ other_short }} is currently sold out</div>
+            <p class="text-xs text-graphite mb-3.5 leading-relaxed">The Daily Duo is paused while {{ other_short }} restocks. Leave your number to get notified as soon as it returns.</p>
+            <button type="button" onclick="mqOpenWaitlist('{{ other_prod.handle }}')" class="w-full btn-secondary py-3 text-xs font-semibold">NOTIFY ME WHEN {{ other_short | upcase }} RETURNS</button>
+          </div>
+        {%- elsif product.available == false and other_prod.available -%}
+          <div class="border border-ink bg-linen p-4">
+            <div class="text-sm font-semibold mb-1">{{ other_short }} is available now</div>
+            <p class="text-xs text-graphite mb-3.5 leading-relaxed">{{ short_name }} is sold out, so the Daily Duo is paused. Start with {{ other_short }} today.</p>
+            <button type="button" onclick="mqAddToCart({{ other_var.id }}, 1, this)" class="w-full btn-secondary py-3 text-xs font-semibold">SHOP {{ other_short | upcase }} — {{ other_var.price | money_without_trailing_zeros }}</button>
+          </div>
+        {%- endif -%}
       </div>
     </div>
   </div>

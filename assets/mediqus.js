@@ -10,6 +10,9 @@
   let toastTimer = null;
   let lastRemoved = null;
   let returnFocusEl = null;
+  let isSyncing = false;
+  let syncingVariantId = null;
+  let cartQueue = Promise.resolve();
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -37,6 +40,18 @@
     return /^[6-9][0-9]{9}$/.test(d) ? d : '';
   }
 
+  function trapFocus(container, e) {
+    if (e.key !== 'Tab' || !container) return;
+    const focusables = Array.from(
+      container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) { return el.offsetParent !== null; });
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
   document.addEventListener('input', function (e) {
     const t = e.target;
     if (!t || !t.getAttribute) return;
@@ -44,6 +59,40 @@
     if (kind === 'phone') t.value = fmtPhone(t.value);
     else if (kind === 'pin') t.value = t.value.replace(/\D/g, '').slice(0, 6);
   });
+
+  /* Group Shopify cart lines by variant_id so BXGY discount splits render as 1 consolidated SKU row */
+  function groupCartItems(items) {
+    const map = new Map();
+    (items || []).forEach(function (item) {
+      const vid = Number(item.variant_id);
+      if (!map.has(vid)) {
+        map.set(vid, {
+          variant_id: vid,
+          handle: item.handle,
+          product_title: item.product_title,
+          variant_title: item.variant_title,
+          image: item.image,
+          quantity: 0,
+          original_line_price: 0,
+          final_line_price: 0,
+          lines: []
+        });
+      }
+      const g = map.get(vid);
+      g.quantity += Number(item.quantity || 0);
+      g.original_line_price += Number(item.original_line_price || 0);
+      g.final_line_price += Number(item.final_line_price || 0);
+      g.lines.push({ key: item.key, quantity: Number(item.quantity || 0) });
+    });
+    return Array.from(map.values());
+  }
+
+  function getVariantQty(variantId) {
+    const vid = Number(variantId);
+    return (cartState.items || []).reduce(function (sum, item) {
+      return Number(item.variant_id) === vid ? sum + Number(item.quantity || 0) : sum;
+    }, 0);
+  }
 
   function updateBadges() {
     const count = cartState.item_count || 0;
@@ -71,6 +120,11 @@
     return cartState;
   }
 
+  function enqueueCartOp(fn) {
+    cartQueue = cartQueue.then(fn, fn);
+    return cartQueue;
+  }
+
   function renderDrawer() {
     const titleEl = document.getElementById('drawer-title');
     const badgeEl = document.getElementById('drawer-step-badge');
@@ -79,77 +133,83 @@
     if (!titleEl || !contentEl || !footerEl) return;
 
     const count = cartState.item_count || 0;
+    const sunProd = BOOT.products && BOOT.products.sunscreen ? BOOT.products.sunscreen : {};
+    const clnProd = BOOT.products && BOOT.products.cleanser ? BOOT.products.cleanser : {};
+    const duoPricePaise = Math.max(0, (sunProd.pricePaise || 129900) + (clnProd.pricePaise || 99900) - DUO_DISC * 100);
+
     titleEl.textContent = 'APOTHECARY BAG [' + count + ']';
-    if (badgeEl) badgeEl.textContent = count > 0 ? 'READY FOR CHECKOUT' : 'EMPTY';
+    if (badgeEl) badgeEl.textContent = isSyncing ? 'SYNCING...' : (count > 0 ? 'READY FOR CHECKOUT' : 'EMPTY');
 
     if (count === 0) {
       contentEl.innerHTML =
         '<div class="min-h-full flex flex-col"><div class="p-8 text-center flex flex-col items-center justify-center flex-1">' +
         '<div class="font-mono text-xs tracking-widest text-graphite mb-3">YOUR APOTHECARY BAG IS EMPTY</div>' +
         '<p class="font-serif text-3xl mb-6">Begin with The Essential Two.</p>' +
-        '<button type="button" onclick="mqAddDailyDuo(this)" class="btn-primary px-6 py-4 text-xs font-semibold mb-3 w-full">ADD THE DAILY DUO — ₹2,099</button>' +
-        '<button type="button" onclick="mqCloseCart()" class="btn-secondary px-6 py-3 text-xs w-full">CONTINUE EXPLORING</button>' +
+        '<button type="button" data-cart-action="add-duo" class="btn-primary px-6 py-4 text-xs font-semibold mb-3 w-full">ADD THE DAILY DUO — ' + fmtINR(duoPricePaise) + '</button>' +
+        '<button type="button" data-cart-action="close" class="btn-secondary px-6 py-3 text-xs w-full">CONTINUE EXPLORING</button>' +
         '</div></div>';
-      footerEl.innerHTML = '';
+      footerEl.innerHTML = isSyncing ? '<div class="sync-bar" aria-hidden="true"></div>' : '';
       return;
     }
 
-    const items = cartState.items || [];
-    const sunProd = BOOT.products && BOOT.products.sunscreen ? BOOT.products.sunscreen : {};
-    const clnProd = BOOT.products && BOOT.products.cleanser ? BOOT.products.cleanser : {};
-    const hasSun = items.some(function (i) { return i.handle === 'daily-shield'; });
-    const hasCln = items.some(function (i) { return i.handle === 'balancing-cleanser'; });
+    const grouped = groupCartItems(cartState.items);
+    const hasSun = grouped.some(function (g) { return g.handle === 'daily-shield'; });
+    const hasCln = grouped.some(function (g) { return g.handle === 'balancing-cleanser'; });
+    const bothInStock = Boolean(sunProd.available && clnProd.available);
     const duoUnlocked = hasSun && hasCln;
 
     let upsellHTML = '';
-    if (hasSun && !hasCln && clnProd.variantId && clnProd.available) {
+    if (bothInStock && hasSun && !hasCln && clnProd.variantId) {
+      const addonPaise = Math.max(0, (clnProd.pricePaise || 99900) - DUO_DISC * 100);
       upsellHTML =
         '<div class="mx-5 mt-4 p-4 border border-ink bg-linen">' +
         '<div class="font-mono text-xs text-amberpharma font-semibold tracking-wider mb-1">GOES WELL WITH · SAVE EXTRA ₹' + DUO_DISC + '</div>' +
         '<div class="text-sm font-semibold">Add full-size Balancing Cleanser (150 ml)</div>' +
-        '<div class="text-xs text-graphite mt-1 mb-3">Unlocks Daily Duo pricing (₹2,099 total) automatically.</div>' +
-        '<button type="button" onclick="mqAddToCart(' + clnProd.variantId + ', 1, this)" class="w-full btn-primary py-2.5 text-xs font-semibold">+ ADD BALANCING CLEANSER — ₹800 (INSTEAD OF ₹999)</button>' +
+        '<div class="text-xs text-graphite mt-1 mb-3">Unlocks Daily Duo pricing (' + fmtINR(duoPricePaise) + ' total) automatically.</div>' +
+        '<button type="button" data-cart-action="add-sku" data-variant-id="' + clnProd.variantId + '" class="w-full btn-primary py-2.5 text-xs font-semibold">+ ADD BALANCING CLEANSER — ' + fmtINR(addonPaise) + ' (INSTEAD OF ' + fmtINR(clnProd.pricePaise) + ')</button>' +
         '</div>';
-    } else if (hasCln && !hasSun && sunProd.variantId && sunProd.available) {
+    } else if (bothInStock && hasCln && !hasSun && sunProd.variantId) {
+      const addonPaise = Math.max(0, (sunProd.pricePaise || 129900) - DUO_DISC * 100);
       upsellHTML =
         '<div class="mx-5 mt-4 p-4 border border-ink bg-linen">' +
         '<div class="font-mono text-xs text-amberpharma font-semibold tracking-wider mb-1">GOES WELL WITH · SAVE EXTRA ₹' + DUO_DISC + '</div>' +
         '<div class="text-sm font-semibold">Add full-size Daily Shield SPF 50+ (50 ml)</div>' +
-        '<div class="text-xs text-graphite mt-1 mb-3">Unlocks Daily Duo pricing (₹2,099 total) automatically.</div>' +
-        '<button type="button" onclick="mqAddToCart(' + sunProd.variantId + ', 1, this)" class="w-full btn-primary py-2.5 text-xs font-semibold">+ ADD DAILY SHIELD — ₹1,100 (INSTEAD OF ₹1,299)</button>' +
+        '<div class="text-xs text-graphite mt-1 mb-3">Unlocks Daily Duo pricing (' + fmtINR(duoPricePaise) + ' total) automatically.</div>' +
+        '<button type="button" data-cart-action="add-sku" data-variant-id="' + sunProd.variantId + '" class="w-full btn-primary py-2.5 text-xs font-semibold">+ ADD DAILY SHIELD — ' + fmtINR(addonPaise) + ' (INSTEAD OF ' + fmtINR(sunProd.pricePaise) + ')</button>' +
         '</div>';
     }
 
-    let itemsHTML = items.map(function (item) {
-      const isSun = item.handle === 'daily-shield';
+    const itemsHTML = grouped.map(function (group) {
+      const isSun = group.handle === 'daily-shield';
       const meta = isSun ? sunProd : clnProd;
-      const thumb = meta.thumb || item.image || '';
+      const thumb = meta.thumb || group.image || '';
       const stepTag = meta.stepTag || '';
-      const fmt = meta.format || (item.variant_title || '');
-      const atMax = item.quantity >= MAX_QTY;
+      const fmt = meta.format || (group.variant_title || '');
+      const atMax = group.quantity >= MAX_QTY;
+      const rowBusy = syncingVariantId === group.variant_id;
       return (
-        '<div class="p-5 flex gap-4">' +
+        '<div class="p-5 flex gap-4 transition-opacity duration-150 ' + (rowBusy ? 'opacity-60 pointer-events-none' : '') + '">' +
         '<div class="w-16 h-16 bg-linen border border-hairline flex items-center justify-center shrink-0 overflow-hidden">' +
-        (thumb ? '<img src="' + esc(thumb) + '" width="200" height="200" alt="' + esc(item.product_title) + '" class="w-full h-full object-cover">' : '') +
+        (thumb ? '<img src="' + esc(thumb) + '" width="200" height="200" alt="' + esc(group.product_title) + '" class="w-full h-full object-cover">' : '') +
         '</div>' +
         '<div class="flex-1 min-w-0">' +
         '<div class="flex justify-between items-start gap-2">' +
         '<div>' +
         (stepTag ? '<div class="font-mono text-xs text-amberpharma">' + esc(stepTag) + '</div>' : '') +
-        '<div class="text-sm font-semibold truncate">' + esc(item.product_title) + '</div>' +
+        '<div class="text-sm font-semibold truncate">' + esc(group.product_title) + '</div>' +
         '<div class="font-mono text-xs text-graphite">' + esc(fmt) + '</div>' +
         '</div>' +
-        '<button type="button" onclick="mqChangeLine(\'' + esc(item.key) + '\', 0, ' + item.variant_id + ', ' + item.quantity + ', \'' + esc(item.product_title) + '\')" class="font-mono text-xs text-graphite hover:text-ink underline inline-flex items-center justify-center min-h-[44px] min-w-[44px] -m-2">REMOVE</button>' +
+        '<button type="button" data-cart-action="remove" data-variant-id="' + group.variant_id + '" ' + (isSyncing ? 'disabled' : '') + ' class="font-mono text-xs text-graphite hover:text-ink underline inline-flex items-center justify-center min-h-[44px] min-w-[44px] -m-2">REMOVE</button>' +
         '</div>' +
         '<div class="flex items-center justify-between mt-3">' +
         '<div class="inline-flex items-center border border-ink font-mono text-xs">' +
-        '<button type="button" onclick="mqChangeLine(\'' + esc(item.key) + '\', ' + (item.quantity - 1) + ', ' + item.variant_id + ', ' + item.quantity + ', \'' + esc(item.product_title) + '\')" class="min-w-[44px] min-h-[44px] hover:bg-linen" aria-label="Decrease quantity">−</button>' +
-        '<span class="min-w-[2.4rem] min-h-[44px] inline-flex items-center justify-center border-x border-ink">' + item.quantity + '</span>' +
-        '<button type="button" ' + (atMax ? 'disabled' : '') + ' onclick="mqChangeLine(\'' + esc(item.key) + '\', ' + (item.quantity + 1) + ', ' + item.variant_id + ', ' + item.quantity + ', \'' + esc(item.product_title) + '\')" class="min-w-[44px] min-h-[44px] hover:bg-linen" aria-label="Increase quantity">+</button>' +
+        '<button type="button" data-cart-action="dec" data-variant-id="' + group.variant_id + '" ' + (isSyncing ? 'disabled' : '') + ' class="min-w-[44px] min-h-[44px] hover:bg-linen" aria-label="Decrease quantity">−</button>' +
+        '<span class="min-w-[2.4rem] min-h-[44px] inline-flex items-center justify-center border-x border-ink">' + (rowBusy ? '<span class="sync-dots">···</span>' : group.quantity) + '</span>' +
+        '<button type="button" data-cart-action="inc" data-variant-id="' + group.variant_id + '" ' + (isSyncing || atMax ? 'disabled' : '') + ' title="' + (atMax ? 'Maximum ' + MAX_QTY + ' units per product' : 'Increase quantity') + '" class="min-w-[44px] min-h-[44px] hover:bg-linen" aria-label="Increase quantity">+</button>' +
         '</div>' +
         '<div class="font-mono text-right">' +
-        (item.original_line_price > item.final_line_price ? '<span class="text-xs text-graphite line-through mr-1.5">' + fmtINR(item.original_line_price) + '</span>' : '') +
-        '<span class="text-xs font-semibold">' + fmtINR(item.final_line_price) + '</span>' +
+        (group.original_line_price > group.final_line_price ? '<span class="text-xs text-graphite line-through mr-1.5">' + fmtINR(group.original_line_price) + '</span>' : '') +
+        '<span class="text-xs font-semibold">' + fmtINR(group.final_line_price) + '</span>' +
         '</div></div></div></div>'
       );
     }).join('');
@@ -172,12 +232,13 @@
       '</div>';
 
     footerEl.innerHTML =
+      (isSyncing ? '<div class="sync-bar" aria-hidden="true"></div>' : '') +
       '<div class="flex items-center justify-between font-mono text-xs text-olive mb-1.5">' +
       '<span>[✓] FREE EXPRESS SHIPPING · 2–5 DAYS</span>' +
       (totalDiscount > 0 ? '<span>SAVING ' + fmtINR(totalDiscount) + '</span>' : '') +
       '</div>' +
-      '<div class="flex justify-between font-mono text-sm font-semibold mb-3"><span>TOTAL</span><span>' + fmtINR(cartState.total_price) + '</span></div>' +
-      '<a href="/checkout" class="w-full btn-checkout py-3.5 text-xs font-semibold text-center block">CHECKOUT →</a>' +
+      '<div class="flex justify-between font-mono text-sm font-semibold mb-3"><span>TOTAL</span><span>' + (isSyncing ? '<span class="sync-dots">···</span>' : fmtINR(cartState.total_price)) + '</span></div>' +
+      '<a href="/checkout" data-cart-action="checkout" class="w-full btn-checkout py-3.5 text-xs font-semibold text-center block ' + (isSyncing ? 'pointer-events-none opacity-60' : '') + '">' + (isSyncing ? 'UPDATING BAG...' : 'CHECKOUT →') + '</a>' +
       '<div class="mt-2.5 text-center font-mono text-[11px] text-graphite">Prepaid express checkout · Free launch shipping across India</div>';
   }
 
@@ -191,10 +252,13 @@
     drawer.classList.remove('translate-x-full');
     document.documentElement.classList.add('drawer-open');
     document.body.style.overflow = 'hidden';
-    renderDrawer();
-    await refreshCart();
+    isSyncing = true;
     renderDrawer();
     drawer.focus();
+    try { await refreshCart(); } finally {
+      isSyncing = false;
+      renderDrawer();
+    }
   };
 
   window.mqCloseCart = function () {
@@ -219,74 +283,154 @@
     return res.json();
   }
 
-  window.mqAddToCart = async function (variantId, qty, btn) {
-    if (!variantId) { window.mqShowToast('PRODUCT UNAVAILABLE'); return; }
+  window.mqAddToCart = function (variantId, qty, btn) {
+    const vid = Number(variantId);
+    if (!vid) { window.mqShowToast('PRODUCT UNAVAILABLE'); return; }
     const orig = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.innerHTML = 'ADDING...'; }
-    try {
-      await postCart((BOOT.routes && BOOT.routes.cartAdd ? BOOT.routes.cartAdd : '/cart/add') + '.js', {
-        items: [{ id: Number(variantId), quantity: qty || 1 }]
-      });
-      await refreshCart();
-      window.mqOpenCart();
-    } catch (e) {
-      window.mqShowToast('COULD NOT ADD TO BAG');
-    } finally {
-      if (btn) { btn.disabled = false; btn.innerHTML = orig; }
-    }
+    return enqueueCartOp(async function () {
+      try {
+        await refreshCart();
+        const curQty = getVariantQty(vid);
+        if (curQty >= MAX_QTY) {
+          window.mqShowToast('MAX ' + MAX_QTY + ' UNITS PER PRODUCT');
+          await window.mqOpenCart();
+          return;
+        }
+        const addQty = Math.min(qty || 1, MAX_QTY - curQty);
+        await postCart((BOOT.routes && BOOT.routes.cartAdd ? BOOT.routes.cartAdd : '/cart/add') + '.js', {
+          items: [{ id: vid, quantity: addQty }]
+        });
+        await refreshCart();
+        await window.mqOpenCart();
+      } catch (e) {
+        window.mqShowToast('COULD NOT ADD TO BAG');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+      }
+    });
   };
 
-  window.mqAddDailyDuo = async function (btn) {
+  window.mqAddDailyDuo = function (btn) {
     const sun = BOOT.products && BOOT.products.sunscreen;
     const cln = BOOT.products && BOOT.products.cleanser;
-    if (!sun || !cln || !sun.variantId || !cln.variantId) return;
+    if (!sun || !cln) return;
+    if (!sun.available && !cln.available) { window.mqOpenWaitlist('daily-duo'); return; }
+    if (!sun.available && cln.available) return window.mqAddToCart(cln.variantId, 1, btn);
+    if (!cln.available && sun.available) return window.mqAddToCart(sun.variantId, 1, btn);
+
     const orig = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.innerHTML = 'ADDING DUO...'; }
-    try {
-      await refreshCart();
-      const items = cartState.items || [];
-      const toAdd = [];
-      if (!items.some(function (i) { return i.variant_id === sun.variantId; })) toAdd.push({ id: sun.variantId, quantity: 1 });
-      if (!items.some(function (i) { return i.variant_id === cln.variantId; })) toAdd.push({ id: cln.variantId, quantity: 1 });
-      if (toAdd.length > 0) {
-        await postCart((BOOT.routes && BOOT.routes.cartAdd ? BOOT.routes.cartAdd : '/cart/add') + '.js', { items: toAdd });
+    return enqueueCartOp(async function () {
+      try {
         await refreshCart();
-      } else {
-        window.mqShowToast('THE DAILY DUO IS ALREADY IN YOUR BAG');
+        const toAdd = [];
+        if (getVariantQty(sun.variantId) === 0) toAdd.push({ id: sun.variantId, quantity: 1 });
+        if (getVariantQty(cln.variantId) === 0) toAdd.push({ id: cln.variantId, quantity: 1 });
+        if (toAdd.length > 0) {
+          await postCart((BOOT.routes && BOOT.routes.cartAdd ? BOOT.routes.cartAdd : '/cart/add') + '.js', { items: toAdd });
+          await refreshCart();
+        } else {
+          window.mqShowToast('THE DAILY DUO IS ALREADY IN YOUR BAG');
+        }
+        await window.mqOpenCart();
+      } catch (e) {
+        window.mqShowToast('COULD NOT ADD DAILY DUO');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = orig; }
       }
-      window.mqOpenCart();
-    } catch (e) {
-      window.mqShowToast('COULD NOT ADD DAILY DUO');
-    } finally {
-      if (btn) { btn.disabled = false; btn.innerHTML = orig; }
-    }
+    });
   };
 
-  window.mqChangeLine = async function (key, qty, variantId, prevQty, title) {
-    const clamped = Math.max(0, Math.min(MAX_QTY, qty));
-    try {
-      cartState = await postCart((BOOT.routes && BOOT.routes.cartChange ? BOOT.routes.cartChange : '/cart/change') + '.js', {
-        id: key,
-        quantity: clamped
-      });
-      updateBadges();
-      renderDrawer();
-      if (clamped === 0) {
-        lastRemoved = { variantId: variantId, qty: prevQty || 1, title: title || 'ITEM' };
-        window.mqShowToast('REMOVED ' + lastRemoved.title.toUpperCase(), {
-          actionLabel: '[UNDO]',
-          onAction: async function () {
-            if (!lastRemoved) return;
-            const r = lastRemoved;
-            lastRemoved = null;
-            await window.mqAddToCart(r.variantId, r.qty);
-          }
-        });
+  function stepSkuQty(variantId, delta) {
+    const vid = Number(variantId);
+    return enqueueCartOp(async function () {
+      const grouped = groupCartItems(cartState.items);
+      const group = grouped.find(function (g) { return g.variant_id === vid; });
+      if (!group) return;
+      if (delta > 0 && group.quantity >= MAX_QTY) {
+        window.mqShowToast('MAX ' + MAX_QTY + ' UNITS PER PRODUCT');
+        return;
       }
-    } catch (e) {
-      window.mqShowToast('COULD NOT UPDATE YOUR BAG');
+
+      isSyncing = true;
+      syncingVariantId = vid;
+      renderDrawer();
+
+      try {
+        if (group.quantity + delta <= 0) {
+          await removeSku(vid);
+          return;
+        }
+        const targetLine = delta < 0 ? group.lines[group.lines.length - 1] : group.lines[0];
+        cartState = await postCart((BOOT.routes && BOOT.routes.cartChange ? BOOT.routes.cartChange : '/cart/change') + '.js', {
+          id: targetLine.key,
+          quantity: Math.max(0, targetLine.quantity + delta)
+        });
+        updateBadges();
+      } catch (e) {
+        window.mqShowToast('COULD NOT UPDATE YOUR BAG');
+        await refreshCart();
+      } finally {
+        isSyncing = false;
+        syncingVariantId = null;
+        renderDrawer();
+      }
+    });
+  }
+
+  async function removeSku(vid) {
+    const grouped = groupCartItems(cartState.items);
+    const group = grouped.find(function (g) { return g.variant_id === vid; });
+    if (!group) return;
+    const updates = {};
+    group.lines.forEach(function (l) { updates[l.key] = 0; });
+    cartState = await postCart((BOOT.routes && BOOT.routes.cartUpdate ? BOOT.routes.cartUpdate : '/cart/update') + '.js', { updates: updates });
+    updateBadges();
+    lastRemoved = { variantId: vid, qty: group.quantity, title: group.product_title };
+    window.mqShowToast('REMOVED ' + group.product_title.toUpperCase(), {
+      actionLabel: '[UNDO]',
+      onAction: function () {
+        if (!lastRemoved) return;
+        const r = lastRemoved;
+        lastRemoved = null;
+        window.mqAddToCart(r.variantId, r.qty);
+      }
+    });
+  }
+
+  function handleDrawerClick(e) {
+    const target = e.target.closest('[data-cart-action]');
+    if (!target) return;
+    const action = target.getAttribute('data-cart-action');
+    const vid = Number(target.getAttribute('data-variant-id'));
+    if (action === 'close') { window.mqCloseCart(); }
+    else if (action === 'add-duo') { window.mqAddDailyDuo(target); }
+    else if (action === 'add-sku' && vid) { window.mqAddToCart(vid, 1, target); }
+    else if (action === 'inc' && vid) { stepSkuQty(vid, 1); }
+    else if (action === 'dec' && vid) { stepSkuQty(vid, -1); }
+    else if (action === 'remove' && vid) {
+      enqueueCartOp(async function () {
+        isSyncing = true;
+        syncingVariantId = vid;
+        renderDrawer();
+        try { await removeSku(vid); } catch (err) {
+          window.mqShowToast('COULD NOT REMOVE ITEM');
+          await refreshCart();
+        } finally {
+          isSyncing = false;
+          syncingVariantId = null;
+          renderDrawer();
+        }
+      });
+    } else if (action === 'checkout') {
+      target.textContent = 'OPENING CHECKOUT...';
+      const footer = document.getElementById('drawer-footer');
+      if (footer && !footer.querySelector('.sync-bar')) {
+        footer.insertAdjacentHTML('afterbegin', '<div class="sync-bar" aria-hidden="true"></div>');
+      }
     }
-  };
+  }
 
   window.mqToggleMobileMenu = function () {
     const menu = document.getElementById('mobile-menu');
@@ -309,7 +453,7 @@
     }
     toast.classList.remove('opacity-0', 'pointer-events-none');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.add('opacity-0', 'pointer-events-none'); }, 3200);
+    toastTimer = setTimeout(function () { toast.classList.add('opacity-0', 'pointer-events-none'); }, 3800);
   };
 
   /* PDP Mobile Carousel */
@@ -357,7 +501,6 @@
     }
   };
 
-  /* Accordions & Skin Tone */
   window.mqToggleAccordion = function (btn) {
     const group = btn.closest('[data-mq-accordion-group]');
     const body = btn.nextElementSibling;
@@ -395,7 +538,6 @@
     if (out && copy[tone]) out.textContent = copy[tone];
   };
 
-  /* Pincode Delivery Estimator */
   window.mqCheckPincode = function (ev) {
     ev.preventDefault();
     const input = document.getElementById('pdp-pin');
@@ -429,17 +571,26 @@
     span.innerHTML = '<strong class="text-ink">Free express delivery ' + fmt(addWorkdays(dispatch, minD)) + ' – ' + fmt(addWorkdays(dispatch, maxD)) + '</strong> to ' + esc(pin) + '. ' + (sameDay ? 'Order before 2 PM IST for same-day dispatch.' : 'Ships next working day.');
   };
 
-  /* Modals & Cookies */
-  window.mqOpenLabModal = function () { const el = document.getElementById('lab-report-modal'); if (el) el.classList.remove('hidden'); };
-  window.mqCloseLabModal = function () { const el = document.getElementById('lab-report-modal'); if (el) el.classList.add('hidden'); };
+  window.mqOpenLabModal = function () {
+    const el = document.getElementById('lab-report-modal');
+    if (el) { returnFocusEl = document.activeElement; el.classList.remove('hidden'); }
+  };
+  window.mqCloseLabModal = function () {
+    const el = document.getElementById('lab-report-modal');
+    if (el) { el.classList.add('hidden'); if (returnFocusEl && returnFocusEl.focus) returnFocusEl.focus(); }
+  };
   window.mqOpenWaitlist = function (handle) {
     const wl = document.getElementById('waitlist-modal');
     if (!wl) return;
+    returnFocusEl = document.activeElement;
     document.getElementById('wl-item').value = handle;
     wl.classList.remove('hidden');
     document.getElementById('wl-phone').focus();
   };
-  window.mqCloseWaitlist = function () { const wl = document.getElementById('waitlist-modal'); if (wl) wl.classList.add('hidden'); };
+  window.mqCloseWaitlist = function () {
+    const wl = document.getElementById('waitlist-modal');
+    if (wl) { wl.classList.add('hidden'); if (returnFocusEl && returnFocusEl.focus) returnFocusEl.focus(); }
+  };
   window.mqSubmitWaitlist = function (e) {
     e.preventDefault();
     const phone = normalizePhone(document.getElementById('wl-phone').value);
@@ -454,7 +605,6 @@
     if (el) el.classList.add('hidden');
   };
 
-  /* Scroll Behavior: Top Chrome & Sticky PDP CRO Bar */
   function handleScroll() {
     const chrome = document.getElementById('site-top-chrome');
     if (chrome) {
@@ -470,17 +620,25 @@
   }
   window.addEventListener('scroll', handleScroll, { passive: true });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { window.mqCloseLabModal(); window.mqCloseWaitlist(); window.mqCloseCart(); }
+    const lab = document.getElementById('lab-report-modal');
+    const wl = document.getElementById('waitlist-modal');
+    const drawer = document.getElementById('cart-drawer');
+    if (e.key === 'Escape') { window.mqCloseLabModal(); window.mqCloseWaitlist(); window.mqCloseCart(); return; }
+    if (lab && !lab.classList.contains('hidden')) trapFocus(lab, e);
+    else if (wl && !wl.classList.contains('hidden')) trapFocus(wl, e);
+    else if (drawer && !drawer.inert) trapFocus(drawer, e);
   });
 
   document.addEventListener('DOMContentLoaded', function () {
+    const drawer = document.getElementById('cart-drawer');
+    if (drawer) drawer.addEventListener('click', handleDrawerClick);
     updateBadges();
     handleScroll();
     try {
       if (!localStorage.getItem('mdq_cookie')) window.mqShowCookieBanner();
       const savedPin = localStorage.getItem('mdq_pin_v1');
       const pinEl = document.getElementById('pdp-pin');
-      if (savedPin && pinEl) { pinEl.value = savedPin; }
+      if (savedPin && pinEl) pinEl.value = savedPin;
     } catch (e) {}
   });
 })();

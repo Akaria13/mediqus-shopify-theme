@@ -41,12 +41,23 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   {{ 'mediqus.css' | asset_url | stylesheet_tag }}
   {{ content_for_header }}
 
-  {%- if template.name == 'product' -%}
+  {%- if template.name == 'index' -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "MEDIQUS",
+        "url": {{ shop.url | json }},
+        "description": "Clean Seven™ clinical skincare engineered for Indian heat and humidity: Daily Shield SPF 50+ PA++++ and pH 5.5 Balancing Cleanser."
+      }
+    </script>
+  {%- elsif template.name == 'product' -%}
     <script type="application/ld+json">
       {
         "@context": "https://schema.org/",
@@ -64,6 +75,22 @@
           "price": {{ product.selected_or_first_available_variant.price | divided_by: 100.0 | json }},
           "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- if product.handle == 'daily-shield' -%}
+          { "@type": "Question", "name": "Is Daily Shield independently in-vivo tested for SPF 50+ PA++++?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Daily Shield has undergone independent in-vivo clinical testing and passed with strong broad-spectrum UVA (PA++++) and UVB (SPF 50+) results, alongside dermatologist patch testing." } },
+          { "@type": "Question", "name": "Does Daily Shield leave a white cast on deeper Indian skin tones?", "acceptedAnswer": { "@type": "Answer", "text": "No. It blends completely transparent across Fitzpatrick III–VI skin tones with zero greyness, chalkiness, or purple cast." } },
+          { "@type": "Question", "name": "Will it make oily skin greasy or cause sweating in humid weather?", "acceptedAnswer": { "@type": "Answer", "text": "It eliminates heavy occlusive silicones and waxy thickeners, setting to a breathable satin-matte finish in 45 seconds." } }
+          {%- else -%}
+          { "@type": "Question", "name": "Is Balancing Cleanser dermatologist-tested for sensitive skin?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Balancing Cleanser has passed dermatologist-monitored patch testing with zero irritation and is formulated at skin-friendly pH 5.5 without sulfates, fragrance, or essential oils." } },
+          { "@type": "Question", "name": "Does Balancing Cleanser remove sunscreen completely without a separate cleansing oil?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is specifically calibrated to lift Daily Shield SPF 50+ PA++++, sweat, and daily sebum in a single 60-second wash." } }
+          {%- endif -%}
+        ]
       }
     </script>
   {%- endif -%}

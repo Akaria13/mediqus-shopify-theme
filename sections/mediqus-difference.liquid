@@ -1,3 +1,7 @@
+{%- assign mq_sunscreen = all_products['daily-shield'] -%}
+{%- assign mq_cleanser = all_products['balancing-cleanser'] -%}
+{%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
+{%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
 <section class="border-b border-ink bg-linen">
   <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
     <div class="lg:col-span-5 p-4 xs:p-5 sm:p-8 lg:p-16 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between">
@@ -9,7 +13,7 @@
       </div>
       <div class="hidden lg:block pt-6 border-t border-hairline mt-8">
         <button type="button" onclick="mqAddDailyDuo(this)" class="btn-primary px-6 min-h-[52px] text-xs">
-          START WITH THE DAILY DUO — ₹2,099
+          START WITH THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}
         </button>
       </div>
     </div>
@@ -36,7 +40,7 @@
 
       <div class="lg:hidden mt-6 pt-5 border-t border-hairline">
         <button type="button" onclick="mqAddDailyDuo(this)" class="btn-primary w-full sm:w-auto px-6 min-h-[52px] text-xs text-center">
-          START WITH THE DAILY DUO — ₹2,099
+          START WITH THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}
         </button>
       </div>
     </div>
