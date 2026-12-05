@@ -1,0 +1,13 @@
+{
+  "name": "Header Group",
+  "type": "header",
+  "sections": {
+    "mediqus_header": {
+      "type": "mediqus-header",
+      "settings": {}
+    }
+  },
+  "order": [
+    "mediqus_header"
+  ]
+}

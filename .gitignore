@@ -1,0 +1,4 @@
+.DS_Store
+.env
+.shopify/
+node_modules/

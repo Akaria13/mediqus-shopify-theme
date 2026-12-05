@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "mediqus-pdp",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

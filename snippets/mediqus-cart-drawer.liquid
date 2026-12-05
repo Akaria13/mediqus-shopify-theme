@@ -1,0 +1,16 @@
+<div id="cart-backdrop" onclick="mqCloseCart()" class="drawer-backdrop fixed inset-0 z-50 bg-ink/40 opacity-0 pointer-events-none"></div>
+
+<aside id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag" tabindex="-1" inert class="drawer-panel fixed inset-y-0 right-0 z-50 w-full max-w-md bg-parchment border-l border-ink flex flex-col translate-x-full">
+  <div class="flex items-center justify-between px-5 h-14 border-b border-ink bg-linen shrink-0">
+    <div class="flex items-center gap-3">
+      <span id="drawer-title" class="font-mono text-xs font-semibold tracking-widest uppercase">APOTHECARY BAG [{{ cart.item_count }}]</span>
+      <span id="drawer-step-badge" class="font-mono text-xs text-graphite border border-hairline px-1.5 py-0.5 bg-parchment">SHOPIFY BAG</span>
+    </div>
+    <button type="button" onclick="mqCloseCart()" class="font-mono text-xs px-3.5 min-h-[44px] border border-ink hover:bg-ink hover:text-parchment transition-colors">
+      CLOSE [X]
+    </button>
+  </div>
+
+  <div id="drawer-content" class="flex-1 overflow-y-auto"></div>
+  <div id="drawer-footer" class="relative border-t border-ink bg-linen p-4 sm:p-5 safe-pb-drawer shrink-0"></div>
+</aside>

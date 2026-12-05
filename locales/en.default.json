@@ -1,0 +1,17 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "SKIP TO MAIN CONTENT"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "ADD TO BAG",
+      "sold_out": "SOLD OUT"
+    }
+  },
+  "cart": {
+    "title": "APOTHECARY BAG",
+    "checkout": "CHECKOUT"
+  }
+}

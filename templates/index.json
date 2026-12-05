@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mediqus-home-hero",
+      "settings": {}
+    },
+    "authority": {
+      "type": "mediqus-authority-band",
+      "settings": {}
+    },
+    "showcase": {
+      "type": "mediqus-two-step-showcase",
+      "settings": {}
+    },
+    "difference": {
+      "type": "mediqus-difference",
+      "settings": {}
+    },
+    "clean_seven": {
+      "type": "mediqus-clean-seven-ledger",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "authority",
+    "showcase",
+    "difference",
+    "clean_seven"
+  ]
+}

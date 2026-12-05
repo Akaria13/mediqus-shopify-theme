@@ -1,0 +1,109 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "MEDIQUS Clinical",
+    "theme_version": "1.0.0",
+    "theme_author": "MEDIQUS",
+    "theme_documentation_url": "https://github.com/Akaria13/dev-mediqus",
+    "theme_support_url": "https://github.com/Akaria13/dev-mediqus"
+  },
+  {
+    "name": "Store & Compliance Settings",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_placeholder_flags",
+        "label": "Show draft/placeholder notices",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "duo_discount_inr",
+        "label": "Daily Duo Savings (INR)",
+        "default": 199
+      },
+      {
+        "type": "number",
+        "id": "max_qty_per_sku",
+        "label": "Max units per SKU in bag",
+        "default": 5
+      },
+      {
+        "type": "number",
+        "id": "low_stock_threshold",
+        "label": "Low stock badge threshold",
+        "default": 10
+      },
+      {
+        "type": "header",
+        "content": "Legal & Regulatory Details"
+      },
+      {
+        "type": "text",
+        "id": "company_name",
+        "label": "Registered company name",
+        "default": "[Registered company name]"
+      },
+      {
+        "type": "text",
+        "id": "office_address",
+        "label": "Registered office address",
+        "default": "[Registered office address]"
+      },
+      {
+        "type": "text",
+        "id": "manufacturer",
+        "label": "Manufacturer name & address",
+        "default": "[Licensed manufacturer name & address]"
+      },
+      {
+        "type": "text",
+        "id": "mfg_lic_no",
+        "label": "State FDA Mfg. Lic. No.",
+        "default": "[State FDA Mfg. Lic. No.]"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Support email",
+        "default": "[support@yourdomain.com]"
+      },
+      {
+        "type": "text",
+        "id": "support_phone",
+        "label": "Support phone",
+        "default": "[Support phone]"
+      },
+      {
+        "type": "text",
+        "id": "support_hours",
+        "label": "Support hours",
+        "default": "[Mon–Sat, 10 AM–6 PM IST]"
+      },
+      {
+        "type": "text",
+        "id": "city",
+        "label": "Jurisdiction city",
+        "default": "[City]"
+      },
+      {
+        "type": "text",
+        "id": "policy_updated",
+        "label": "Policy last updated label",
+        "default": "Draft · December 2026"
+      },
+      {
+        "type": "text",
+        "id": "grievance_name",
+        "label": "Grievance Officer name",
+        "default": "[Grievance Officer name]"
+      },
+      {
+        "type": "text",
+        "id": "grievance_email",
+        "label": "Grievance Officer email",
+        "default": "[grievance@yourdomain.com]"
+      }
+    ]
+  }
+]

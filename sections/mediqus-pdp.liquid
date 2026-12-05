@@ -1,0 +1,438 @@
+{%- assign p_var = product.selected_or_first_available_variant -%}
+{%- assign is_sun = false -%}
+{%- if product.handle == 'daily-shield' -%}{%- assign is_sun = true -%}{%- endif -%}
+
+{%- if is_sun -%}
+  {%- assign other_short = 'Balancing Cleanser' -%}
+  {%- assign other_format = '150 ml' -%}
+  {%- assign other_addon = '₹800' -%}
+  {%- assign other_reg = '₹999' -%}
+  {%- assign other_thumb = '02-balancing-cleanser-bag-200x200.webp' | asset_url -%}
+  {%- assign step_tag = '01 · SHIELD & PROTECT' -%}
+  {%- assign short_name = 'Daily Shield' -%}
+  {%- assign sub_format = 'SPF 50+ PA++++ · 50 ml Airless Pump' -%}
+  {%- assign proof_line = '✓ In-Vivo ISO Tested' -%}
+  {%- assign daily_line = '~45–60 days (~₹22/day)' -%}
+  {%- assign save_pct = '13% OFF' -%}
+  {%- assign fig1_cap = '50 ml airless pump · >98% formula evacuation · protects photostable UV filters from air' -%}
+  {%- assign fig2_cap = '45-sec breathable dry-down · zero silicones · layers without pilling' -%}
+  {%- assign fig3_cap = 'Unretouched real-skin proof · invisible satin-matte across Fitzpatrick III–V in 38°C+ heat' -%}
+{%- else -%}
+  {%- assign other_short = 'Daily Shield' -%}
+  {%- assign other_format = '50 ml' -%}
+  {%- assign other_addon = '₹1,100' -%}
+  {%- assign other_reg = '₹1,299' -%}
+  {%- assign other_thumb = '01-daily-shield-bag-200x200.webp' | asset_url -%}
+  {%- assign step_tag = '02 · WASH & RESET' -%}
+  {%- assign short_name = 'Balancing Cleanser' -%}
+  {%- assign sub_format = 'pH 5.5 Gel Cleanser · 150 ml Pump' -%}
+  {%- assign proof_line = '✓ Derm-Tested · pH 5.5' -%}
+  {%- assign daily_line = '~60–75 days (~₹15/day)' -%}
+  {%- assign save_pct = '17% OFF' -%}
+  {%- assign fig1_cap = '150 ml apothecary pump · calibrated 1–2 pump dosage · shatter-safe transit packaging' -%}
+  {%- assign fig2_cap = 'Crystal-clear aqueous gel · cushioned micro-lather · zero sulfate stripping' -%}
+  {%- assign fig3_cap = 'Unretouched real-skin proof · calm, balanced post-rinse comfort without rebound oil' -%}
+{%- endif -%}
+
+{%- assign img_vessel = product.images[0] -%}
+{%- assign img_texture = product.images[1] -%}
+{%- assign img_skin = product.images[2] -%}
+
+<!-- Breadcrumb -->
+<div class="hidden md:block border-b border-hairline bg-parchment">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between font-mono text-xs tracking-widest text-graphite">
+    <div>
+      <a href="{{ routes.root_url }}" class="hover:text-ink underline-offset-4 hover:underline">HOME</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink font-medium uppercase">{{ short_name }}</span>
+    </div>
+    <span>{{ step_tag }}</span>
+  </div>
+</div>
+
+<!-- 50/50 Gallery + Buy Box -->
+<section class="border-b border-ink">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 mq-fold-split items-start">
+
+    <!-- LEFT: Mobile Carousel + Desktop 1+2+1 Editorial Grid -->
+    <div class="border-b md:border-b-0 md:border-r border-ink md:sticky md:top-14 md:self-start lg:static">
+
+      <!-- MOBILE VIEWER (< lg) -->
+      <div class="lg:hidden">
+        <div id="pdp-mobile-frame" class="bg-parchment border-b border-ink" data-shopify-media-slot="fig-01">
+          <div class="px-4 py-2 border-b border-hairline flex items-center justify-between font-mono text-[11px] tracking-[0.12em] text-graphite">
+            <span id="pdp-mobile-tag" class="text-ink font-semibold truncate pr-2">FIG 01 / THE VESSEL</span>
+            <span id="pdp-mobile-counter" class="shrink-0">01 / 04</span>
+          </div>
+
+          <div ontouchstart="mqGalleryTouchStart(event)" ontouchend="mqGalleryTouchEnd(event)" class="pdp-mobile-stage relative px-4 py-2.5 flex items-center justify-center overflow-hidden touch-pan-y">
+            <button type="button" onclick="mqSetSlide(-1, true)" aria-label="Previous Figure" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-parchment/95 border border-ink font-mono text-xs flex items-center justify-center hover:bg-ink hover:text-parchment transition-colors">←</button>
+
+            <div class="w-full h-full flex items-center justify-center overflow-hidden" data-pdp-slide="0">
+              {%- if img_vessel -%}
+                <img src="{{ img_vessel | image_url: width: 1000 }}" srcset="{{ img_vessel | image_url: width: 640 }} 640w, {{ img_vessel | image_url: width: 1000 }} 1000w" sizes="80vw" width="1000" height="1241" alt="{{ img_vessel.alt | default: product.title | escape }}" loading="eager" fetchpriority="high" class="w-full h-full object-cover">
+              {%- endif -%}
+            </div>
+            <div class="hidden w-full h-full flex items-center justify-center overflow-hidden" data-pdp-slide="1">
+              {%- if img_texture -%}
+                <img src="{{ img_texture | image_url: width: 1000 }}" srcset="{{ img_texture | image_url: width: 640 }} 640w, {{ img_texture | image_url: width: 1000 }} 1000w" sizes="92vw" width="1120" height="836" alt="{{ img_texture.alt | default: product.title | escape }}" loading="eager" class="w-full h-full object-cover">
+              {%- endif -%}
+            </div>
+            <div class="hidden w-full h-full flex items-center justify-center overflow-hidden" data-pdp-slide="2">
+              {%- if img_skin -%}
+                <img src="{{ img_skin | image_url: width: 1000 }}" srcset="{{ img_skin | image_url: width: 640 }} 640w, {{ img_skin | image_url: width: 1000 }} 1000w" sizes="92vw" width="1120" height="836" alt="{{ img_skin.alt | default: product.title | escape }}" loading="eager" class="w-full h-full object-cover">
+              {%- endif -%}
+            </div>
+            <div class="hidden w-full h-full px-10 flex items-center justify-center overflow-hidden" data-pdp-slide="3">
+              {% render 'mediqus-dossier-card', is_sun: is_sun %}
+            </div>
+
+            <button type="button" onclick="mqSetSlide(1, true)" aria-label="Next Figure" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-parchment/95 border border-ink font-mono text-xs flex items-center justify-center hover:bg-ink hover:text-parchment transition-colors">→</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1.5 px-4 py-2.5 bg-parchment" role="tablist" aria-label="Product gallery slides">
+          <button type="button" onclick="mqSetSlide(0)" aria-label="01 VESSEL" class="py-2 flex items-center focus:outline-none group"><span data-pdp-dot="0" class="block w-full h-[3px] transition-colors bg-ink"></span></button>
+          <button type="button" onclick="mqSetSlide(1)" aria-label="02 TEXTURE" class="py-2 flex items-center focus:outline-none group"><span data-pdp-dot="1" class="block w-full h-[3px] transition-colors bg-hairline"></span></button>
+          <button type="button" onclick="mqSetSlide(2)" aria-label="03 SKIN PROOF" class="py-2 flex items-center focus:outline-none group"><span data-pdp-dot="2" class="block w-full h-[3px] transition-colors bg-hairline"></span></button>
+          <button type="button" onclick="mqSetSlide(3)" aria-label="04 LAB PROOF" class="py-2 flex items-center focus:outline-none group"><span data-pdp-dot="3" class="block w-full h-[3px] transition-colors bg-hairline"></span></button>
+        </div>
+      </div>
+
+      <!-- DESKTOP 1+2+1 EDITORIAL GRID (lg+) -->
+      <div class="hidden lg:flex lg:flex-col divide-y divide-ink">
+        <figure class="bg-parchment min-h-[480px] max-h-[580px] flex flex-col justify-between" data-shopify-media-slot="fig-01">
+          <div class="px-6 py-3 border-b border-hairline flex items-center justify-between font-mono text-xs tracking-[0.14em]">
+            <span class="text-ink font-semibold">FIG 01 / THE VESSEL</span>
+            <span class="text-graphite">01 / 04</span>
+          </div>
+          <div class="flex-1 flex items-center justify-center p-6 overflow-hidden">
+            <div class="aspect-[4/5] h-full max-h-[460px] w-auto max-w-full border border-hairline overflow-hidden flex items-center justify-center">
+              {%- if img_vessel -%}
+                <img src="{{ img_vessel | image_url: width: 1000 }}" srcset="{{ img_vessel | image_url: width: 640 }} 640w, {{ img_vessel | image_url: width: 1000 }} 1000w" sizes="(min-width: 1024px) 420px, 80vw" width="1000" height="1241" alt="{{ img_vessel.alt | default: product.title | escape }}" loading="eager" fetchpriority="high" decoding="sync" class="w-full h-full object-cover">
+              {%- endif -%}
+            </div>
+          </div>
+          <figcaption class="px-6 py-3 border-t border-hairline bg-parchment font-mono text-xs tracking-[0.1em] text-graphite">
+            {{ fig1_cap }}
+          </figcaption>
+        </figure>
+
+        <div class="grid grid-cols-2 divide-x divide-ink">
+          <figure class="bg-linen flex flex-col" data-shopify-media-slot="fig-02">
+            <div class="px-4 py-3 border-b border-hairline flex items-center justify-between font-mono text-xs tracking-[0.1em]">
+              <span class="text-ink font-semibold truncate">FIG 02 · TEXTURE ARCHITECTURE</span>
+              <span class="text-graphite shrink-0">02</span>
+            </div>
+            <div class="aspect-[4/3] w-full overflow-hidden flex items-center justify-center">
+              {%- if img_texture -%}
+                <img src="{{ img_texture | image_url: width: 1120 }}" srcset="{{ img_texture | image_url: width: 640 }} 640w, {{ img_texture | image_url: width: 1120 }} 1120w" sizes="(min-width: 1024px) 25vw, 92vw" width="1120" height="836" alt="{{ img_texture.alt | default: product.title | escape }}" loading="eager" decoding="async" class="w-full h-full object-cover">
+              {%- endif -%}
+            </div>
+            <figcaption class="mt-auto px-4 py-2.5 border-t border-hairline bg-parchment font-mono text-xs text-graphite leading-snug">
+              {{ fig2_cap }}
+            </figcaption>
+          </figure>
+
+          <figure class="bg-parchment flex flex-col" data-shopify-media-slot="fig-03">
+            <div class="px-4 py-3 border-b border-hairline flex items-center justify-between font-mono text-xs tracking-[0.1em]">
+              <span class="text-ink font-semibold truncate">FIG 03 · REAL-SKIN &amp; CLIMATE PROOF</span>
+              <span class="text-graphite shrink-0">03</span>
+            </div>
+            <div class="aspect-[4/3] w-full overflow-hidden flex items-center justify-center">
+              {%- if img_skin -%}
+                <img src="{{ img_skin | image_url: width: 1120 }}" srcset="{{ img_skin | image_url: width: 640 }} 640w, {{ img_skin | image_url: width: 1120 }} 1120w" sizes="(min-width: 1024px) 25vw, 92vw" width="1120" height="836" alt="{{ img_skin.alt | default: product.title | escape }}" loading="eager" decoding="async" class="w-full h-full object-cover">
+              {%- endif -%}
+            </div>
+            <figcaption class="mt-auto px-4 py-2.5 border-t border-hairline bg-parchment font-mono text-xs text-graphite leading-snug">
+              {{ fig3_cap }}
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure class="bg-linen flex flex-col justify-between" data-shopify-media-slot="fig-04">
+          <div class="px-6 py-3 border-b border-hairline flex items-center justify-between font-mono text-xs tracking-[0.14em]">
+            <span class="text-ink font-semibold">FIG 04 / CLINICAL VERIFICATION DOSSIER</span>
+            <span class="text-graphite">04 / 04</span>
+          </div>
+          <div class="flex-1 flex items-center justify-center p-8">
+            {% render 'mediqus-dossier-card', is_sun: is_sun %}
+          </div>
+          <figcaption class="px-6 py-3 border-t border-hairline bg-parchment font-mono text-xs tracking-[0.1em] text-graphite">
+            Independently tested · dermatologist patch-tested · Clean Seven™ compliant
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- RIGHT: 5-Element Buy Box -->
+    <div class="px-4 pt-5 pb-6 xs:px-5 sm:p-8 lg:p-12 xl:p-14 bg-parchment lg:sticky lg:top-14 lg:self-start pdp-buybox">
+      <h1 class="font-serif text-3xl xs:text-4xl sm:text-5xl leading-[1.05] text-ink mb-1.5">{{ product.title }}</h1>
+      <p class="text-sm text-graphite mb-3.5">{{ sub_format }}</p>
+
+      <div class="flex items-center justify-between gap-3 font-mono text-xs pb-4 mb-4 border-b border-hairline">
+        <span class="text-olive font-semibold truncate">{{ proof_line }}</span>
+        <button type="button" onclick="mqOpenLabModal()" class="text-ink underline underline-offset-4 hover:text-amberpharma transition-colors shrink-0">
+          Lab Report →
+        </button>
+      </div>
+
+      <div class="mb-5 font-mono">
+        <div class="flex items-baseline gap-2.5">
+          <span class="text-3xl font-semibold text-ink">{{ p_var.price | money_without_trailing_zeros }}</span>
+          {%- if p_var.compare_at_price > p_var.price -%}
+            <span class="text-sm text-graphite line-through">{{ p_var.compare_at_price | money_without_trailing_zeros }}</span>
+          {%- endif -%}
+          <span class="text-[11px] px-2 py-0.5 bg-ink text-parchment font-semibold tracking-wider">{{ save_pct }}</span>
+        </div>
+        <div class="text-[11px] text-graphite mt-1">
+          Incl. taxes · {{ daily_line }}
+        </div>
+      </div>
+
+      {%- if product.available -%}
+        {%- if p_var.inventory_management == 'shopify' and p_var.inventory_quantity > 0 and p_var.inventory_quantity <= settings.low_stock_threshold -%}
+          <div class="mb-2.5 font-mono text-xs font-semibold text-amberpharma">ONLY {{ p_var.inventory_quantity }} LEFT IN STOCK</div>
+        {%- endif -%}
+        <div class="mb-5">
+          <button type="button" onclick="mqAddToCart({{ p_var.id }}, 1, this)" class="w-full btn-primary min-h-[52px] py-3.5 text-xs font-semibold">
+            ADD TO BAG — {{ p_var.price | money_without_trailing_zeros }}
+          </button>
+        </div>
+      {%- else -%}
+        <div class="border border-ink bg-linen p-4 mb-3.5">
+          <div class="font-semibold text-sm mb-1">Sold out for now</div>
+          <p class="text-sm text-graphite mb-3">Leave your mobile number and we will message you the moment {{ short_name }} is back.</p>
+          <button type="button" onclick="mqOpenWaitlist('{{ product.handle }}')" class="w-full btn-primary py-3.5 text-xs font-semibold">NOTIFY ME WHEN BACK</button>
+        </div>
+      {%- endif -%}
+
+      <!-- Zero-CLS Pincode Delivery Check -->
+      <form onsubmit="mqCheckPincode(event)" class="border border-hairline bg-linen/40 p-3.5 mb-5">
+        <div class="flex items-center gap-2">
+          <label for="pdp-pin" class="font-mono text-xs tracking-wider text-graphite shrink-0">DELIVERY:</label>
+          <input id="pdp-pin" data-fmt="pin" inputmode="numeric" pattern="[1-9][0-9]{5}" autocomplete="postal-code" placeholder="6-digit pincode" class="flex-1 min-w-0 px-3 py-2 bg-parchment border border-ink font-sans text-sm focus:bg-linen">
+          <button type="submit" class="btn-secondary px-4 py-2 text-xs shrink-0">CHECK</button>
+        </div>
+        <p id="pin-result" aria-live="polite" class="mt-2.5 min-h-[2.75rem] flex items-center text-xs text-graphite leading-relaxed">
+          <span>Enter your 6-digit pincode for dispatch &amp; delivery dates.</span>
+        </p>
+      </form>
+
+      <!-- Daily Duo Cross-Sell -->
+      <div class="pt-4 border-t border-hairline">
+        <div class="border border-ink bg-linen p-4">
+          <div class="flex items-center justify-between font-mono text-xs tracking-[0.12em] mb-1">
+            <span class="text-amberpharma font-semibold">COMPLETE YOUR ROUTINE · SAVE ₹{{ settings.duo_discount_inr | default: 199 }} EXTRA</span>
+            <span class="text-olive font-semibold">₹2,099</span>
+          </div>
+          <div class="flex items-center gap-3.5 my-2.5">
+            <div class="w-14 h-14 bg-parchment border border-hairline shrink-0 flex items-center justify-center overflow-hidden">
+              <img src="{{ other_thumb }}" width="200" height="200" alt="MEDIQUS {{ other_short }}" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-ink">Pair with {{ other_short }} ({{ other_format }})</div>
+              <p class="text-xs text-graphite mt-1 mb-3.5 leading-relaxed">
+                Add {{ other_short }} for <strong class="text-ink">{{ other_addon }}</strong> (instead of {{ other_reg }}). Unlocks The Daily Duo + automatic checkout savings.
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="mqAddDailyDuo(this)" class="w-full btn-checkout py-3 text-xs font-semibold">
+            + COMPLETE THE DAILY DUO — ₹2,099 TOTAL
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION A: KEY ACTIVES ARCHITECTURE -->
+<section class="border-b border-ink bg-linen/60">
+  <div class="max-w-[1440px] mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+      <div class="max-w-2xl">
+        <div class="font-mono text-xs tracking-[0.16em] text-amberpharma font-semibold mb-2">KEY ACTIVES ARCHITECTURE</div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.06] text-ink mb-3">
+          {%- if is_sun -%}How SPF 50+ dries matte in 45 seconds—without silicones or drying alcohol.{%- else -%}How pH 5.5 lifts photostable SPF in one wash—without stripping your barrier.{%- endif -%}
+        </h2>
+        <p class="text-sm sm:text-base text-graphite leading-relaxed">
+          {%- if is_sun -%}Every molecule in Daily Shield earns its place—pairing next-generation photostable UV filters with breathable skin-soothing actives, with zero silicones or PEGs.{%- else -%}Engineered to remove Daily Shield SPF 50+, sweat, and urban particulate in one 60-second wash—protecting your acid mantle instead of stripping it.{%- endif -%}
+        </p>
+      </div>
+      <div class="font-mono text-xs text-olive border border-ink bg-parchment px-3.5 py-2 shrink-0">
+        04 KEY ACTIVES · 07 CLEAN SEVEN™ EXCLUSIONS
+      </div>
+    </div>
+
+    {%- if settings.show_placeholder_flags -%}
+      <div class="mb-4 p-3 border border-amberpharma text-amberpharma font-mono text-xs tracking-wider bg-parchment">ACTIVES PLACEHOLDER — UPDATE WITH FINAL HERO ACTIVES &amp; CONCENTRATIONS BEFORE LAUNCH</div>
+    {%- endif -%}
+
+    <div class="border-t border-l border-ink grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 bg-parchment">
+      {%- if is_sun -%}
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between gap-2 font-mono text-xs pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">ACTIVE 01</span><span class="text-olive font-semibold text-right">SPF 50+ · PA++++</span></div><div class="font-mono text-xs tracking-wider text-graphite mb-1.5">BROAD-SPECTRUM UVA / UVB</div><h3 class="font-serif text-xl sm:text-2xl leading-snug text-ink mb-3">Photostable Modern UV Filter Matrix</h3><p class="text-sm text-graphite leading-relaxed">Covers long-wave UVA1 and burning UVB rays with high photostability—resisting breakdown in intense Indian sunlight without leaving chalky mineral residue.</p></article>
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between gap-2 font-mono text-xs pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">ACTIVE 02</span><span class="text-olive font-semibold text-right">CLINICAL GRADE</span></div><div class="font-mono text-xs tracking-wider text-graphite mb-1.5">SEBUM &amp; BARRIER SUPPORT</div><h3 class="font-serif text-xl sm:text-2xl leading-snug text-ink mb-3">Niacinamide (Vitamin B3)</h3><p class="text-sm text-graphite leading-relaxed">Helps regulate midday shine in humid climates while supporting ceramide synthesis and calming heat-induced redness under daily UV exposure.</p></article>
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between gap-2 font-mono text-xs pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">ACTIVE 03</span><span class="text-olive font-semibold text-right">FREE-RADICAL SHIELD</span></div><div class="font-mono text-xs tracking-wider text-graphite mb-1.5">ANTIOXIDANT DEFENSE</div><h3 class="font-serif text-xl sm:text-2xl leading-snug text-ink mb-3">Stabilized Vitamin E &amp; Soothing Complex</h3><p class="text-sm text-graphite leading-relaxed">Works alongside UV filters to neutralize urban pollution stress and keep sensitive, acne-prone skin calm through 8+ hours of daily wear.</p></article>
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between gap-2 font-mono text-xs pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">ACTIVE 04</span><span class="text-olive font-semibold text-right">SILICONE &amp; PEG-FREE</span></div><div class="font-mono text-xs tracking-wider text-graphite mb-1.5">BREATHABLE ARCHITECTURE</div><h3 class="font-serif text-xl sm:text-2xl leading-snug text-ink mb-3">Bio-Derived Emollients &amp; Plant Gums</h3><p class="text-sm text-graphite leading-relaxed">Delivers featherlight glide and a breathable satin-matte dry-down in 45 seconds—eliminating heavy silicone suffocation, pilling, and eye sting.</p></article>
+      {%- else -%}
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between gap-2 font-mono text-xs pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">ACTIVE 01</span><span class="text-olive font-semibold text-right">ZERO SLS / SLES</span></div><div class="font-mono text-xs tracking-wider text-graphite mb-1.5">SULFATE-FREE PURIFICATION</div><h3 class="font-serif text-xl sm:text-2xl leading-snug text-ink mb-3">Amphoteric &amp; Glucoside Surfactant System</h3><p class="text-sm text-graphite leading-relaxed">Dissolves broad-spectrum sunscreen, excess sebum, and city dust cleanly in a single rinse—without disrupting surface barrier lipids.</p></article>
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between gap-2 font-mono text-xs pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">ACTIVE 02</span><span class="text-olive font-semibold text-right">GLYCERIN + B5</span></div><div class="font-mono text-xs tracking-wider text-graphite mb-1.5">BARRIER HYDRATION</div><h3 class="font-serif text-xl sm:text-2xl leading-snug text-ink mb-3">Skin-Identical Humectant Complex</h3><p class="text-sm text-graphite leading-relaxed">Binds water to the outer epidermis during cleansing so skin feels calm, cushioned, and supple—never tight or squeaky after rinsing.</p></article>
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between gap-2 font-mono text-xs pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">ACTIVE 03</span><span class="text-olive font-semibold text-right">pH 5.5 VERIFIED</span></div><div class="font-mono text-xs tracking-wider text-graphite mb-1.5">ACID MANTLE PRECISION</div><h3 class="font-serif text-xl sm:text-2xl leading-snug text-ink mb-3">pH 5.5 Buffered Equilibrium</h3><p class="text-sm text-graphite leading-relaxed">Matches healthy human skin pH to prevent post-wash irritation and rebound oiliness, making it safe alongside prescription retinoids and acids.</p></article>
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between gap-2 font-mono text-xs pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">ACTIVE 04</span><span class="text-olive font-semibold text-right">ZERO ACRYLATES</span></div><div class="font-mono text-xs tracking-wider text-graphite mb-1.5">BIODEGRADABLE RHEOLOGY</div><h3 class="font-serif text-xl sm:text-2xl leading-snug text-ink mb-3">Plant-Derived Gel Network</h3><p class="text-sm text-graphite leading-relaxed">Creates a low-friction, crystal-clear gel cushion using naturally derived gums—free from synthetic acrylic thickeners and microplastics.</p></article>
+      {%- endif -%}
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-graphite">
+      <span>ZERO SILICONES · ZERO PEGS · ZERO FRAGRANCE · ZERO ESSENTIAL OILS</span>
+      <a href="/pages/philosophy" class="text-ink underline underline-offset-4 hover:text-amberpharma">
+        SEE ALL 07 CLEAN SEVEN™ EXCLUSIONS →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION B: SENSORY SPEC MATRIX + TECHNICAL ACCORDIONS -->
+<section class="border-b border-ink bg-parchment">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2">
+    <div class="p-4 xs:p-5 sm:p-8 lg:p-16 border-b lg:border-b-0 lg:border-r border-ink">
+      <div class="font-mono text-xs tracking-[0.16em] text-amberpharma mb-2">FORMULATION TELEMETRY</div>
+      <h2 class="font-serif text-3xl sm:text-4xl mb-6">Sensory &amp; Climate Profile</h2>
+      <p class="text-sm text-graphite leading-relaxed mb-6">{{ product.description | strip_html }}</p>
+
+      <div class="border-t border-l border-ink grid grid-cols-1 sm:grid-cols-2">
+        {%- if is_sun -%}
+          <div class="p-4 border-r border-b border-ink bg-parchment"><div class="font-mono text-xs tracking-widest text-graphite">TEXTURE</div><div class="font-mono text-xs font-semibold text-ink mt-1">Featherlight serum-fluid</div></div>
+          <div class="p-4 border-r border-b border-ink bg-parchment"><div class="font-mono text-xs tracking-widest text-graphite">FINISH</div><div class="font-mono text-xs font-semibold text-ink mt-1">Invisible satin-matte</div></div>
+          <div class="p-4 border-r border-b border-ink bg-parchment"><div class="font-mono text-xs tracking-widest text-graphite">CLINICAL PROOF</div><div class="font-mono text-xs font-semibold text-ink mt-1">In-vivo SPF 50+ PA++++ passed</div></div>
+          <div class="p-4 border-r border-b border-ink bg-parchment"><div class="font-mono text-xs tracking-widest text-graphite">SAFETY</div><div class="font-mono text-xs font-semibold text-ink mt-1">Dermatologist patch-tested</div></div>
+          <div class="p-4 border-r border-b border-ink bg-parchment"><div class="font-mono text-xs tracking-widest text-graphite">WHITE CAST</div><div class="font-mono text-xs font-semibold text-ink mt-1">Zero on all Indian skin tones</div></div>
+          <div class="p-4 border-r border-b border-ink bg-parchment"><div class="font-mono text-xs tracking-widest text-graphite">SCENT</div><div class="font-mono text-xs font-semibold text-ink mt-1">Unscented (zero fragrance / EOs)</div></div>
+          <div class="p-4 border-r border-b border-ink sm:col-span-2 bg-linen/60"><div class="font-mono text-xs tracking-widest text-graphite">IDEAL FOR</div><div class="font-mono text-xs font-semibold text-ink mt-1">Oily, combination, sensitive &amp; acne-prone skin in humid climates</div></div>
+        {%- else -%}
+          <div class="p-4 border-r border-b border-ink bg-parchment"><div class="font-mono text-xs tracking-widest text-graphite">TEXTURE</div><div class="font-mono text-xs font-semibold text-ink mt-1">Cushioned clear gel</div></div>
+          <div class="p-4 border-r border-b border-ink bg-parchment"><div class="font-mono text-xs tracking-widest text-graphite">FINISH</div><div class="font-mono text-xs font-semibold text-ink mt-1">Calm, clean, non-stripping</div></div>
+          <div class="p-4 border-r border-b border-ink bg-parchment"><div class="font-mono text-xs tracking-widest text-graphite">CLINICAL PROOF</div><div class="font-mono text-xs font-semibold text-ink mt-1">pH 5.5 barrier-balanced</div></div>
+          <div class="p-4 border-r border-b border-ink bg-parchment"><div class="font-mono text-xs tracking-widest text-graphite">SAFETY</div><div class="font-mono text-xs font-semibold text-ink mt-1">Dermatologist patch-tested</div></div>
+          <div class="p-4 border-r border-b border-ink bg-parchment"><div class="font-mono text-xs tracking-widest text-graphite">BARRIER FEEL</div><div class="font-mono text-xs font-semibold text-ink mt-1">Zero tightness · zero squeak</div></div>
+          <div class="p-4 border-r border-b border-ink bg-parchment"><div class="font-mono text-xs tracking-widest text-graphite">SCENT</div><div class="font-mono text-xs font-semibold text-ink mt-1">Unscented (zero fragrance / EOs)</div></div>
+          <div class="p-4 border-r border-b border-ink sm:col-span-2 bg-linen/60"><div class="font-mono text-xs tracking-widest text-graphite">IDEAL FOR</div><div class="font-mono text-xs font-semibold text-ink mt-1">Oily, combination, sensitive &amp; acne-prone skin in warm climates</div></div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="p-4 xs:p-5 sm:p-8 lg:p-16 bg-linen/40">
+      <div class="font-mono text-xs tracking-[0.16em] text-amberpharma mb-2">TECHNICAL SPECIFICATION</div>
+      <h2 class="font-serif text-3xl sm:text-4xl mb-6">Architecture, Testing &amp; Dosage</h2>
+
+      <div class="border-t border-ink" data-mq-accordion-group>
+        {%- if is_sun -%}
+          <div class="border-b border-ink"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="true" class="w-full py-4 flex items-center justify-between text-left font-mono text-xs font-semibold tracking-wider hover:bg-linen px-2 transition-colors"><span>HOW TO USE &amp; DOSAGE</span><span data-acc-icon>[−]</span></button><div data-acc-body class="px-2 pb-5 text-sm text-graphite leading-relaxed">Apply 2–3 measured airless pumps generously to clean face, neck, and ears as the final step of your morning routine, 15 minutes before sun exposure. Reapply every 2–3 hours during direct outdoor sun or heavy perspiration.</div></div>
+          <div class="border-b border-ink"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between text-left font-mono text-xs font-semibold tracking-wider hover:bg-linen px-2 transition-colors"><span>KEY FORMULATION ARCHITECTURE</span><span data-acc-icon>[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Combines modern, photostable broad-spectrum UV filters with lightweight bio-derived emollients and naturally derived film-forming gums. Full INCI declaration is printed on every outer carton and available on request via support.</div></div>
+          <div class="border-b border-ink"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between text-left font-mono text-xs font-semibold tracking-wider hover:bg-linen px-2 transition-colors"><span>CLEAN SEVEN™ PROMISE</span><span data-acc-icon>[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">100% aligned with Clean Seven™: zero silicones, zero PEGs, zero parabens, zero harsh sulfates, zero added fragrance or dyes, zero essential oils, zero drying alcohols, and zero microplastics.</div></div>
+          <div class="border-b border-ink"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between text-left font-mono text-xs font-semibold tracking-wider hover:bg-linen px-2 transition-colors"><span>CLINICAL TESTING &amp; SAFETY</span><span data-acc-icon>[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Independently in-vivo tested and passed for SPF 50+ (ISO 24444) and PA++++ broad-spectrum protection. Completed dermatologist-monitored human patch testing with zero irritation—officially dermatologist-tested for daily sensitive-skin tolerance.</div></div>
+          <div class="border-b border-ink"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between text-left font-mono text-xs font-semibold tracking-wider hover:bg-linen px-2 transition-colors"><span>SHIPPING &amp; RETURNS</span><span data-acc-icon>[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Free launch express shipping across India on all orders—no minimum spend. Dispatched within 24 business hours in protective packaging. Easy 14-day return support on unopened or transit-damaged orders.</div></div>
+          <div class="border-b border-ink"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between text-left font-mono text-xs font-semibold tracking-wider hover:bg-linen px-2 transition-colors"><span>REGULATORY, ORIGIN &amp; PACKAGING DETAILS</span><span data-acc-icon>[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Generic Name: Sunscreen Fluid · Net Quantity: 50 ml / 1.69 fl. oz. (₹25.98 / ml) · Country of Origin: India · Best Before: 24 months from manufacturing date. Mfg. Lic. No.: {{ settings.mfg_lic_no }}. Marketed by {{ settings.company_name }}, {{ settings.office_address }}. Manufactured by {{ settings.manufacturer }}. Consumer Care: {{ settings.support_email }} · {{ settings.support_phone }}.</div></div>
+        {%- else -%}
+          <div class="border-b border-ink"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="true" class="w-full py-4 flex items-center justify-between text-left font-mono text-xs font-semibold tracking-wider hover:bg-linen px-2 transition-colors"><span>HOW TO USE &amp; DOSAGE</span><span data-acc-icon>[−]</span></button><div data-acc-body class="px-2 pb-5 text-sm text-graphite leading-relaxed">Dispense 1–2 pumps onto damp palms. Massage gently across wet face and neck for 45–60 seconds—allowing the mild surfactant matrix to dissolve sebum and Daily Shield sunscreen—then rinse thoroughly with cool or lukewarm water. Use morning and evening.</div></div>
+          <div class="border-b border-ink"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between text-left font-mono text-xs font-semibold tracking-wider hover:bg-linen px-2 transition-colors"><span>KEY FORMULATION ARCHITECTURE</span><span data-acc-icon>[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Powered by a calibrated non-sulfate amphoteric and glucoside cleansing system paired with skin-identical humectants and naturally derived rheology modifiers. Full INCI declaration is printed on every outer carton and available on request via support.</div></div>
+          <div class="border-b border-ink"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between text-left font-mono text-xs font-semibold tracking-wider hover:bg-linen px-2 transition-colors"><span>CLEAN SEVEN™ PROMISE</span><span data-acc-icon>[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Formulated strictly without silicones, PEGs, parabens, harsh sulfates (SLS/SLES), added fragrance or dyes, essential oils, drying alcohols, synthetic acrylic polymers, or microplastics.</div></div>
+          <div class="border-b border-ink"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between text-left font-mono text-xs font-semibold tracking-wider hover:bg-linen px-2 transition-colors"><span>CLINICAL TESTING &amp; SAFETY</span><span data-acc-icon>[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Completed dermatologist-monitored human patch testing with zero irritation—officially dermatologist-tested for twice-daily use on sensitive, oily, combination, and acne-prone skin.</div></div>
+          <div class="border-b border-ink"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between text-left font-mono text-xs font-semibold tracking-wider hover:bg-linen px-2 transition-colors"><span>SHIPPING, SHATTER-SAFE PACKAGING &amp; RETURNS</span><span data-acc-icon>[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Free launch express shipping across India on all orders—no minimum spend. Dispatched within 24 business hours in custom shatter-safe transit cushioning, backed by instant replacement if damaged in transit and 14-day unopened returns.</div></div>
+          <div class="border-b border-ink"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between text-left font-mono text-xs font-semibold tracking-wider hover:bg-linen px-2 transition-colors"><span>REGULATORY, ORIGIN &amp; PACKAGING DETAILS</span><span data-acc-icon>[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Generic Name: Daily Face Cleanser · Net Quantity: 150 ml / 5.07 fl. oz. (₹6.66 / ml) · Country of Origin: India · Best Before: 24 months from manufacturing date. Mfg. Lic. No.: {{ settings.mfg_lic_no }}. Marketed by {{ settings.company_name }}, {{ settings.office_address }}. Manufactured by {{ settings.manufacturer }}. Consumer Care: {{ settings.support_email }} · {{ settings.support_phone }}.</div></div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION C: WEAR-TEST LOGS & FITZPATRICK SELECTOR -->
+<section class="border-b border-ink bg-linen">
+  <div class="max-w-[1440px] mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="font-mono text-xs tracking-[0.16em] text-olive font-semibold mb-2">CLINICAL &amp; WEAR-TEST LOGS</div>
+        <h2 class="font-serif text-3xl sm:text-4xl">Real-climate skin-profile verification</h2>
+      </div>
+      <div class="font-mono text-xs text-graphite border border-ink bg-parchment px-3 py-1.5">
+        {%- if is_sun -%}IN-VIVO SPF 50+ PA++++ · DERMATOLOGIST PATCH-TESTED{%- else -%}pH 5.5 VERIFIED · DERMATOLOGIST PATCH-TESTED{%- endif -%}
+      </div>
+    </div>
+
+    {%- if is_sun -%}
+      <div class="mb-8 border border-ink bg-parchment p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs tracking-[0.12em] mb-3.5">
+          <span class="text-ink font-semibold">CHECK ZERO-CAST FINISH FOR YOUR SKIN TONE</span>
+          <span class="text-olive font-semibold">0% WHITE CAST · III–V</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5 mb-3.5">
+          <button type="button" onclick="mqSetSkinTone('III', this)" class="p-2.5 sm:p-3 text-left border transition-colors border-hairline bg-parchment hover:border-ink/50" data-tone-btn="III">
+            <div class="flex items-center gap-2 mb-1"><span class="w-4 h-4 inline-block border border-ink/40 shrink-0" style="background:#D9A782"></span><span class="font-mono text-xs font-semibold text-ink">TYPE III</span></div>
+            <div class="font-mono text-[11px] text-graphite truncate">Light–Medium</div>
+          </button>
+          <button type="button" onclick="mqSetSkinTone('IV', this)" class="p-2.5 sm:p-3 text-left border transition-colors border-ink bg-linen" data-tone-btn="IV">
+            <div class="flex items-center gap-2 mb-1"><span class="w-4 h-4 inline-block border border-ink/40 shrink-0" style="background:#B37A52"></span><span class="font-mono text-xs font-semibold text-ink">TYPE IV</span></div>
+            <div class="font-mono text-[11px] text-graphite truncate">Olive–Wheat</div>
+          </button>
+          <button type="button" onclick="mqSetSkinTone('V', this)" class="p-2.5 sm:p-3 text-left border transition-colors border-hairline bg-parchment hover:border-ink/50" data-tone-btn="V">
+            <div class="flex items-center gap-2 mb-1"><span class="w-4 h-4 inline-block border border-ink/40 shrink-0" style="background:#7D4E32"></span><span class="font-mono text-xs font-semibold text-ink">TYPE V</span></div>
+            <div class="font-mono text-[11px] text-graphite truncate">Deep–Rich</div>
+          </button>
+        </div>
+        <p id="skin-tone-verdict" class="text-xs sm:text-sm text-ink/90 bg-linen/70 px-3.5 py-2.5 border-l-2 border-olive leading-relaxed">
+          Fitzpatrick IV (Olive–Wheat): True 0% grey cast in direct Indian sunlight &amp; 38°C+ humidity. Zero pilling on reapplication.
+        </p>
+      </div>
+    {%- endif -%}
+
+    {%- if settings.show_placeholder_flags -%}
+      <div class="mb-4 p-3 border border-amberpharma text-amberpharma font-mono text-xs tracking-wider bg-parchment">PLACEHOLDER CONTENT — REPLACE WITH REAL PANEL / LAB DATA BEFORE LAUNCH</div>
+    {%- endif -%}
+
+    <div class="border-t border-l border-ink grid grid-cols-1 lg:grid-cols-3 bg-parchment">
+      {%- if is_sun -%}
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between font-mono text-xs tracking-widest pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">LOG 01 · WEAR TEST</span><span class="text-amberpharma">[SAMPLE DATA]</span></div><div class="grid grid-cols-2 gap-3 font-mono text-xs mb-5 pb-4 border-b border-hairline"><div><div class="text-graphite">SKIN TYPE</div><div class="text-ink font-semibold mt-0.5">Oily / Acne-Prone</div></div><div><div class="text-graphite">CLIMATE / CITY</div><div class="text-ink font-semibold mt-0.5">Mumbai · 34°C Humid</div></div><div><div class="text-graphite">WHITE CAST</div><div class="text-olive font-semibold mt-0.5">None (Fitzpatrick IV)</div></div><div><div class="text-graphite">FINISH / PILLING</div><div class="text-ink font-semibold mt-0.5">Satin-matte · zero pill</div></div></div><p class="text-sm text-ink leading-relaxed">“Sets in under a minute with zero midday grease slick. Reapplied twice outdoors without balling or stinging around the eyes.”</p></article>
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between font-mono text-xs tracking-widest pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">LOG 02 · WEAR TEST</span><span class="text-amberpharma">[SAMPLE DATA]</span></div><div class="grid grid-cols-2 gap-3 font-mono text-xs mb-5 pb-4 border-b border-hairline"><div><div class="text-graphite">SKIN TYPE</div><div class="text-ink font-semibold mt-0.5">Combination / Sensitive</div></div><div><div class="text-graphite">CLIMATE / CITY</div><div class="text-ink font-semibold mt-0.5">Ahmedabad · 40°C Dry Heat</div></div><div><div class="text-graphite">WHITE CAST</div><div class="text-olive font-semibold mt-0.5">None (Fitzpatrick V)</div></div><div><div class="text-graphite">FINISH / PILLING</div><div class="text-ink font-semibold mt-0.5">Weightless · zero sting</div></div></div><p class="text-sm text-ink leading-relaxed">“Feels like a calm serum rather than a clinical SPF 50+. No silicone suffocation, no perfume redness, and washes off cleanly at night.”</p></article>
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between font-mono text-xs tracking-widest pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">LOG 03 · DERM PANEL</span><span class="text-amberpharma">[SAMPLE DATA]</span></div><div class="grid grid-cols-2 gap-3 font-mono text-xs mb-5 pb-4 border-b border-hairline"><div><div class="text-graphite">SKIN TYPE</div><div class="text-ink font-semibold mt-0.5">Reactive / Barrier-Prone</div></div><div><div class="text-graphite">CLIMATE / CITY</div><div class="text-ink font-semibold mt-0.5">Bengaluru · Daily Commute</div></div><div><div class="text-graphite">PATCH TOLERANCE</div><div class="text-olive font-semibold mt-0.5">Passed · 0% reaction</div></div><div><div class="text-graphite">FINISH / PILLING</div><div class="text-ink font-semibold mt-0.5">Breathable · under makeup</div></div></div><p class="text-sm text-ink leading-relaxed">“Zero congestion after 28 consecutive days of morning use. The 50 ml airless pump keeps dosage consistent without waste.”</p></article>
+      {%- else -%}
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between font-mono text-xs tracking-widest pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">LOG 01 · WEAR TEST</span><span class="text-amberpharma">[SAMPLE DATA]</span></div><div class="grid grid-cols-2 gap-3 font-mono text-xs mb-5 pb-4 border-b border-hairline"><div><div class="text-graphite">SKIN TYPE</div><div class="text-ink font-semibold mt-0.5">Oily / Combination</div></div><div><div class="text-graphite">CLIMATE / CITY</div><div class="text-ink font-semibold mt-0.5">Chennai · 36°C Humid</div></div><div><div class="text-graphite">SPF REMOVAL</div><div class="text-olive font-semibold mt-0.5">Complete (single wash)</div></div><div><div class="text-graphite">POST-RINSE FEEL</div><div class="text-ink font-semibold mt-0.5">Zero tightness</div></div></div><p class="text-sm text-ink leading-relaxed">“Clears Daily Shield and end-of-day sweat in one 60-second wash. No tight forehead feeling and noticeably less midday rebound shine.”</p></article>
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between font-mono text-xs tracking-widest pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">LOG 02 · DERM PANEL</span><span class="text-amberpharma">[SAMPLE DATA]</span></div><div class="grid grid-cols-2 gap-3 font-mono text-xs mb-5 pb-4 border-b border-hairline"><div><div class="text-graphite">SKIN TYPE</div><div class="text-ink font-semibold mt-0.5">Sensitive / Active-Routine</div></div><div><div class="text-graphite">CLIMATE / CITY</div><div class="text-ink font-semibold mt-0.5">Delhi · Urban Pollution</div></div><div><div class="text-graphite">PATCH TOLERANCE</div><div class="text-olive font-semibold mt-0.5">Passed · 0% reaction</div></div><div><div class="text-graphite">POST-RINSE FEEL</div><div class="text-ink font-semibold mt-0.5">Calm · pH 5.5 comfort</div></div></div><p class="text-sm text-ink leading-relaxed">“Zero stinging even on nights using prescription retinoids. The cushioned micro-lather rinses cleanly without leaving a filmy residue.”</p></article>
+        <article class="border-r border-b border-ink p-6 sm:p-7"><div class="flex items-center justify-between font-mono text-xs tracking-widest pb-3 mb-4 border-b border-hairline"><span class="text-amberpharma font-semibold">LOG 03 · WEAR TEST</span><span class="text-amberpharma">[SAMPLE DATA]</span></div><div class="grid grid-cols-2 gap-3 font-mono text-xs mb-5 pb-4 border-b border-hairline"><div><div class="text-graphite">SKIN TYPE</div><div class="text-ink font-semibold mt-0.5">Acne-Prone / Dehydrated</div></div><div><div class="text-graphite">CLIMATE / CITY</div><div class="text-ink font-semibold mt-0.5">Pune · Hard Water</div></div><div><div class="text-graphite">RINSE CLARITY</div><div class="text-olive font-semibold mt-0.5">100% residue-free</div></div><div><div class="text-graphite">POST-RINSE FEEL</div><div class="text-ink font-semibold mt-0.5">Supple · unscented</div></div></div><p class="text-sm text-ink leading-relaxed">“Rinses effortlessly even in hard tap water. Having zero fragrance or essential oils makes it an easy permanent fixture by the sink.”</p></article>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION D: PRODUCT FAQS -->
+<section class="border-b border-ink bg-parchment">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+    <div class="lg:col-span-4 p-4 xs:p-5 sm:p-8 lg:p-16 border-b lg:border-b-0 lg:border-r border-ink">
+      <div class="font-mono text-xs tracking-[0.16em] text-amberpharma mb-2">FREQUENTLY ASKED</div>
+      <h2 class="font-serif text-3xl sm:text-4xl mb-4">Questions about {{ short_name }}</h2>
+      <p class="text-sm text-graphite leading-relaxed">
+        Straightforward clinical answers on testing, Indian climate wear, and daily pairing.
+      </p>
+    </div>
+
+    <div class="lg:col-span-8 p-4 xs:p-5 sm:p-8 lg:p-16">
+      <div class="border-t border-hairline" data-mq-accordion-group>
+        {%- if is_sun -%}
+          <div class="border-b border-hairline"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:bg-linen/60 px-2 transition-colors"><span>Is Daily Shield independently in-vivo tested for SPF 50+ PA++++?</span><span data-acc-icon class="font-mono text-xs text-graphite shrink-0">[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Yes. Daily Shield has undergone independent in-vivo clinical testing and passed with strong broad-spectrum UVA (PA++++) and UVB (SPF 50+) results, alongside dermatologist patch testing.</div></div>
+          <div class="border-b border-hairline"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:bg-linen/60 px-2 transition-colors"><span>Does Daily Shield leave a white cast on deeper Indian skin tones?</span><span data-acc-icon class="font-mono text-xs text-graphite shrink-0">[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">No. It blends completely transparent across Fitzpatrick III–VI skin tones with zero greyness, chalkiness, or purple cast.</div></div>
+          <div class="border-b border-hairline"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:bg-linen/60 px-2 transition-colors"><span>Will it make oily skin greasy or cause sweating in humid weather?</span><span data-acc-icon class="font-mono text-xs text-graphite shrink-0">[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">It was engineered specifically to prevent that. By eliminating heavy occlusive silicones and waxy thickeners, it sets to a breathable satin-matte finish that stays comfortable in high heat and humidity.</div></div>
+          <div class="border-b border-hairline"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:bg-linen/60 px-2 transition-colors"><span>Does it sting eyes when sweating?</span><span data-acc-icon class="font-mono text-xs text-graphite shrink-0">[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Daily Shield is formulated without fragrance, essential oils, or drying alcohols and sets into a stable, sweat-resilient film designed to minimize migration and eye discomfort.</div></div>
+        {%- else -%}
+          <div class="border-b border-hairline"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:bg-linen/60 px-2 transition-colors"><span>Is Balancing Cleanser dermatologist-tested for sensitive skin?</span><span data-acc-icon class="font-mono text-xs text-graphite shrink-0">[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Yes. Balancing Cleanser has passed dermatologist-monitored patch testing with zero irritation and is formulated at skin-friendly pH 5.5 without sulfates, fragrance, or essential oils.</div></div>
+          <div class="border-b border-hairline"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:bg-linen/60 px-2 transition-colors"><span>Does Balancing Cleanser remove sunscreen completely without a separate cleansing oil?</span><span data-acc-icon class="font-mono text-xs text-graphite shrink-0">[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">Yes. It is specifically calibrated to lift Daily Shield SPF 50+ PA++++, sweat, and daily sebum in a single 60-second wash. If you wear heavy waterproof makeup, simply cleanse twice.</div></div>
+          <div class="border-b border-hairline"><button type="button" onclick="mqToggleAccordion(this)" aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:bg-linen/60 px-2 transition-colors"><span>Will it feel drying or tight on combination or sensitive skin?</span><span data-acc-icon class="font-mono text-xs text-graphite shrink-0">[+]</span></button><div data-acc-body class="hidden px-2 pb-5 text-sm text-graphite leading-relaxed">No. Because it avoids harsh sulfates (SLS/SLES) and drying alcohols and stays balanced at pH 5.5, it cleanses thoroughly while leaving the skin barrier calm and supple.</div></div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MEDIQUS PDP",
+  "settings": []
+}
+{% endschema %}

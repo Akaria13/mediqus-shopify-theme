@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "showcase": {
+      "type": "mediqus-two-step-showcase",
+      "settings": {}
+    }
+  },
+  "order": [
+    "showcase"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "current": {
+    "show_placeholder_flags": true,
+    "duo_discount_inr": 199,
+    "max_qty_per_sku": 5,
+    "low_stock_threshold": 10
+  }
+}

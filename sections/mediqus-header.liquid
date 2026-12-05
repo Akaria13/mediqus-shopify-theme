@@ -1,0 +1,99 @@
+{%- assign mq_sunscreen = all_products['daily-shield'] -%}
+{%- assign mq_cleanser = all_products['balancing-cleanser'] -%}
+{%- assign mq_duo_price = 2099 -%}
+{%- if mq_sunscreen != blank and mq_cleanser != blank -%}
+  {%- assign mq_duo_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: 19900 -%}
+  {%- assign mq_duo_price = mq_duo_paise | divided_by: 100 -%}
+{%- endif -%}
+
+<div id="site-top-chrome" class="fixed top-0 left-0 right-0 z-40 top-chrome">
+  <!-- Announcement Bar -->
+  <div class="bg-ink text-parchment border-b border-graphite/50 h-8 flex items-center">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 font-mono text-xs tracking-[0.08em] uppercase whitespace-nowrap overflow-hidden">
+      <span class="hidden sm:inline">LAUNCH OFFER · FREE EXPRESS SHIPPING ON ALL ORDERS</span>
+      <span class="sm:hidden">FREE LAUNCH SHIPPING</span>
+      <button id="announce-duo" type="button" onclick="mqAddDailyDuo(this)" class="underline underline-offset-4 hover:text-uv transition-colors shrink-0">
+        <span class="hidden sm:inline">SAVE ₹{{ settings.duo_discount_inr | default: 199 }} ON THE DAILY DUO — ₹{{ mq_duo_price }}</span>
+        <span class="sm:hidden">DAILY DUO — ₹{{ mq_duo_price }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 50/50 Swiss Architectural Grid Header (56px) -->
+  <header class="bg-parchment border-t border-ink border-b-2 border-ink">
+    <div class="max-w-[1440px] mx-auto h-14 flex items-center justify-between lg:grid lg:grid-cols-2">
+      <!-- Left 50% -->
+      <div class="w-full h-full pl-3 xs:pl-4 sm:pl-6 lg:pl-8 pr-3 xs:pr-4 sm:pr-6 lg:pr-0 flex items-center justify-between lg:border-r lg:border-ink">
+        <div class="flex items-center gap-3">
+          <a href="{{ routes.root_url }}" class="flex items-center gap-3 text-left focus:outline-none group">
+            <span class="font-mono text-sm xs:text-base sm:text-lg font-semibold tracking-[0.14em] xs:tracking-[0.22em] sm:tracking-[0.26em] text-ink group-hover:text-amberpharma transition-colors">MEDIQUS</span>
+            <span class="hidden xl:inline-block font-mono text-xs tracking-[0.12em] text-graphite border-l border-hairline pl-3 whitespace-nowrap">
+              CLEAN SEVEN™ CLINICAL
+            </span>
+          </a>
+        </div>
+
+        <a href="{{ routes.account_url }}" class="hidden lg:flex h-full px-5 border-l border-hairline items-center justify-center font-mono text-xs tracking-[0.04em] text-graphite hover:bg-linen hover:text-ink transition-colors whitespace-nowrap">
+          <span>ACCOUNT · ORDERS</span>
+        </a>
+
+        <!-- Mobile Controls -->
+        <div class="flex items-center gap-2 lg:hidden shrink-0">
+          <button type="button" onclick="mqOpenCart()" aria-label="Open bag" class="h-10 px-3 border border-ink bg-uv text-ink font-semibold hover:bg-ink hover:text-uv font-mono text-xs tracking-[0.06em] transition-colors flex items-center gap-1.5">
+            <span>BAG</span>
+            <span id="mobile-bag-count" class="font-semibold">[{{ cart.item_count }}]</span>
+          </button>
+          <button type="button" onclick="mqToggleMobileMenu()" class="h-10 px-3 border border-ink bg-parchment text-ink font-mono text-xs tracking-[0.06em] hover:bg-linen transition-colors flex items-center gap-1.5" aria-label="Toggle Menu">
+            <span aria-hidden="true" class="text-sm leading-none">≡</span>
+            <span>MENU</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right 50% -->
+      <nav class="hidden lg:grid lg:grid-cols-4 h-full font-mono text-xs tracking-[0.02em]" aria-label="Primary Navigation">
+        <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}"
+           class="h-full px-1 border-r border-hairline flex items-center justify-center text-center whitespace-nowrap transition-colors {% if product.handle == 'daily-shield' %}bg-linen text-ink font-semibold shadow-[inset_0_-3px_0_0_#1B1A17]{% else %}hover:bg-linen{% endif %}">
+          01 DAILY SHIELD
+        </a>
+        <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}"
+           class="h-full px-1 border-r border-hairline flex items-center justify-center text-center whitespace-nowrap transition-colors {% if product.handle == 'balancing-cleanser' %}bg-linen text-ink font-semibold shadow-[inset_0_-3px_0_0_#1B1A17]{% else %}hover:bg-linen{% endif %}">
+          02 CLEANSER
+        </a>
+        <a href="/pages/philosophy"
+           class="h-full px-1 border-r border-ink flex items-center justify-center text-center whitespace-nowrap transition-colors {% if page.handle == 'philosophy' %}bg-linen text-ink font-semibold shadow-[inset_0_-3px_0_0_#1B1A17]{% else %}hover:bg-linen{% endif %}">
+          PHILOSOPHY
+        </a>
+        <button type="button" onclick="mqOpenCart()" aria-label="Open bag" class="h-full px-2 bg-uv text-ink font-semibold hover:bg-ink hover:text-uv transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
+          <span>BAG</span>
+          <span id="nav-bag-count" class="font-semibold">[{{ cart.item_count }}]</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-ink bg-parchment font-mono text-xs tracking-wider">
+      <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="w-full text-left px-4 sm:px-6 py-3.5 border-b border-hairline hover:bg-linen flex items-center justify-between">
+        <span>01 · DAILY SHIELD SPF 50+ (50 ML)</span>
+        <span class="text-xs text-amberpharma">HERO</span>
+      </a>
+      <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="block w-full text-left px-4 sm:px-6 py-3.5 border-b border-hairline hover:bg-linen">
+        02 · BALANCING CLEANSER (150 ML)
+      </a>
+      <a href="/pages/philosophy" class="block w-full text-left px-4 sm:px-6 py-3.5 border-b border-hairline hover:bg-linen">
+        OUR PHILOSOPHY — CLEAN SEVEN™
+      </a>
+      <a href="{{ routes.account_url }}" class="w-full text-left px-4 sm:px-6 py-3.5 hover:bg-linen flex items-center justify-between">
+        <span>ACCOUNT · ORDERS</span>
+        <span class="text-xs text-olive">TRACKING</span>
+      </a>
+    </div>
+  </header>
+</div>
+
+{% schema %}
+{
+  "name": "MEDIQUS Header",
+  "settings": []
+}
+{% endschema %}

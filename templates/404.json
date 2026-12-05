@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "mediqus-404",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

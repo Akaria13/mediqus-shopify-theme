@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "mediqus-policy",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,23 @@
+<div class="w-full max-w-md mx-auto border border-ink bg-parchment max-h-full overflow-hidden">
+  <div class="px-3 py-2 lg:px-4 lg:py-3 border-b border-ink bg-ink text-parchment flex items-center justify-between font-mono text-[10px] lg:text-xs tracking-[0.1em]">
+    <span>CLINICAL VERIFICATION DOSSIER</span>
+    <span>{% if is_sun %}REF · 01{% else %}REF · 02{% endif %}</span>
+  </div>
+  <div class="divide-y divide-hairline font-mono text-[10px] lg:text-xs">
+    {%- if is_sun -%}
+      <div class="px-3 py-1.5 lg:px-4 lg:py-3 flex items-center justify-between gap-2"><span class="text-graphite truncate">IN-VIVO SPF 50+ PA++++</span><span class="font-semibold text-right shrink-0 text-olive">PASSED · ISO 24444 / 24442</span></div>
+      <div class="px-3 py-1.5 lg:px-4 lg:py-3 flex items-center justify-between gap-2"><span class="text-graphite truncate">DERMATOLOGIST PATCH TEST</span><span class="font-semibold text-right shrink-0 text-olive">[Outcome per dermatologist report]</span></div>
+      <div class="px-3 py-1.5 lg:px-4 lg:py-3 flex items-center justify-between gap-2"><span class="text-graphite truncate">CLEAN SEVEN™ AUDIT</span><span class="font-semibold text-right shrink-0 text-ink">7 / 7 EXCLUDED</span></div>
+      <div class="px-3 py-1.5 lg:px-4 lg:py-3 flex items-center justify-between gap-2"><span class="text-graphite truncate">HUMIDITY &amp; SWEAT WEAR</span><span class="font-semibold text-right shrink-0 text-ink">INDIAN CLIMATE CALIBRATED</span></div>
+    {%- else -%}
+      <div class="px-3 py-1.5 lg:px-4 lg:py-3 flex items-center justify-between gap-2"><span class="text-graphite truncate">pH 5.5 BARRIER INTEGRITY</span><span class="font-semibold text-right shrink-0 text-olive">VERIFIED · NON-STRIPPING</span></div>
+      <div class="px-3 py-1.5 lg:px-4 lg:py-3 flex items-center justify-between gap-2"><span class="text-graphite truncate">DERMATOLOGIST PATCH TEST</span><span class="font-semibold text-right shrink-0 text-olive">[Outcome per dermatologist report]</span></div>
+      <div class="px-3 py-1.5 lg:px-4 lg:py-3 flex items-center justify-between gap-2"><span class="text-graphite truncate">CLEAN SEVEN™ AUDIT</span><span class="font-semibold text-right shrink-0 text-ink">7 / 7 EXCLUDED</span></div>
+      <div class="px-3 py-1.5 lg:px-4 lg:py-3 flex items-center justify-between gap-2"><span class="text-graphite truncate">SPF &amp; SEBUM REMOVAL</span><span class="font-semibold text-right shrink-0 text-ink">SINGLE-WASH CALIBRATED</span></div>
+    {%- endif -%}
+  </div>
+  <div class="px-3 py-1.5 lg:px-4 lg:py-2.5 border-t border-ink bg-linen font-mono text-[10px] lg:text-xs tracking-wider text-graphite flex justify-between">
+    <span>STATUS: {% if settings.show_placeholder_flags %}SAMPLE DATA{% else %}VERIFIED{% endif %}</span>
+    <span>MEDIQUS R&amp;D</span>
+  </div>
+</div>

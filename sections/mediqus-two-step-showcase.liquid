@@ -1,0 +1,112 @@
+{%- assign mq_sunscreen = all_products['daily-shield'] -%}
+{%- assign mq_cleanser = all_products['balancing-cleanser'] -%}
+{%- assign s_var = mq_sunscreen.selected_or_first_available_variant -%}
+{%- assign c_var = mq_cleanser.selected_or_first_available_variant -%}
+
+<section id="daily-system-showcase" class="border-b border-ink bg-parchment">
+  <div class="max-w-[1440px] mx-auto">
+    <div class="px-4 xs:px-5 sm:px-8 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-2 bg-linen/70">
+      <div class="flex items-center gap-2.5 font-mono text-xs tracking-[0.12em]">
+        <span class="font-semibold text-ink">STEP 01 AM</span>
+        <span class="text-amberpharma font-bold">→</span>
+        <span class="font-semibold text-ink">STEP 02 PM</span>
+      </div>
+      <span class="font-mono text-xs text-olive font-semibold">PAIR BOTH · SAVE ₹{{ settings.duo_discount_inr | default: 199 }}</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 mq-fold-split">
+      <!-- 01 Daily Shield -->
+      <article class="p-4 xs:p-5 sm:p-8 lg:p-14 flex flex-col justify-between border-b md:border-b-0 md:border-r border-ink">
+        <div>
+          <div class="flex items-center justify-between font-mono text-xs tracking-widest mb-4">
+            <span class="text-amberpharma font-semibold">01 · SHIELD &amp; PROTECT</span>
+            <span class="text-graphite uppercase">50 ML</span>
+          </div>
+          <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="block bg-linen/50 border border-hairline hover:border-ink overflow-hidden hard-hover aspect-[4/3] mb-5 sm:mb-6">
+            <img src="{{ 'showcase-daily-shield.webp' | asset_url }}"
+                 srcset="{{ 'showcase-daily-shield-720.webp' | asset_url }} 720w, {{ 'showcase-daily-shield.webp' | asset_url }} 1200w"
+                 sizes="(min-width: 768px) 46vw, 94vw"
+                 width="1200" height="896"
+                 alt="MEDIQUS 01 Daily Shield SPF 50+ PA++++ — Step 01 Shield & Protect"
+                 loading="lazy" decoding="async"
+                 class="w-full h-full object-cover">
+          </a>
+          <div class="flex items-center gap-2 mb-1">
+            <h2 class="font-serif text-3xl sm:text-4xl leading-[1.08] text-ink">
+              <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="hover:opacity-75 transition-opacity">Daily Shield</a>
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-graphite leading-relaxed mb-6">Invisible SPF 50+ PA++++ that sets matte in 45 seconds.</p>
+        </div>
+
+        <div class="pt-4 border-t border-hairline">
+          <div class="flex items-baseline justify-between mb-4 font-mono">
+            <div class="flex items-baseline gap-2.5">
+              <span class="text-2xl font-semibold text-ink">₹1,299</span>
+              <span class="text-sm text-graphite line-through">₹1,500</span>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 bg-ink text-parchment font-semibold">SAVE ₹201</span>
+          </div>
+          <div class="grid grid-cols-1 duo:grid-cols-2 gap-2.5 sm:gap-3">
+            {%- if mq_sunscreen.available -%}
+              <button type="button" onclick="mqAddToCart({{ s_var.id }}, 1, this)" class="btn-primary min-h-[52px] text-xs text-center">QUICK ADD</button>
+            {%- else -%}
+              <button type="button" onclick="mqOpenWaitlist('daily-shield')" class="btn-secondary min-h-[50px] text-xs text-center">SOLD OUT · NOTIFY ME</button>
+            {%- endif -%}
+            <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="btn-secondary min-h-[48px] text-xs text-center inline-flex items-center justify-center">VIEW DETAILS</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 Balancing Cleanser -->
+      <article class="p-4 xs:p-5 sm:p-8 lg:p-14 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between font-mono text-xs tracking-widest mb-4">
+            <span class="text-amberpharma font-semibold">02 · WASH &amp; RESET</span>
+            <span class="text-graphite uppercase">150 ML</span>
+          </div>
+          <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="block bg-linen/50 border border-hairline hover:border-ink overflow-hidden hard-hover aspect-[4/3] mb-5 sm:mb-6">
+            <img src="{{ 'showcase-balancing-cleanser.webp' | asset_url }}"
+                 srcset="{{ 'showcase-balancing-cleanser-720.webp' | asset_url }} 720w, {{ 'showcase-balancing-cleanser.webp' | asset_url }} 1200w"
+                 sizes="(min-width: 768px) 46vw, 94vw"
+                 width="1200" height="896"
+                 alt="MEDIQUS 02 Balancing Cleanser pH 5.5 — Step 02 Wash & Reset"
+                 loading="lazy" decoding="async"
+                 class="w-full h-full object-cover">
+          </a>
+          <div class="flex items-center gap-2 mb-1">
+            <h2 class="font-serif text-3xl sm:text-4xl leading-[1.08] text-ink">
+              <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="hover:opacity-75 transition-opacity">Balancing Cleanser</a>
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-graphite leading-relaxed mb-6">Lifts SPF 50+ and humid-climate sebum in one pH 5.5 wash.</p>
+        </div>
+
+        <div class="pt-4 border-t border-hairline">
+          <div class="flex items-baseline justify-between mb-4 font-mono">
+            <div class="flex items-baseline gap-2.5">
+              <span class="text-2xl font-semibold text-ink">₹999</span>
+              <span class="text-sm text-graphite line-through">₹1,199</span>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 bg-ink text-parchment font-semibold">SAVE ₹200</span>
+          </div>
+          <div class="grid grid-cols-1 duo:grid-cols-2 gap-2.5 sm:gap-3">
+            {%- if mq_cleanser.available -%}
+              <button type="button" onclick="mqAddToCart({{ c_var.id }}, 1, this)" class="btn-primary min-h-[52px] text-xs text-center">QUICK ADD</button>
+            {%- else -%}
+              <button type="button" onclick="mqOpenWaitlist('balancing-cleanser')" class="btn-secondary min-h-[50px] text-xs text-center">SOLD OUT · NOTIFY ME</button>
+            {%- endif -%}
+            <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="btn-secondary min-h-[48px] text-xs text-center inline-flex items-center justify-center">VIEW DETAILS</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MEDIQUS Two-Step Showcase",
+  "settings": []
+}
+{% endschema %}

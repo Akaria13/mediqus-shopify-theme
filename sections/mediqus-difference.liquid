@@ -1,0 +1,51 @@
+<section class="border-b border-ink bg-linen">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+    <div class="lg:col-span-5 p-4 xs:p-5 sm:p-8 lg:p-16 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between">
+      <div>
+        <div class="font-mono text-xs tracking-[0.16em] text-amberpharma font-semibold mb-3">THE MEDIQUS DIFFERENCE</div>
+        <h2 class="font-serif mq-h2 text-ink">
+          Why most clinical skincare fails the daily test.
+        </h2>
+      </div>
+      <div class="hidden lg:block pt-6 border-t border-hairline mt-8">
+        <button type="button" onclick="mqAddDailyDuo(this)" class="btn-primary px-6 min-h-[52px] text-xs">
+          START WITH THE DAILY DUO — ₹2,099
+        </button>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 p-4 xs:p-5 sm:p-8 lg:p-16 flex flex-col justify-center">
+      <div class="grid grid-cols-2 pb-3 border-b-2 border-ink font-mono text-[11px] tracking-[0.12em] uppercase">
+        <span class="text-graphite">TYPICAL FORMULAS</span>
+        <span class="text-olive font-semibold pl-3 sm:pl-4">MEDIQUS</span>
+      </div>
+      <div class="divide-y divide-hairline">
+        <div class="grid grid-cols-2 py-4 sm:py-5 gap-3 sm:gap-4">
+          <div class="text-xs sm:text-sm text-graphite leading-snug">Heavy silicone slip that traps sweat &amp; pills.</div>
+          <div class="text-xs sm:text-sm text-ink font-medium pl-3 sm:pl-4 border-l border-hairline leading-snug"><span class="text-olive font-mono font-semibold">45-sec breathable matte</span> — built for 38°C+ heat.</div>
+        </div>
+        <div class="grid grid-cols-2 py-4 sm:py-5 gap-3 sm:gap-4">
+          <div class="text-xs sm:text-sm text-graphite leading-snug">Chalky grey-violet cast on Indian skin tones.</div>
+          <div class="text-xs sm:text-sm text-ink font-medium pl-3 sm:pl-4 border-l border-hairline leading-snug"><span class="text-olive font-mono font-semibold">0% white cast</span> — invisible on Fitzpatrick III–V.</div>
+        </div>
+        <div class="grid grid-cols-2 py-4 sm:py-5 gap-3 sm:gap-4">
+          <div class="text-xs sm:text-sm text-graphite leading-snug">Stripping sulfates that trigger oil rebound.</div>
+          <div class="text-xs sm:text-sm text-ink font-medium pl-3 sm:pl-4 border-l border-hairline leading-snug"><span class="text-olive font-mono font-semibold">pH 5.5 barrier reset</span> — lifts SPF in one wash.</div>
+        </div>
+      </div>
+
+      <div class="lg:hidden mt-6 pt-5 border-t border-hairline">
+        <button type="button" onclick="mqAddDailyDuo(this)" class="btn-primary w-full sm:w-auto px-6 min-h-[52px] text-xs text-center">
+          START WITH THE DAILY DUO — ₹2,099
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MEDIQUS Difference",
+  "settings": []
+}
+{% endschema %}

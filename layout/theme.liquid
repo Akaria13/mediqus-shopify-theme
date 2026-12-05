@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>
+    {%- if template.name == 'index' -%}
+      MEDIQUS — Clean by Intention. Clinical by Science.
+    {%- else -%}
+      {{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}
+    {%- endif -%}
+  </title>
+
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- else -%}
+    <meta name="description" content="Clean Seven™ clinical skincare for Indian heat and humidity: Daily Shield SPF 50+ PA++++ sunscreen and pH 5.5 Balancing Cleanser. Free launch express shipping across India.">
+  {%- endif -%}
+
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:site_name" content="{{ shop.name | escape }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:title" content="{{ page_title | default: shop.name | escape }}">
+  <meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
+  <meta property="og:description" content="{{ page_description | default: 'In-vivo tested Daily Shield SPF 50+ PA++++ and pH 5.5 Balancing Cleanser. Engineered for Indian heat & humidity.' | escape }}">
+  {%- if template.name == 'product' and product.featured_image -%}
+    <meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">
+  {%- else -%}
+    <meta property="og:image" content="https:{{ 'daily-duo-hero.jpg' | asset_url }}">
+  {%- endif -%}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FCFCFB">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231B1A17'/%3E%3Ctext x='32' y='44' fill='%23F5F2EB' font-family='monospace' font-size='34' font-weight='700' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
+  {%- if template.name == 'index' -%}
+    <link rel="preload" as="image" href="{{ 'daily-duo-hero.webp' | asset_url }}" imagesrcset="{{ 'daily-duo-hero-720.webp' | asset_url }} 720w, {{ 'daily-duo-hero.webp' | asset_url }} 1440w" imagesizes="(min-width: 1024px) 44vw, 100vw" media="(min-width: 1024px)" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ '01-daily-shield-fig01-800x800.webp' | asset_url }}" media="(max-width: 1023px)" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ '02-balancing-cleanser-fig01-800x800.webp' | asset_url }}" media="(max-width: 1023px)" fetchpriority="high">
+  {%- endif -%}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  {{ 'mediqus.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+
+  {%- if template.name == 'product' -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": {{ product.title | json }},
+        "description": {{ product.description | strip_html | truncate: 320 | json }},
+        "brand": { "@type": "Brand", "name": "MEDIQUS" },
+        {%- if product.featured_image -%}
+        "image": "https:{{ product.featured_image | image_url: width: 1200 }}",
+        {%- endif -%}
+        "offers": {
+          "@type": "Offer",
+          "url": {{ canonical_url | json }},
+          "priceCurrency": {{ cart.currency.iso_code | json }},
+          "price": {{ product.selected_or_first_available_variant.price | divided_by: 100.0 | json }},
+          "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+        }
+      }
+    </script>
+  {%- endif -%}
+</head>
+<body class="mq-theme bg-parchment text-ink selection:bg-ink selection:text-parchment">
+  <a href="#MainContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-ink focus:text-parchment focus:px-4 focus:py-2 focus:font-mono focus:text-xs">
+    {{ 'general.accessibility.skip_to_content' | t }}
+  </a>
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" class="min-h-[100dvh] pt-[88px]{% if template.name == 'product' %} pb-[72px]{% endif %}" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {% render 'mediqus-cart-drawer' %}
+  {% if template.name == 'product' %}
+    {% render 'mediqus-sticky-cro-bar' %}
+  {% endif %}
+  {% render 'mediqus-modals' %}
+
+  {%- assign mq_sunscreen = all_products['daily-shield'] -%}
+  {%- assign mq_cleanser = all_products['balancing-cleanser'] -%}
+  {%- assign mq_sun_var = mq_sunscreen.selected_or_first_available_variant -%}
+  {%- assign mq_cln_var = mq_cleanser.selected_or_first_available_variant -%}
+
+  <script>
+    window.MEDIQUS_BOOT = {
+      template: {{ template.name | json }},
+      productHandle: {{ product.handle | default: '' | json }},
+      duoDiscountInr: {{ settings.duo_discount_inr | default: 199 | json }},
+      maxQtyPerSku: {{ settings.max_qty_per_sku | default: 5 | json }},
+      lowStockAt: {{ settings.low_stock_threshold | default: 10 | json }},
+      routes: {
+        cart: {{ routes.cart_url | json }},
+        cartAdd: {{ routes.cart_add_url | json }},
+        cartChange: {{ routes.cart_change_url | json }},
+        cartUpdate: {{ routes.cart_update_url | json }}
+      },
+      products: {
+        sunscreen: {
+          handle: 'daily-shield',
+          url: {{ mq_sunscreen.url | default: '/products/daily-shield' | json }},
+          variantId: {{ mq_sun_var.id | default: 0 | json }},
+          available: {{ mq_sunscreen.available | default: false | json }},
+          pricePaise: {{ mq_sun_var.price | default: 129900 | json }},
+          mrpPaise: {{ mq_sun_var.compare_at_price | default: 150000 | json }},
+          title: 'Daily Shield',
+          stepTag: '01 · SHIELD & PROTECT',
+          format: '50 ML · AIRLESS PUMP',
+          thumb: {{ '01-daily-shield-bag-200x200.webp' | asset_url | json }}
+        },
+        cleanser: {
+          handle: 'balancing-cleanser',
+          url: {{ mq_cleanser.url | default: '/products/balancing-cleanser' | json }},
+          variantId: {{ mq_cln_var.id | default: 0 | json }},
+          available: {{ mq_cleanser.available | default: false | json }},
+          pricePaise: {{ mq_cln_var.price | default: 99900 | json }},
+          mrpPaise: {{ mq_cln_var.compare_at_price | default: 119900 | json }},
+          title: 'Balancing Cleanser',
+          stepTag: '02 · WASH & RESET',
+          format: '150 ML · PUMP BOTTLE',
+          thumb: {{ '02-balancing-cleanser-bag-200x200.webp' | asset_url | json }}
+        }
+      },
+      cart: {{ cart | json }}
+    };
+  </script>
+  <script src="{{ 'mediqus.js' | asset_url }}" defer></script>
+</body>
+</html>

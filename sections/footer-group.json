@@ -1,0 +1,13 @@
+{
+  "name": "Footer Group",
+  "type": "footer",
+  "sections": {
+    "mediqus_footer": {
+      "type": "mediqus-footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "mediqus_footer"
+  ]
+}

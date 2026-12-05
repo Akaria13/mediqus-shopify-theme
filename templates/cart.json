@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "mediqus-cart-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
