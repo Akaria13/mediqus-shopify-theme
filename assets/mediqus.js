@@ -246,6 +246,7 @@
       '<div class="flex justify-between text-olive"><span>LAUNCH EXPRESS SHIPPING</span><span>FREE</span></div>' +
       '</div>';
 
+    const cartActionPath = safeRoutePath(BOOT.routes && BOOT.routes.cart, '/cart');
     footerEl.innerHTML =
       (isSyncing ? '<div class="sync-bar" aria-hidden="true"></div>' : '') +
       '<div class="flex items-center justify-between font-mono text-xs text-olive mb-1.5">' +
@@ -253,8 +254,10 @@
       (totalDiscount > 0 ? '<span>SAVING ' + fmtINR(totalDiscount) + '</span>' : '') +
       '</div>' +
       '<div class="flex justify-between font-mono text-sm font-semibold mb-3"><span>TOTAL</span><span>' + (isSyncing ? '<span class="sync-dots">···</span>' : fmtINR(cartState.total_price)) + '</span></div>' +
-      '<a href="/checkout" data-cart-action="checkout" class="w-full btn-checkout py-3.5 text-xs font-semibold text-center block ' + (isSyncing ? 'pointer-events-none opacity-60' : '') + '">' + (isSyncing ? 'UPDATING BAG...' : 'CHECKOUT →') + '</a>' +
-      '<div class="mt-2.5 text-center font-mono text-[11px] text-graphite">Prepaid express checkout · Free launch shipping across India</div>';
+      '<form action="' + esc(cartActionPath) + '" method="post" novalidate class="m-0">' +
+      '<button type="submit" name="checkout" data-cart-action="checkout" ' + (isSyncing ? 'disabled' : '') + ' class="w-full btn-checkout gokwik-checkout py-3.5 text-xs font-semibold text-center block ' + (isSyncing ? 'pointer-events-none opacity-60' : '') + '">' + (isSyncing ? 'UPDATING BAG...' : 'CHECKOUT →') + '</button>' +
+      '</form>' +
+      '<div class="mt-2.5 text-center font-mono text-[11px] text-graphite">Prepaid express checkout · UPI, Cards &amp; NetBanking · Free launch shipping</div>';
   }
 
   window.mqOpenCart = async function () {
@@ -441,11 +444,26 @@
         }
       });
     } else if (action === 'checkout') {
+      if (isSyncing) { e.preventDefault(); return; }
+      const origText = target.textContent;
       target.textContent = 'OPENING CHECKOUT...';
       const footer = document.getElementById('drawer-footer');
       if (footer && !footer.querySelector('.sync-bar')) {
         footer.insertAdjacentHTML('afterbegin', '<div class="sync-bar" aria-hidden="true"></div>');
       }
+      if (window.gokwikSdk && typeof window.gokwikSdk.initCheckout === 'function' && window.merchantInfo) {
+        e.preventDefault();
+        try {
+          window.gokwikSdk.initCheckout(window.merchantInfo);
+        } catch (err) {
+          window.location.assign('/checkout');
+        }
+      }
+      setTimeout(function () {
+        if (target && target.isConnected) target.textContent = origText;
+        const bar = footer && footer.querySelector('.sync-bar');
+        if (bar && !isSyncing) bar.remove();
+      }, 2500);
     }
   }
 

@@ -54,7 +54,9 @@
             <div class="flex justify-between font-mono text-xs text-olive mb-4"><span>LAUNCH EXPRESS SHIPPING</span><span>FREE</span></div>
             <div class="flex justify-between font-mono text-base font-semibold pt-3 border-t border-ink mb-6"><span>TOTAL</span><span>{{ cart.total_price | money_without_trailing_zeros }}</span></div>
           </div>
-          <a href="/checkout" class="w-full btn-checkout py-3.5 text-xs font-semibold text-center block">CHECKOUT →</a>
+          <form action="{{ routes.cart_url }}" method="post" novalidate class="m-0">
+            <button type="submit" name="checkout" class="w-full btn-checkout gokwik-checkout py-3.5 text-xs font-semibold text-center block">CHECKOUT →</button>
+          </form>
         </div>
       </div>
     {%- endif -%}
