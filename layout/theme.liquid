@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>
     {%- if template.name == 'index' -%}
       MEDIQUS — Clean by Intention. Clinical by Science.
@@ -66,7 +67,7 @@
         "description": {{ product.description | strip_html | truncate: 320 | json }},
         "brand": { "@type": "Brand", "name": "MEDIQUS" },
         {%- if product.featured_image -%}
-        "image": "https:{{ product.featured_image | image_url: width: 1200 }}",
+        "image": {{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},
         {%- endif -%}
         "offers": {
           "@type": "Offer",
@@ -160,6 +161,7 @@
       },
       cart: {{ cart | json }}
     };
+    if (window.MEDIQUS_BOOT.routes) Object.freeze(window.MEDIQUS_BOOT.routes);
   </script>
   <script src="{{ 'mediqus.js' | asset_url }}" defer></script>
 </body>

@@ -20,6 +20,19 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  function safeRoutePath(path, fallback) {
+    var p = String(path || fallback || '');
+    return /^\/(?!\/)[a-zA-Z0-9_\/.\-]+$/.test(p) ? p : fallback;
+  }
+
+  function safeImageUrl(url) {
+    var s = String(url || '').trim();
+    if (!s) return '';
+    if (s.startsWith('//')) s = 'https:' + s;
+    if (/^\/(?!\/)/.test(s) || /^https:\/\//i.test(s)) return s;
+    return '';
+  }
+
   function fmtINR(paise) {
     const rupees = Math.round(Number(paise || 0) / 100);
     return '₹' + rupees.toLocaleString('en-IN');
@@ -110,7 +123,9 @@
   }
 
   async function refreshCart() {
-    const res = await fetch((BOOT.routes && BOOT.routes.cart ? BOOT.routes.cart : '/cart') + '.js', {
+    const cartBase = safeRoutePath(BOOT.routes && BOOT.routes.cart, '/cart');
+    const res = await fetch(cartBase + '.js', {
+      credentials: 'same-origin',
       headers: { Accept: 'application/json' }
     });
     if (res.ok) {
@@ -182,7 +197,7 @@
     const itemsHTML = grouped.map(function (group) {
       const isSun = group.handle === 'daily-shield';
       const meta = isSun ? sunProd : clnProd;
-      const thumb = meta.thumb || group.image || '';
+      const thumb = safeImageUrl(meta.thumb || group.image || '');
       const stepTag = meta.stepTag || '';
       const fmt = meta.format || (group.variant_title || '');
       const atMax = group.quantity >= MAX_QTY;
@@ -274,8 +289,10 @@
   };
 
   async function postCart(path, body) {
-    const res = await fetch(path, {
+    const safePath = safeRoutePath(path, '/cart/change.js');
+    const res = await fetch(safePath, {
       method: 'POST',
+      credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(body)
     });
@@ -287,7 +304,7 @@
     const vid = Number(variantId);
     if (!vid) { window.mqShowToast('PRODUCT UNAVAILABLE'); return; }
     const orig = btn ? btn.innerHTML : '';
-    if (btn) { btn.disabled = true; btn.innerHTML = 'ADDING...'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'ADDING...'; }
     return enqueueCartOp(async function () {
       try {
         await refreshCart();
@@ -298,7 +315,7 @@
           return;
         }
         const addQty = Math.min(qty || 1, MAX_QTY - curQty);
-        await postCart((BOOT.routes && BOOT.routes.cartAdd ? BOOT.routes.cartAdd : '/cart/add') + '.js', {
+        await postCart(safeRoutePath(BOOT.routes && BOOT.routes.cartAdd, '/cart/add') + '.js', {
           items: [{ id: vid, quantity: addQty }]
         });
         await refreshCart();
@@ -320,7 +337,7 @@
     if (!cln.available && sun.available) return window.mqAddToCart(sun.variantId, 1, btn);
 
     const orig = btn ? btn.innerHTML : '';
-    if (btn) { btn.disabled = true; btn.innerHTML = 'ADDING DUO...'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'ADDING DUO...'; }
     return enqueueCartOp(async function () {
       try {
         await refreshCart();
@@ -328,7 +345,7 @@
         if (getVariantQty(sun.variantId) === 0) toAdd.push({ id: sun.variantId, quantity: 1 });
         if (getVariantQty(cln.variantId) === 0) toAdd.push({ id: cln.variantId, quantity: 1 });
         if (toAdd.length > 0) {
-          await postCart((BOOT.routes && BOOT.routes.cartAdd ? BOOT.routes.cartAdd : '/cart/add') + '.js', { items: toAdd });
+          await postCart(safeRoutePath(BOOT.routes && BOOT.routes.cartAdd, '/cart/add') + '.js', { items: toAdd });
           await refreshCart();
         } else {
           window.mqShowToast('THE DAILY DUO IS ALREADY IN YOUR BAG');
@@ -363,7 +380,7 @@
           return;
         }
         const targetLine = delta < 0 ? group.lines[group.lines.length - 1] : group.lines[0];
-        cartState = await postCart((BOOT.routes && BOOT.routes.cartChange ? BOOT.routes.cartChange : '/cart/change') + '.js', {
+        cartState = await postCart(safeRoutePath(BOOT.routes && BOOT.routes.cartChange, '/cart/change') + '.js', {
           id: targetLine.key,
           quantity: Math.max(0, targetLine.quantity + delta)
         });
@@ -385,7 +402,7 @@
     if (!group) return;
     const updates = {};
     group.lines.forEach(function (l) { updates[l.key] = 0; });
-    cartState = await postCart((BOOT.routes && BOOT.routes.cartUpdate ? BOOT.routes.cartUpdate : '/cart/update') + '.js', { updates: updates });
+    cartState = await postCart(safeRoutePath(BOOT.routes && BOOT.routes.cartUpdate, '/cart/update') + '.js', { updates: updates });
     updateBadges();
     lastRemoved = { variantId: vid, qty: group.quantity, title: group.product_title };
     window.mqShowToast('REMOVED ' + group.product_title.toUpperCase(), {
@@ -600,7 +617,8 @@
   };
   window.mqShowCookieBanner = function () { const el = document.getElementById('cookie-banner'); if (el) el.classList.remove('hidden'); };
   window.mqSetCookieConsent = function (v) {
-    try { localStorage.setItem('mdq_cookie', v); } catch (e) {}
+    var choice = v === 'all' ? 'all' : 'essential';
+    try { localStorage.setItem('mdq_cookie', choice); } catch (e) {}
     const el = document.getElementById('cookie-banner');
     if (el) el.classList.add('hidden');
   };
@@ -632,13 +650,20 @@
   document.addEventListener('DOMContentLoaded', function () {
     const drawer = document.getElementById('cart-drawer');
     if (drawer) drawer.addEventListener('click', handleDrawerClick);
+    const policySelect = document.getElementById('policy-select');
+    if (policySelect) {
+      policySelect.addEventListener('change', function () {
+        if (/^\/pages\/[a-z0-9-]+$/.test(this.value)) window.location.assign(this.value);
+      });
+    }
     updateBadges();
     handleScroll();
     try {
-      if (!localStorage.getItem('mdq_cookie')) window.mqShowCookieBanner();
+      const consent = localStorage.getItem('mdq_cookie');
+      if (consent !== 'all' && consent !== 'essential') window.mqShowCookieBanner();
       const savedPin = localStorage.getItem('mdq_pin_v1');
       const pinEl = document.getElementById('pdp-pin');
-      if (savedPin && pinEl) pinEl.value = savedPin;
+      if (savedPin && /^[1-9][0-9]{5}$/.test(savedPin) && pinEl) pinEl.value = savedPin;
     } catch (e) {}
   });
 })();

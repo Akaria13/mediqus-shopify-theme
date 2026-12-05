@@ -19,7 +19,7 @@
     <aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-ink p-4 sm:p-6 lg:p-8">
       <div class="lg:sticky lg:top-20 lg:max-h-[calc(100vh-88px)] lg:overflow-y-auto pr-1">
         <label for="policy-select" class="lg:hidden block font-mono text-xs tracking-widest text-graphite mb-2">POLICIES</label>
-        <select id="policy-select" onchange="if (this.value) window.location.href = this.value" class="lg:hidden w-full px-3.5 py-3 bg-parchment border border-ink font-sans text-base mb-4">
+        <select id="policy-select" class="lg:hidden w-full px-3.5 py-3 bg-parchment border border-ink font-sans text-base mb-4">
           <option value="/pages/privacy-policy" {% if h == 'privacy-policy' %}selected{% endif %}>Privacy Policy</option>
           <option value="/pages/terms-and-conditions" {% if h == 'terms-and-conditions' %}selected{% endif %}>Terms &amp; Conditions</option>
           <option value="/pages/cookie-policy" {% if h == 'cookie-policy' %}selected{% endif %}>Cookie Policy</option>
