@@ -4,8 +4,8 @@
     "theme_name": "MEDIQUS Clinical",
     "theme_version": "1.0.0",
     "theme_author": "MEDIQUS",
-    "theme_documentation_url": "https://github.com/Akaria13/dev-mediqus",
-    "theme_support_url": "https://github.com/Akaria13/dev-mediqus"
+    "theme_documentation_url": "https://github.com/Akaria13/mediqus-shopify-theme",
+    "theme_support_url": "https://github.com/Akaria13/mediqus-shopify-theme"
   },
   {
     "name": "Store & Compliance Settings",
@@ -103,6 +103,31 @@
         "id": "grievance_email",
         "label": "Grievance Officer email",
         "default": "[grievance@yourdomain.com]"
+      },
+      {
+        "type": "header",
+        "content": "Product Origin & Lab Certificates (2026 Compliance)"
+      },
+      {
+        "type": "select",
+        "id": "product_dietary_badge",
+        "label": "Legal Metrology formulation origin symbol",
+        "default": "veg",
+        "options": [
+          { "value": "veg", "label": "Vegetarian Origin (Green Dot)" },
+          { "value": "non_veg", "label": "Non-Vegetarian Origin (Brown Dot)" },
+          { "value": "hide", "label": "Hide Origin Symbol" }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "coa_sunscreen_url",
+        "label": "Daily Shield Lab COA PDF URL (Shopify Files / HTTPS)"
+      },
+      {
+        "type": "text",
+        "id": "coa_cleanser_url",
+        "label": "Balancing Cleanser Lab COA PDF URL (Shopify Files / HTTPS)"
       }
     ]
   }

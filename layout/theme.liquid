@@ -59,12 +59,17 @@
       }
     </script>
   {%- elsif template.name == 'product' -%}
+    {%- assign p_schema_var = product.selected_or_first_available_variant -%}
     <script type="application/ld+json">
       {
         "@context": "https://schema.org/",
         "@type": "Product",
         "name": {{ product.title | json }},
         "description": {{ product.description | strip_html | truncate: 320 | json }},
+        "sku": {{ p_schema_var.sku | default: product.handle | json }},
+        {%- if p_schema_var.barcode != blank -%}
+        "gtin": {{ p_schema_var.barcode | json }},
+        {%- endif -%}
         "brand": { "@type": "Brand", "name": "MEDIQUS" },
         {%- if product.featured_image -%}
         "image": {{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},
@@ -73,8 +78,35 @@
           "@type": "Offer",
           "url": {{ canonical_url | json }},
           "priceCurrency": {{ cart.currency.iso_code | json }},
-          "price": {{ product.selected_or_first_available_variant.price | divided_by: 100.0 | json }},
-          "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+          "price": {{ p_schema_var.price | divided_by: 100.0 | json }},
+          "priceValidUntil": "2027-12-31",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0",
+              "currency": "INR"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "IN"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
+            }
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "IN",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 14,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn"
+          }
         }
       }
     </script>

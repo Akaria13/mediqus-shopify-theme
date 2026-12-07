@@ -58,8 +58,50 @@
         <div class="text-ink font-semibold mt-1">Published prior to batch dispatch</div>
       </div>
     </div>
+    {%- assign sun_coa = settings.coa_sunscreen_url | strip -%}
+    {%- assign cln_coa = settings.coa_cleanser_url | strip -%}
+    {%- assign has_sun_coa = false -%}
+    {%- assign has_cln_coa = false -%}
+    {%- if sun_coa != blank -%}
+      {%- assign sun_h = sun_coa | slice: 0, 8 -%}
+      {%- assign sun_s = sun_coa | slice: 0, 1 -%}
+      {%- assign sun_p2 = sun_coa | slice: 0, 2 -%}
+      {%- if sun_h == 'https://' -%}
+        {%- assign has_sun_coa = true -%}
+      {%- elsif sun_s == '/' and sun_p2 != '//' -%}
+        {%- assign has_sun_coa = true -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if cln_coa != blank -%}
+      {%- assign cln_h = cln_coa | slice: 0, 8 -%}
+      {%- assign cln_s = cln_coa | slice: 0, 1 -%}
+      {%- assign cln_p2 = cln_coa | slice: 0, 2 -%}
+      {%- if cln_h == 'https://' -%}
+        {%- assign has_cln_coa = true -%}
+      {%- elsif cln_s == '/' and cln_p2 != '//' -%}
+        {%- assign has_cln_coa = true -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if has_sun_coa or has_cln_coa -%}
+      <div class="space-y-2 mb-4">
+        {%- if has_sun_coa -%}
+          <a href="{{ sun_coa | escape }}" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full py-3 px-4 font-mono text-xs font-semibold flex items-center justify-between">
+            <span>DAILY SHIELD SPF 50+ LAB COA (PDF)</span>
+            <span>OPEN ↗</span>
+          </a>
+        {%- endif -%}
+        {%- if has_cln_coa -%}
+          <a href="{{ cln_coa | escape }}" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full py-3 px-4 font-mono text-xs font-semibold flex items-center justify-between">
+            <span>BALANCING CLEANSER LAB COA (PDF)</span>
+            <span>OPEN ↗</span>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
     <p class="text-xs text-graphite leading-relaxed">
-      Full COA and INCI declaration available on request via {{ settings.support_email | default: 'support' }}.
+      Full COA PDFs and INCI declarations are available via {{ settings.support_email | default: 'support' }}.
     </p>
   </div>
 </div>
