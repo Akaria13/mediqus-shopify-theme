@@ -128,6 +128,24 @@
         "type": "text",
         "id": "coa_cleanser_url",
         "label": "Balancing Cleanser Lab COA PDF URL (Shopify Files / HTTPS)"
+      },
+      {
+        "type": "text",
+        "id": "patch_test_verdict",
+        "label": "Dermatologist patch test verdict (FIG 04 dossier)",
+        "default": "NON-IRRITANT · PASSED"
+      },
+      {
+        "type": "textarea",
+        "id": "sunscreen_inci",
+        "label": "Daily Shield full INCI declaration",
+        "default": "Full INCI declaration printed on every outer carton & published COA PDF."
+      },
+      {
+        "type": "textarea",
+        "id": "cleanser_inci",
+        "label": "Balancing Cleanser full INCI declaration",
+        "default": "Full pH 5.5 sulfate-free INCI declaration printed on every outer carton & published COA PDF."
       }
     ]
   }

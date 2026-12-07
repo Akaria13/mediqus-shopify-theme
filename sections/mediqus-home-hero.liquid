@@ -44,7 +44,7 @@
       </div>
 
       <div>
-        <button type="button" onclick="mqAddDailyDuo(this)" class="btn-primary w-full sm:w-auto px-7 min-h-[52px] text-xs font-semibold text-center inline-flex items-center justify-center">
+        <button type="button" data-mq-action="add-duo" class="btn-primary w-full sm:w-auto px-7 min-h-[52px] text-xs font-semibold text-center inline-flex items-center justify-center">
           {%- if s_avail and c_avail -%}
             SHOP THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}
           {%- elsif s_avail -%}

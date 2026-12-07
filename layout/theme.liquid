@@ -174,48 +174,47 @@
   {%- assign mq_sun_var = mq_sunscreen.selected_or_first_available_variant -%}
   {%- assign mq_cln_var = mq_cleanser.selected_or_first_available_variant -%}
 
-  <script>
-    window.MEDIQUS_BOOT = {
-      template: {{ template.name | json }},
-      productHandle: {{ product.handle | default: '' | json }},
-      duoDiscountInr: {{ settings.duo_discount_inr | default: 199 | json }},
-      maxQtyPerSku: {{ settings.max_qty_per_sku | default: 5 | json }},
-      lowStockAt: {{ settings.low_stock_threshold | default: 10 | json }},
-      routes: {
-        cart: {{ routes.cart_url | json }},
-        cartAdd: {{ routes.cart_add_url | json }},
-        cartChange: {{ routes.cart_change_url | json }},
-        cartUpdate: {{ routes.cart_update_url | json }}
+  <script id="mediqus-boot-data" type="application/json">
+    {
+      "template": {{ template.name | json }},
+      "productHandle": {{ product.handle | default: '' | json }},
+      "duoDiscountInr": {{ settings.duo_discount_inr | default: 199 | json }},
+      "maxQtyPerSku": {{ settings.max_qty_per_sku | default: 5 | json }},
+      "lowStockAt": {{ settings.low_stock_threshold | default: 10 | json }},
+      "routes": {
+        "cart": {{ routes.cart_url | json }},
+        "cartAdd": {{ routes.cart_add_url | json }},
+        "cartChange": {{ routes.cart_change_url | json }},
+        "cartUpdate": {{ routes.cart_update_url | json }}
       },
-      products: {
-        sunscreen: {
-          handle: 'daily-shield',
-          url: {{ mq_sunscreen.url | default: '/products/daily-shield' | json }},
-          variantId: {{ mq_sun_var.id | default: 0 | json }},
-          available: {{ mq_sunscreen.available | default: false | json }},
-          pricePaise: {{ mq_sun_var.price | default: 129900 | json }},
-          mrpPaise: {{ mq_sun_var.compare_at_price | default: 150000 | json }},
-          title: 'Daily Shield',
-          stepTag: '01 · SHIELD & PROTECT',
-          format: '50 ML · AIRLESS PUMP',
-          thumb: {{ '01-daily-shield-bag-200x200.webp' | asset_url | json }}
+      "products": {
+        "sunscreen": {
+          "handle": "daily-shield",
+          "url": {{ mq_sunscreen.url | default: '/products/daily-shield' | json }},
+          "variantId": {{ mq_sun_var.id | default: 0 | json }},
+          "available": {{ mq_sunscreen.available | default: false | json }},
+          "pricePaise": {{ mq_sun_var.price | default: 129900 | json }},
+          "mrpPaise": {{ mq_sun_var.compare_at_price | default: 150000 | json }},
+          "title": "Daily Shield",
+          "stepTag": "01 · SHIELD & PROTECT",
+          "format": "50 ML · AIRLESS PUMP",
+          "thumb": {{ '01-daily-shield-bag-200x200.webp' | asset_url | json }}
         },
-        cleanser: {
-          handle: 'balancing-cleanser',
-          url: {{ mq_cleanser.url | default: '/products/balancing-cleanser' | json }},
-          variantId: {{ mq_cln_var.id | default: 0 | json }},
-          available: {{ mq_cleanser.available | default: false | json }},
-          pricePaise: {{ mq_cln_var.price | default: 99900 | json }},
-          mrpPaise: {{ mq_cln_var.compare_at_price | default: 119900 | json }},
-          title: 'Balancing Cleanser',
-          stepTag: '02 · WASH & RESET',
-          format: '150 ML · PUMP BOTTLE',
-          thumb: {{ '02-balancing-cleanser-bag-200x200.webp' | asset_url | json }}
+        "cleanser": {
+          "handle": "balancing-cleanser",
+          "url": {{ mq_cleanser.url | default: '/products/balancing-cleanser' | json }},
+          "variantId": {{ mq_cln_var.id | default: 0 | json }},
+          "available": {{ mq_cleanser.available | default: false | json }},
+          "pricePaise": {{ mq_cln_var.price | default: 99900 | json }},
+          "mrpPaise": {{ mq_cln_var.compare_at_price | default: 119900 | json }},
+          "title": "Balancing Cleanser",
+          "stepTag": "02 · WASH & RESET",
+          "format": "150 ML · PUMP BOTTLE",
+          "thumb": {{ '02-balancing-cleanser-bag-200x200.webp' | asset_url | json }}
         }
       },
-      cart: {{ cart | json }}
-    };
-    if (window.MEDIQUS_BOOT.routes) Object.freeze(window.MEDIQUS_BOOT.routes);
+      "cart": {{ cart | json }}
+    }
   </script>
   <script src="{{ 'mediqus.js' | asset_url }}" defer></script>
 </body>

@@ -3,8 +3,8 @@
   <p class="font-medium mb-1">We use cookies</p>
   <p class="text-sm text-graphite leading-relaxed mb-4">Essential cookies keep your bag and checkout working. With your OK we also use analytics and advertising cookies. <a href="/pages/cookie-policy" class="underline underline-offset-4 text-ink">Cookie Policy</a></p>
   <div class="grid grid-cols-2 gap-2">
-    <button type="button" onclick="mqSetCookieConsent('essential')" class="btn-secondary py-3 text-xs">ESSENTIAL ONLY</button>
-    <button type="button" onclick="mqSetCookieConsent('all')" class="btn-primary py-3 text-xs">ACCEPT ALL</button>
+    <button type="button" data-mq-action="cookie-consent" data-consent="essential" class="btn-secondary py-3 text-xs">ESSENTIAL ONLY</button>
+    <button type="button" data-mq-action="cookie-consent" data-consent="all" class="btn-primary py-3 text-xs">ACCEPT ALL</button>
   </div>
 </div>
 
@@ -15,26 +15,26 @@
 </div>
 
 <!-- Back-in-stock Waitlist Modal -->
-<div id="waitlist-modal" onclick="if (event.target === this) mqCloseWaitlist()" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-ink/60" role="dialog" aria-modal="true" aria-labelledby="wl-title">
-  <form onsubmit="mqSubmitWaitlist(event)" class="w-full max-w-sm bg-parchment border border-ink p-6">
+<div id="waitlist-modal" data-mq-backdrop="waitlist" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-ink/60" role="dialog" aria-modal="true" aria-labelledby="wl-title">
+  <form data-mq-submit="waitlist" class="w-full max-w-sm bg-parchment border border-ink p-6">
     <input type="hidden" id="wl-item">
     <h2 id="wl-title" class="font-serif text-2xl mb-2">Get notified</h2>
     <p class="text-sm text-graphite mb-4 leading-relaxed">We will send one message on WhatsApp or SMS when it is back in stock. No other marketing.</p>
     <label for="wl-phone" class="block font-mono text-xs tracking-widest text-graphite mb-1.5">MOBILE NUMBER</label>
     <input id="wl-phone" data-fmt="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" class="w-full px-3.5 py-3.5 bg-parchment border border-ink text-base mb-4">
     <div class="grid grid-cols-2 gap-2">
-      <button type="button" onclick="mqCloseWaitlist()" class="btn-secondary py-3 text-xs">CANCEL</button>
+      <button type="button" data-mq-action="close-waitlist" class="btn-secondary py-3 text-xs">CANCEL</button>
       <button type="submit" class="btn-primary py-3 text-xs font-semibold">NOTIFY ME</button>
     </div>
   </form>
 </div>
 
 <!-- Clinical Verification Summary Modal -->
-<div id="lab-report-modal" onclick="if (event.target === this) mqCloseLabModal()" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-4 bg-ink/60" role="dialog" aria-modal="true" aria-labelledby="lab-modal-title">
+<div id="lab-report-modal" data-mq-backdrop="lab" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-4 bg-ink/60" role="dialog" aria-modal="true" aria-labelledby="lab-modal-title">
   <div class="w-full max-w-lg bg-parchment border border-ink p-6">
     <div class="flex items-center justify-between pb-3 mb-4 border-b border-ink">
       <span class="font-mono text-xs tracking-[0.14em] text-olive font-semibold">CLINICAL VERIFICATION SUMMARY</span>
-      <button type="button" onclick="mqCloseLabModal()" class="font-mono text-xs px-3 min-h-[44px] border border-ink hover:bg-ink hover:text-parchment">CLOSE [X]</button>
+      <button type="button" data-mq-action="close-lab" class="font-mono text-xs px-3 min-h-[44px] border border-ink hover:bg-ink hover:text-parchment">CLOSE [X]</button>
     </div>
     <h2 id="lab-modal-title" class="font-serif text-2xl sm:text-3xl text-ink mb-2">Independent Testing Dossier</h2>
     <p class="text-sm text-graphite leading-relaxed mb-5">

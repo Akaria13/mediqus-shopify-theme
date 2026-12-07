@@ -12,7 +12,7 @@
         </h2>
       </div>
       <div class="hidden lg:block pt-6 border-t border-hairline mt-8">
-        <button type="button" onclick="mqAddDailyDuo(this)" class="btn-primary px-6 min-h-[52px] text-xs">
+        <button type="button" data-mq-action="add-duo" class="btn-primary px-6 min-h-[52px] text-xs">
           START WITH THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}
         </button>
       </div>
@@ -39,7 +39,7 @@
       </div>
 
       <div class="lg:hidden mt-6 pt-5 border-t border-hairline">
-        <button type="button" onclick="mqAddDailyDuo(this)" class="btn-primary w-full sm:w-auto px-6 min-h-[52px] text-xs text-center">
+        <button type="button" data-mq-action="add-duo" class="btn-primary w-full sm:w-auto px-6 min-h-[52px] text-xs text-center">
           START WITH THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}
         </button>
       </div>

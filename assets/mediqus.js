@@ -1,5 +1,19 @@
 (function () {
-  const BOOT = window.MEDIQUS_BOOT || {};
+  function readBootConfig() {
+    if (window.MEDIQUS_BOOT) return window.MEDIQUS_BOOT;
+    const el = document.getElementById('mediqus-boot-data');
+    if (el && el.textContent) {
+      try {
+        const parsed = JSON.parse(el.textContent);
+        window.MEDIQUS_BOOT = parsed;
+        return parsed;
+      } catch (e) {}
+    }
+    return {};
+  }
+
+  const BOOT = readBootConfig();
+  if (BOOT.routes) { try { Object.freeze(BOOT.routes); } catch (e) {} }
   const MAX_QTY = BOOT.maxQtyPerSku || 5;
   const DUO_DISC = BOOT.duoDiscountInr || 199;
 
@@ -134,19 +148,30 @@
       if (titleEl) titleEl.textContent = 'Both AM Shield & PM Reset are in your bag';
       if (descEl) descEl.textContent = '₹' + DUO_DISC + ' duo discount + free express shipping apply automatically at checkout.';
       btn.textContent = 'OPEN APOTHECARY BAG →';
-      btn.onclick = function () { window.mqOpenCart(); };
+      btn.setAttribute('data-mq-action', 'open-cart');
+      btn.removeAttribute('data-variant-id');
     } else if (hasCur && !hasOther) {
       if (eyebrow) { eyebrow.textContent = curProd.title.toUpperCase() + ' ALREADY IN BAG · SAVE ₹' + DUO_DISC; eyebrow.classList.add('text-amberpharma'); eyebrow.classList.remove('text-olive'); }
       if (titleEl) titleEl.textContent = 'Add ' + otherProd.title + ' to complete your duo';
       if (descEl) descEl.textContent = 'Pay ' + fmtINR(otherAddon) + ' (instead of ' + fmtINR(otherProd.pricePaise) + ') for ' + otherProd.title + ' and unlock ₹' + DUO_DISC + ' savings.';
       btn.textContent = '+ ADD ' + otherProd.title.toUpperCase() + ' — ' + fmtINR(otherAddon);
-      btn.onclick = function () { window.mqAddToCart(otherProd.variantId, 1, btn); };
+      btn.setAttribute('data-mq-action', 'add-sku');
+      btn.setAttribute('data-variant-id', String(otherProd.variantId));
     } else {
       if (eyebrow) { eyebrow.textContent = 'COMPLETE YOUR ROUTINE · SAVE ₹' + DUO_DISC + ' EXTRA'; eyebrow.classList.add('text-amberpharma'); eyebrow.classList.remove('text-olive'); }
       if (titleEl) titleEl.textContent = 'Pair with ' + otherProd.title;
       if (descEl) descEl.textContent = 'Add ' + otherProd.title + ' for ' + fmtINR(otherAddon) + ' (instead of ' + fmtINR(otherProd.pricePaise) + '). Unlocks The Daily Duo + automatic checkout savings.';
       btn.textContent = '+ COMPLETE THE DAILY DUO — ' + fmtINR(duoPaise) + ' TOTAL';
-      btn.onclick = function () { window.mqAddDailyDuo(btn); };
+      btn.setAttribute('data-mq-action', 'add-duo');
+      btn.removeAttribute('data-variant-id');
+    }
+
+    const stickySub = document.getElementById('sticky-cro-sub');
+    if (stickySub && curProd) {
+      const baseFmt = stickySub.getAttribute('data-base-format') || stickySub.textContent;
+      stickySub.setAttribute('data-base-format', baseFmt);
+      const curBagQty = getVariantQty(curProd.variantId);
+      stickySub.textContent = curBagQty > 0 ? baseFmt + ' · IN BAG: ' + curBagQty : baseFmt;
     }
   }
 
@@ -767,11 +792,54 @@
     else if (drawer && !drawer.inert) trapFocus(drawer, e);
   });
 
+  document.addEventListener('click', function (e) {
+    const backdropEl = e.target.closest('[data-mq-backdrop]');
+    if (backdropEl && e.target === backdropEl) {
+      const kind = backdropEl.getAttribute('data-mq-backdrop');
+      if (kind === 'waitlist') window.mqCloseWaitlist();
+      else if (kind === 'lab') window.mqCloseLabModal();
+      return;
+    }
+
+    const trigger = e.target.closest('[data-mq-action]');
+    if (!trigger) return;
+    const action = trigger.getAttribute('data-mq-action');
+    if (action === 'add-duo') { window.mqAddDailyDuo(trigger); }
+    else if (action === 'add-sku') { window.mqAddToCart(Number(trigger.getAttribute('data-variant-id')), Number(trigger.getAttribute('data-qty') || 1), trigger); }
+    else if (action === 'add-pdp') { window.mqAddPdpToCart(Number(trigger.getAttribute('data-variant-id')), trigger); }
+    else if (action === 'step-pdp-qty') { window.mqStepPdpQty(Number(trigger.getAttribute('data-delta'))); }
+    else if (action === 'open-cart') { window.mqOpenCart(); }
+    else if (action === 'close-cart') { window.mqCloseCart(); }
+    else if (action === 'toggle-menu') { window.mqToggleMobileMenu(); }
+    else if (action === 'open-lab') { window.mqOpenLabModal(); }
+    else if (action === 'close-lab') { window.mqCloseLabModal(); }
+    else if (action === 'open-waitlist') { window.mqOpenWaitlist(trigger.getAttribute('data-handle') || ''); }
+    else if (action === 'close-waitlist') { window.mqCloseWaitlist(); }
+    else if (action === 'show-cookie') { window.mqShowCookieBanner(); }
+    else if (action === 'cookie-consent') { window.mqSetCookieConsent(trigger.getAttribute('data-consent')); }
+    else if (action === 'slide-step') { window.mqSetSlide(Number(trigger.getAttribute('data-delta')), true); }
+    else if (action === 'slide-to') { window.mqSetSlide(Number(trigger.getAttribute('data-slide-idx')), false); }
+    else if (action === 'toggle-acc') { window.mqToggleAccordion(trigger); }
+    else if (action === 'set-tone') { window.mqSetSkinTone(trigger.getAttribute('data-tone-btn'), trigger); }
+  });
+
+  document.addEventListener('submit', function (e) {
+    const form = e.target.closest('[data-mq-submit]');
+    if (!form) return;
+    const kind = form.getAttribute('data-mq-submit');
+    if (kind === 'pincode') window.mqCheckPincode(e);
+    else if (kind === 'waitlist') window.mqSubmitWaitlist(e);
+  });
+
   document.addEventListener('DOMContentLoaded', function () {
     const gfonts = document.getElementById('mq-gfonts-css');
     if (gfonts && gfonts.media !== 'all') gfonts.media = 'all';
     const drawer = document.getElementById('cart-drawer');
     if (drawer) drawer.addEventListener('click', handleDrawerClick);
+    document.querySelectorAll('[data-mq-touch-gallery]').forEach(function (stage) {
+      stage.addEventListener('touchstart', window.mqGalleryTouchStart, { passive: true });
+      stage.addEventListener('touchend', window.mqGalleryTouchEnd, { passive: true });
+    });
     const policySelect = document.getElementById('policy-select');
     if (policySelect) {
       policySelect.addEventListener('change', function () {

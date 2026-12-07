@@ -19,7 +19,7 @@
     <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 font-mono text-xs tracking-[0.08em] uppercase whitespace-nowrap overflow-hidden">
       <span class="hidden sm:inline">LAUNCH OFFER · FREE EXPRESS SHIPPING ON ALL ORDERS</span>
       <span class="sm:hidden">FREE LAUNCH SHIPPING</span>
-      <button id="announce-duo" type="button" onclick="mqAddDailyDuo(this)" class="underline underline-offset-4 hover:text-uv transition-colors shrink-0">
+      <button id="announce-duo" type="button" data-mq-action="add-duo" class="underline underline-offset-4 hover:text-uv transition-colors shrink-0">
         <span class="hidden sm:inline">SAVE ₹{{ settings.duo_discount_inr | default: 199 }} ON THE DAILY DUO — ₹{{ mq_duo_formatted }}</span>
         <span class="sm:hidden">DAILY DUO — ₹{{ mq_duo_formatted }}</span>
       </button>
@@ -42,11 +42,11 @@
 
         <!-- Mobile Controls -->
         <div class="flex items-center gap-2 lg:hidden shrink-0">
-          <button type="button" onclick="mqOpenCart()" aria-label="Open bag" class="h-10 px-3 border border-ink bg-uv text-ink font-semibold hover:bg-ink hover:text-uv font-mono text-xs tracking-[0.06em] transition-colors flex items-center gap-1.5">
+          <button type="button" data-mq-action="open-cart" aria-label="Open bag" class="h-10 px-3 border border-ink bg-uv text-ink font-semibold hover:bg-ink hover:text-uv font-mono text-xs tracking-[0.06em] transition-colors flex items-center gap-1.5">
             <span>BAG</span>
             <span id="mobile-bag-count" class="font-semibold">[{{ cart.item_count }}]</span>
           </button>
-          <button type="button" onclick="mqToggleMobileMenu()" class="h-10 px-3 border border-ink bg-parchment text-ink font-mono text-xs tracking-[0.06em] hover:bg-linen transition-colors flex items-center gap-1.5" aria-label="Toggle Menu">
+          <button type="button" data-mq-action="toggle-menu" class="h-10 px-3 border border-ink bg-parchment text-ink font-mono text-xs tracking-[0.06em] hover:bg-linen transition-colors flex items-center gap-1.5" aria-label="Toggle Menu">
             <span aria-hidden="true" class="text-sm leading-none">≡</span>
             <span>MENU</span>
           </button>
@@ -75,7 +75,7 @@
             <span>ACCOUNT</span>
           {%- endif -%}
         </a>
-        <button type="button" onclick="mqOpenCart()" aria-label="Open bag" class="flex-1 h-full px-2 bg-uv text-ink font-semibold hover:bg-ink hover:text-uv transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
+        <button type="button" data-mq-action="open-cart" aria-label="Open bag" class="flex-1 h-full px-2 bg-uv text-ink font-semibold hover:bg-ink hover:text-uv transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
           <span>BAG</span>
           <span id="nav-bag-count" class="font-semibold">[{{ cart.item_count }}]</span>
         </button>

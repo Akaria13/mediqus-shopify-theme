@@ -1,3 +1,7 @@
+{%- assign mq_sunscreen = all_products['daily-shield'] -%}
+{%- assign mq_cleanser = all_products['balancing-cleanser'] -%}
+{%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
+{%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
 <section class="border-b border-ink bg-parchment py-12 sm:py-16">
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-ink">
@@ -12,7 +16,7 @@
       <div class="border border-ink bg-linen p-8 sm:p-12 text-center max-w-xl mx-auto">
         <div class="font-mono text-xs tracking-widest text-graphite mb-3">YOUR APOTHECARY BAG IS EMPTY</div>
         <p class="font-serif text-3xl mb-6">Begin with The Essential Two.</p>
-        <button type="button" onclick="mqAddDailyDuo(this)" class="btn-primary px-6 py-4 text-xs font-semibold w-full sm:w-auto">ADD THE DAILY DUO — ₹2,099</button>
+        <button type="button" data-mq-action="add-duo" class="btn-primary px-6 py-4 text-xs font-semibold w-full sm:w-auto">ADD THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</button>
       </div>
     {%- else -%}
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">

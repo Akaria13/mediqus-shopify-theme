@@ -16,13 +16,13 @@
       <div class="text-xs text-graphite tracking-widest mb-2">THE DAILY SYSTEM</div>
       <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="block hover:text-amberpharma">01 · DAILY SHIELD SPF 50+ (50 ML)</a>
       <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="block hover:text-amberpharma">02 · BALANCING CLEANSER (150 ML)</a>
-      <button type="button" onclick="mqAddDailyDuo(this)" class="block text-left hover:text-amberpharma">THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</button>
+      <button type="button" data-mq-action="add-duo" class="block text-left hover:text-amberpharma">THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</button>
     </div>
     <div class="md:col-span-3 p-6 sm:p-10 font-mono text-xs space-y-3">
       <div class="text-xs text-graphite tracking-widest mb-2">APOTHECARY</div>
       <a href="/pages/philosophy" class="block hover:text-amberpharma">OUR PHILOSOPHY (CLEAN SEVEN™)</a>
       <a href="{{ routes.account_url }}" class="block hover:text-amberpharma">ACCOUNT &amp; ORDERS</a>
-      <button type="button" onclick="mqOpenCart()" class="block text-left hover:text-amberpharma">VIEW APOTHECARY BAG</button>
+      <button type="button" data-mq-action="open-cart" class="block text-left hover:text-amberpharma">VIEW APOTHECARY BAG</button>
     </div>
   </div>
   <nav aria-label="Policies" class="border-t border-hairline px-6 sm:px-10 py-5 max-w-[1440px] mx-auto flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -34,7 +34,7 @@
     <a href="/pages/returns" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Returns</a>
     <a href="/pages/refunds" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Refunds</a>
     <a href="/pages/cancellations" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Cancellations</a>
-    <button type="button" onclick="mqShowCookieBanner()" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Cookie settings</button>
+    <button type="button" data-mq-action="show-cookie" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Cookie settings</button>
   </nav>
   <div class="border-t border-hairline px-6 sm:px-10 py-4 max-w-[1440px] mx-auto flex flex-wrap justify-between gap-2 text-sm text-graphite">
     <span>© {{ 'now' | date: '%Y' }} MEDIQUS Clinical Skincare. All rights reserved.</span>
