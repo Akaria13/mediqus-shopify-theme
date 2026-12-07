@@ -6,6 +6,13 @@
   {%- assign mq_duo_price = mq_duo_paise | divided_by: 100 -%}
 {%- endif -%}
 
+{%- assign mq_duo_formatted = mq_duo_price -%}
+{%- if mq_duo_price >= 1000 -%}
+  {%- assign mq_duo_thou = mq_duo_price | divided_by: 1000 -%}
+  {%- assign mq_duo_rem = mq_duo_price | modulo: 1000 | prepend: '000' | slice: -3, 3 -%}
+  {%- assign mq_duo_formatted = mq_duo_thou | append: ',' | append: mq_duo_rem -%}
+{%- endif -%}
+
 <div id="site-top-chrome" class="fixed top-0 left-0 right-0 z-40 top-chrome">
   <!-- Announcement Bar -->
   <div class="bg-ink text-parchment border-b border-graphite/50 h-8 flex items-center">
@@ -13,8 +20,8 @@
       <span class="hidden sm:inline">LAUNCH OFFER · FREE EXPRESS SHIPPING ON ALL ORDERS</span>
       <span class="sm:hidden">FREE LAUNCH SHIPPING</span>
       <button id="announce-duo" type="button" onclick="mqAddDailyDuo(this)" class="underline underline-offset-4 hover:text-uv transition-colors shrink-0">
-        <span class="hidden sm:inline">SAVE ₹{{ settings.duo_discount_inr | default: 199 }} ON THE DAILY DUO — ₹{{ mq_duo_price }}</span>
-        <span class="sm:hidden">DAILY DUO — ₹{{ mq_duo_price }}</span>
+        <span class="hidden sm:inline">SAVE ₹{{ settings.duo_discount_inr | default: 199 }} ON THE DAILY DUO — ₹{{ mq_duo_formatted }}</span>
+        <span class="sm:hidden">DAILY DUO — ₹{{ mq_duo_formatted }}</span>
       </button>
     </div>
   </div>
@@ -23,7 +30,7 @@
   <header class="bg-parchment border-t border-ink border-b-2 border-ink">
     <div class="max-w-[1440px] mx-auto h-14 flex items-center justify-between lg:grid lg:grid-cols-2">
       <!-- Left 50% -->
-      <div class="w-full h-full pl-3 xs:pl-4 sm:pl-6 lg:pl-8 pr-3 xs:pr-4 sm:pr-6 lg:pr-0 flex items-center justify-between lg:border-r lg:border-ink">
+      <div class="w-full h-full pl-3 xs:pl-4 sm:pl-6 lg:pl-8 pr-3 xs:pr-4 sm:pr-6 lg:pr-6 flex items-center justify-between lg:border-r lg:border-ink">
         <div class="flex items-center gap-3">
           <a href="{{ routes.root_url }}" class="flex items-center gap-3 text-left focus:outline-none group">
             <span class="font-mono text-sm xs:text-base sm:text-lg font-semibold tracking-[0.14em] xs:tracking-[0.22em] sm:tracking-[0.26em] text-ink group-hover:text-amberpharma transition-colors">MEDIQUS</span>
@@ -32,10 +39,6 @@
             </span>
           </a>
         </div>
-
-        <a href="{{ routes.account_url }}" class="hidden lg:flex h-full px-5 border-l border-hairline items-center justify-center font-mono text-xs tracking-[0.04em] text-graphite hover:bg-linen hover:text-ink transition-colors whitespace-nowrap">
-          <span>ACCOUNT · ORDERS</span>
-        </a>
 
         <!-- Mobile Controls -->
         <div class="flex items-center gap-2 lg:hidden shrink-0">
@@ -51,20 +54,24 @@
       </div>
 
       <!-- Right 50% -->
-      <nav class="hidden lg:grid lg:grid-cols-4 h-full font-mono text-xs tracking-[0.02em]" aria-label="Primary Navigation">
+      <nav class="hidden lg:flex h-full font-mono text-[11px] xl:text-xs tracking-[0.02em]" aria-label="Primary Navigation">
         <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}"
-           class="h-full px-1 border-r border-hairline flex items-center justify-center text-center whitespace-nowrap transition-colors {% if product.handle == 'daily-shield' %}bg-linen text-ink font-semibold shadow-[inset_0_-3px_0_0_#1B1A17]{% else %}hover:bg-linen{% endif %}">
+           class="flex-1 h-full px-2 border-r border-hairline flex items-center justify-center text-center whitespace-nowrap transition-colors {% if product.handle == 'daily-shield' %}bg-linen text-ink font-semibold shadow-[inset_0_-3px_0_0_#1B1A17]{% else %}hover:bg-linen{% endif %}">
           01 DAILY SHIELD
         </a>
         <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}"
-           class="h-full px-1 border-r border-hairline flex items-center justify-center text-center whitespace-nowrap transition-colors {% if product.handle == 'balancing-cleanser' %}bg-linen text-ink font-semibold shadow-[inset_0_-3px_0_0_#1B1A17]{% else %}hover:bg-linen{% endif %}">
+           class="flex-1 h-full px-2 border-r border-hairline flex items-center justify-center text-center whitespace-nowrap transition-colors {% if product.handle == 'balancing-cleanser' %}bg-linen text-ink font-semibold shadow-[inset_0_-3px_0_0_#1B1A17]{% else %}hover:bg-linen{% endif %}">
           02 CLEANSER
         </a>
         <a href="/pages/philosophy"
-           class="h-full px-1 border-r border-ink flex items-center justify-center text-center whitespace-nowrap transition-colors {% if page.handle == 'philosophy' %}bg-linen text-ink font-semibold shadow-[inset_0_-3px_0_0_#1B1A17]{% else %}hover:bg-linen{% endif %}">
+           class="flex-1 h-full px-2 border-r border-hairline flex items-center justify-center text-center whitespace-nowrap transition-colors {% if page.handle == 'philosophy' %}bg-linen text-ink font-semibold shadow-[inset_0_-3px_0_0_#1B1A17]{% else %}hover:bg-linen{% endif %}">
           PHILOSOPHY
         </a>
-        <button type="button" onclick="mqOpenCart()" aria-label="Open bag" class="h-full px-2 bg-uv text-ink font-semibold hover:bg-ink hover:text-uv transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
+        <a href="{{ routes.account_url }}"
+           class="flex-1 h-full px-2 border-r border-ink flex items-center justify-center text-center whitespace-nowrap text-graphite hover:text-ink hover:bg-linen transition-colors">
+          <span>ACCOUNT</span>
+        </a>
+        <button type="button" onclick="mqOpenCart()" aria-label="Open bag" class="flex-1 h-full px-2 bg-uv text-ink font-semibold hover:bg-ink hover:text-uv transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
           <span>BAG</span>
           <span id="nav-bag-count" class="font-semibold">[{{ cart.item_count }}]</span>
         </button>

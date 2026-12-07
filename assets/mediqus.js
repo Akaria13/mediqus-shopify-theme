@@ -4,6 +4,7 @@
   const DUO_DISC = BOOT.duoDiscountInr || 199;
 
   let cartState = BOOT.cart || { items: [], item_count: 0, total_price: 0, total_discount: 0 };
+  let pdpQty = 1;
   let slideIdx = 0;
   let touchStartX = 0;
   let touchStartY = 0;
@@ -176,21 +177,31 @@
     let upsellHTML = '';
     if (bothInStock && hasSun && !hasCln && clnProd.variantId) {
       const addonPaise = Math.max(0, (clnProd.pricePaise || 99900) - DUO_DISC * 100);
+      const clnThumb = safeImageUrl(clnProd.thumb || '');
       upsellHTML =
         '<div class="mx-5 mt-4 p-4 border border-ink bg-linen">' +
-        '<div class="font-mono text-xs text-amberpharma font-semibold tracking-wider mb-1">GOES WELL WITH · SAVE EXTRA ₹' + DUO_DISC + '</div>' +
-        '<div class="text-sm font-semibold">Add full-size Balancing Cleanser (150 ml)</div>' +
-        '<div class="text-xs text-graphite mt-1 mb-3">Unlocks Daily Duo pricing (' + fmtINR(duoPricePaise) + ' total) automatically.</div>' +
-        '<button type="button" data-cart-action="add-sku" data-variant-id="' + clnProd.variantId + '" class="w-full btn-primary py-2.5 text-xs font-semibold">+ ADD BALANCING CLEANSER — ' + fmtINR(addonPaise) + ' (INSTEAD OF ' + fmtINR(clnProd.pricePaise) + ')</button>' +
+        '<div class="flex items-center gap-3 mb-3">' +
+        (clnThumb ? '<div class="w-12 h-12 bg-parchment border border-hairline shrink-0 overflow-hidden"><img src="' + esc(clnThumb) + '" width="200" height="200" alt="MEDIQUS Balancing Cleanser" class="w-full h-full object-cover"></div>' : '') +
+        '<div class="min-w-0">' +
+        '<div class="font-mono text-xs text-amberpharma font-semibold tracking-wider mb-0.5">GOES WELL WITH · SAVE EXTRA ₹' + DUO_DISC + '</div>' +
+        '<div class="text-sm font-semibold truncate">Balancing Cleanser (150 ml)</div>' +
+        '<div class="text-xs text-graphite mt-0.5">Unlocks Daily Duo (' + fmtINR(duoPricePaise) + ' total)</div>' +
+        '</div></div>' +
+        '<button type="button" data-cart-action="add-sku" data-variant-id="' + clnProd.variantId + '" class="w-full btn-primary py-2.5 text-xs font-semibold">+ ADD BALANCING CLEANSER — ' + fmtINR(addonPaise) + ' (WAS ' + fmtINR(clnProd.pricePaise) + ')</button>' +
         '</div>';
     } else if (bothInStock && hasCln && !hasSun && sunProd.variantId) {
       const addonPaise = Math.max(0, (sunProd.pricePaise || 129900) - DUO_DISC * 100);
+      const sunThumb = safeImageUrl(sunProd.thumb || '');
       upsellHTML =
         '<div class="mx-5 mt-4 p-4 border border-ink bg-linen">' +
-        '<div class="font-mono text-xs text-amberpharma font-semibold tracking-wider mb-1">GOES WELL WITH · SAVE EXTRA ₹' + DUO_DISC + '</div>' +
-        '<div class="text-sm font-semibold">Add full-size Daily Shield SPF 50+ (50 ml)</div>' +
-        '<div class="text-xs text-graphite mt-1 mb-3">Unlocks Daily Duo pricing (' + fmtINR(duoPricePaise) + ' total) automatically.</div>' +
-        '<button type="button" data-cart-action="add-sku" data-variant-id="' + sunProd.variantId + '" class="w-full btn-primary py-2.5 text-xs font-semibold">+ ADD DAILY SHIELD — ' + fmtINR(addonPaise) + ' (INSTEAD OF ' + fmtINR(sunProd.pricePaise) + ')</button>' +
+        '<div class="flex items-center gap-3 mb-3">' +
+        (sunThumb ? '<div class="w-12 h-12 bg-parchment border border-hairline shrink-0 overflow-hidden"><img src="' + esc(sunThumb) + '" width="200" height="200" alt="MEDIQUS Daily Shield SPF 50+" class="w-full h-full object-cover"></div>' : '') +
+        '<div class="min-w-0">' +
+        '<div class="font-mono text-xs text-amberpharma font-semibold tracking-wider mb-0.5">GOES WELL WITH · SAVE EXTRA ₹' + DUO_DISC + '</div>' +
+        '<div class="text-sm font-semibold truncate">Daily Shield SPF 50+ (50 ml)</div>' +
+        '<div class="text-xs text-graphite mt-0.5">Unlocks Daily Duo (' + fmtINR(duoPricePaise) + ' total)</div>' +
+        '</div></div>' +
+        '<button type="button" data-cart-action="add-sku" data-variant-id="' + sunProd.variantId + '" class="w-full btn-primary py-2.5 text-xs font-semibold">+ ADD DAILY SHIELD — ' + fmtINR(addonPaise) + ' (WAS ' + fmtINR(sunProd.pricePaise) + ')</button>' +
         '</div>';
     }
 
@@ -302,6 +313,22 @@
     if (!res.ok) throw new Error('Cart request failed');
     return res.json();
   }
+
+  window.mqStepPdpQty = function (delta) {
+    const next = pdpQty + Number(delta || 0);
+    if (next > MAX_QTY) {
+      window.mqShowToast('MAX ' + MAX_QTY + ' UNITS PER PRODUCT');
+      return pdpQty;
+    }
+    pdpQty = Math.max(1, Math.min(MAX_QTY, next));
+    const el = document.getElementById('pdp-qty-val');
+    if (el) el.textContent = String(pdpQty);
+    return pdpQty;
+  };
+
+  window.mqAddPdpToCart = function (variantId, btn) {
+    return window.mqAddToCart(variantId, pdpQty, btn);
+  };
 
   window.mqAddToCart = function (variantId, qty, btn) {
     const vid = Number(variantId);

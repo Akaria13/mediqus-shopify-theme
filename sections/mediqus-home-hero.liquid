@@ -3,7 +3,8 @@
 {%- assign s_avail = mq_sunscreen.available -%}
 {%- assign c_avail = mq_cleanser.available -%}
 {%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
-{%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
+{%- assign duo_full_paise = mq_sunscreen.price | plus: mq_cleanser.price -%}
+{%- assign duo_price_paise = duo_full_paise | minus: duo_disc_paise -%}
 
 <section class="border-b-2 border-ink bg-parchment">
   <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2">
@@ -22,9 +23,9 @@
         </p>
 
         <!-- Compact Mobile & Tablet Visual Strip -->
-        <div class="grid grid-cols-2 gap-2.5 sm:gap-4 mb-5 sm:mb-7 lg:hidden">
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-4 mb-4 sm:mb-6 lg:hidden">
           <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="cursor-pointer bg-linen border border-ink p-2.5 sm:p-3.5 text-left block">
-            <div class="aspect-square bg-parchment border border-hairline overflow-hidden mb-2{% unless s_avail %} opacity-60{% endunless %}">
+            <div class="aspect-[4/3] bg-parchment border border-hairline overflow-hidden mb-2{% unless s_avail %} opacity-60{% endunless %}">
               <img src="{{ '01-daily-shield-fig01-800x800.webp' | asset_url }}" width="800" height="800" alt="MEDIQUS Daily Shield SPF 50+ PA++++ 50 ml Airless Pump" loading="eager" fetchpriority="high" decoding="sync" class="w-full h-full object-cover">
             </div>
             <div class="font-mono text-[10px] xs:text-[11px] text-amberpharma font-semibold tracking-wider">01 · AM SHIELD</div>
@@ -32,7 +33,7 @@
             <div class="font-mono text-[11px] text-graphite">50 ML · {{ mq_sunscreen.price | money_without_trailing_zeros }}</div>
           </a>
           <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="cursor-pointer bg-linen border border-ink p-2.5 sm:p-3.5 text-left block">
-            <div class="aspect-square bg-parchment border border-hairline overflow-hidden mb-2{% unless c_avail %} opacity-60{% endunless %}">
+            <div class="aspect-[4/3] bg-parchment border border-hairline overflow-hidden mb-2{% unless c_avail %} opacity-60{% endunless %}">
               <img src="{{ '02-balancing-cleanser-fig01-800x800.webp' | asset_url }}" width="800" height="800" alt="MEDIQUS Balancing Cleanser pH 5.5 150 ml Pump Bottle" loading="eager" fetchpriority="high" decoding="sync" class="w-full h-full object-cover">
             </div>
             <div class="font-mono text-[10px] xs:text-[11px] text-amberpharma font-semibold tracking-wider">02 · PM RESET</div>
@@ -54,12 +55,20 @@
             NOTIFY ME WHEN BACK
           {%- endif -%}
         </button>
-        <div class="mt-3.5 flex items-center gap-4 font-mono text-xs text-graphite">
+        <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-graphite">
           <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="text-ink underline underline-offset-4 hover:text-amberpharma transition-colors">
             Explore Daily Shield →
           </a>
           <span class="text-hairline">|</span>
-          <span>{% if s_avail and c_avail %}Save ₹{{ settings.duo_discount_inr | default: 199 }} on the pair{% elsif s_avail %}{{ mq_sunscreen.price | money_without_trailing_zeros }}{% elsif c_avail %}{{ mq_cleanser.price | money_without_trailing_zeros }}{% else %}Waitlist open{% endif %}</span>
+          {%- if s_avail and c_avail -%}
+            <span><span class="line-through mr-1.5">{{ duo_full_paise | money_without_trailing_zeros }}</span><strong class="text-olive font-semibold">Save ₹{{ settings.duo_discount_inr | default: 199 }} on the pair</strong></span>
+          {%- elsif s_avail -%}
+            <span>{{ mq_sunscreen.price | money_without_trailing_zeros }}</span>
+          {%- elsif c_avail -%}
+            <span>{{ mq_cleanser.price | money_without_trailing_zeros }}</span>
+          {%- else -%}
+            <span>Waitlist open</span>
+          {%- endif -%}
         </div>
       </div>
     </div>

@@ -1,5 +1,5 @@
 <!-- Cookie Consent Banner -->
-<div id="cookie-banner" role="dialog" aria-label="Cookie preferences" class="hidden fixed bottom-0 left-0 right-0 sm:left-5 sm:right-auto sm:bottom-5 sm:max-w-sm z-[60] bg-parchment border border-ink p-5">
+<div id="cookie-banner" role="dialog" aria-label="Cookie preferences" class="hidden fixed {% if template.name == 'product' %}bottom-[76px] sm:bottom-24{% else %}bottom-0 sm:bottom-5{% endif %} left-0 right-0 sm:left-5 sm:right-auto sm:max-w-sm z-[60] bg-parchment border border-ink p-5">
   <p class="font-medium mb-1">We use cookies</p>
   <p class="text-sm text-graphite leading-relaxed mb-4">Essential cookies keep your bag and checkout working. With your OK we also use analytics and advertising cookies. <a href="/pages/cookie-policy" class="underline underline-offset-4 text-ink">Cookie Policy</a></p>
   <div class="grid grid-cols-2 gap-2">
