@@ -24,19 +24,25 @@
 
         <!-- Compact Mobile & Tablet Visual Strip -->
         <div class="grid grid-cols-2 gap-2.5 sm:gap-4 mb-4 sm:mb-6 lg:hidden">
-          <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="cursor-pointer bg-linen border border-ink p-2.5 sm:p-3.5 text-left block">
+          <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="group cursor-pointer bg-linen border border-ink hover:bg-parchment transition-colors p-2.5 sm:p-3.5 text-left block">
             <div class="aspect-[4/3] bg-parchment border border-hairline overflow-hidden mb-2{% unless s_avail %} opacity-60{% endunless %}">
               <img src="{{ '01-daily-shield-fig01-800x800.webp' | asset_url }}" width="800" height="800" alt="MEDIQUS Daily Shield SPF 50+ PA++++ 50 ml Airless Pump" loading="eager" fetchpriority="high" decoding="sync" class="w-full h-full object-cover">
             </div>
-            <div class="font-mono text-[10px] xs:text-[11px] text-amberpharma font-semibold tracking-wider">01 · AM SHIELD</div>
+            <div class="flex items-center justify-between font-mono text-[10px] xs:text-[11px] text-amberpharma font-semibold tracking-wider">
+              <span>01 · AM SHIELD</span>
+              <span class="text-ink">→</span>
+            </div>
             <div class="font-mono text-xs font-semibold uppercase truncate">DAILY SHIELD</div>
             <div class="font-mono text-[11px] text-graphite">50 ML · {{ mq_sunscreen.price | money_without_trailing_zeros }}</div>
           </a>
-          <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="cursor-pointer bg-linen border border-ink p-2.5 sm:p-3.5 text-left block">
+          <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="group cursor-pointer bg-linen border border-ink hover:bg-parchment transition-colors p-2.5 sm:p-3.5 text-left block">
             <div class="aspect-[4/3] bg-parchment border border-hairline overflow-hidden mb-2{% unless c_avail %} opacity-60{% endunless %}">
               <img src="{{ '02-balancing-cleanser-fig01-800x800.webp' | asset_url }}" width="800" height="800" alt="MEDIQUS Balancing Cleanser pH 5.5 150 ml Pump Bottle" loading="eager" fetchpriority="high" decoding="sync" class="w-full h-full object-cover">
             </div>
-            <div class="font-mono text-[10px] xs:text-[11px] text-amberpharma font-semibold tracking-wider">02 · PM RESET</div>
+            <div class="flex items-center justify-between font-mono text-[10px] xs:text-[11px] text-amberpharma font-semibold tracking-wider">
+              <span>02 · PM RESET</span>
+              <span class="text-ink">→</span>
+            </div>
             <div class="font-mono text-xs font-semibold uppercase truncate">CLEANSER pH 5.5</div>
             <div class="font-mono text-[11px] text-graphite">150 ML · {{ mq_cleanser.price | money_without_trailing_zeros }}</div>
           </a>
@@ -55,13 +61,17 @@
             NOTIFY ME WHEN BACK
           {%- endif -%}
         </button>
-        <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-graphite">
+        <div class="mt-3.5 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 font-mono text-xs text-graphite">
           <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="text-ink underline underline-offset-4 hover:text-amberpharma transition-colors">
-            Explore Daily Shield →
+            01 Daily Shield →
+          </a>
+          <span class="text-hairline">·</span>
+          <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="text-ink underline underline-offset-4 hover:text-amberpharma transition-colors">
+            02 Cleanser →
           </a>
           <span class="text-hairline">|</span>
           {%- if s_avail and c_avail -%}
-            <span><span class="line-through mr-1.5">{{ duo_full_paise | money_without_trailing_zeros }}</span><strong class="text-olive font-semibold">Save ₹{{ settings.duo_discount_inr | default: 199 }} on the pair</strong></span>
+            <span><span class="line-through mr-1.5">{{ duo_full_paise | money_without_trailing_zeros }}</span><strong class="text-olive font-semibold">Save ₹{{ settings.duo_discount_inr | default: 199 }} on pair</strong></span>
           {%- elsif s_avail -%}
             <span>{{ mq_sunscreen.price | money_without_trailing_zeros }}</span>
           {%- elsif c_avail -%}
@@ -91,21 +101,33 @@
                class="w-full h-full object-cover">
         </div>
         <div class="grid grid-cols-2 border-x border-b border-ink bg-parchment divide-x divide-ink">
-          <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="p-4 hover:bg-linen transition-colors text-left block{% unless s_avail %} opacity-60{% endunless %}">
-            <div class="font-mono text-xs text-amberpharma font-semibold tracking-widest flex flex-wrap items-center gap-y-1">
-              <span>01 · AM SHIELD</span>
-              {%- unless s_avail -%}<span class="ml-2 px-2 py-0.5 bg-ink text-parchment font-semibold">SOLD OUT</span>{%- endunless -%}
+          <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="group p-4 bg-parchment hover:bg-ink hover:text-parchment transition-colors text-left flex flex-col justify-between{% unless c_avail %} opacity-60{% endunless %}">
+            <div>
+              <div class="font-mono text-[11px] text-amberpharma group-hover:text-uv font-semibold tracking-widest flex items-center justify-between gap-2 transition-colors">
+                <span>02 · PM CLEANSER</span>
+                {%- unless c_avail -%}<span class="px-1.5 py-0.5 bg-ink text-parchment font-semibold">SOLD OUT</span>{%- endunless -%}
+              </div>
+              <div class="font-mono text-xs font-semibold mt-1 uppercase">BALANCING CLEANSER</div>
+              <div class="font-mono text-xs text-graphite group-hover:text-parchment/80 mt-0.5 transition-colors">150 ML · {{ mq_cleanser.price | money_without_trailing_zeros }}</div>
             </div>
-            <div class="font-mono text-xs font-semibold mt-0.5 uppercase">DAILY SHIELD SPF 50+</div>
-            <div class="font-mono text-xs text-graphite">50 ML · {{ mq_sunscreen.price | money_without_trailing_zeros }}</div>
+            <div class="mt-3 pt-2 border-t border-hairline group-hover:border-parchment/25 font-mono text-[11px] font-semibold tracking-wider text-ink group-hover:text-uv flex items-center justify-between transition-colors">
+              <span>VIEW STEP 02</span>
+              <span>→</span>
+            </div>
           </a>
-          <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="p-4 hover:bg-linen transition-colors text-left block{% unless c_avail %} opacity-60{% endunless %}">
-            <div class="font-mono text-xs text-amberpharma font-semibold tracking-widest flex flex-wrap items-center gap-y-1">
-              <span>02 · PM RESET</span>
-              {%- unless c_avail -%}<span class="ml-2 px-2 py-0.5 bg-ink text-parchment font-semibold">SOLD OUT</span>{%- endunless -%}
+          <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="group p-4 bg-parchment hover:bg-ink hover:text-parchment transition-colors text-left flex flex-col justify-between{% unless s_avail %} opacity-60{% endunless %}">
+            <div>
+              <div class="font-mono text-[11px] text-amberpharma group-hover:text-uv font-semibold tracking-widest flex items-center justify-between gap-2 transition-colors">
+                <span>01 · AM SHIELD</span>
+                {%- unless s_avail -%}<span class="px-1.5 py-0.5 bg-ink text-parchment font-semibold">SOLD OUT</span>{%- endunless -%}
+              </div>
+              <div class="font-mono text-xs font-semibold mt-1 uppercase">DAILY SHIELD SPF 50+</div>
+              <div class="font-mono text-xs text-graphite group-hover:text-parchment/80 mt-0.5 transition-colors">50 ML · {{ mq_sunscreen.price | money_without_trailing_zeros }}</div>
             </div>
-            <div class="font-mono text-xs font-semibold mt-0.5 uppercase">BALANCING CLEANSER</div>
-            <div class="font-mono text-xs text-graphite">150 ML · {{ mq_cleanser.price | money_without_trailing_zeros }}</div>
+            <div class="mt-3 pt-2 border-t border-hairline group-hover:border-parchment/25 font-mono text-[11px] font-semibold tracking-wider text-ink group-hover:text-uv flex items-center justify-between transition-colors">
+              <span>VIEW STEP 01</span>
+              <span>→</span>
+            </div>
           </a>
         </div>
       </div>
