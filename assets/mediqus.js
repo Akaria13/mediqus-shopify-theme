@@ -633,10 +633,42 @@
     window.mqCloseWaitlist();
     window.mqShowToast('WE WILL MESSAGE +91 ' + fmtPhone(phone) + ' WHEN IT IS BACK');
   };
+  function syncShopifyPrivacyConsent(choice) {
+    var allow = choice === 'all';
+    var payload = {
+      analytics: allow,
+      marketing: allow,
+      preferences: allow
+    };
+    try {
+      document.dispatchEvent(new CustomEvent('mediqus:consent', {
+        detail: { choice: choice, analytics: allow, marketing: allow, preferences: allow }
+      }));
+    } catch (e) {}
+
+    if (!window.Shopify) return;
+    function applyConsent() {
+      if (window.Shopify && window.Shopify.customerPrivacy && typeof window.Shopify.customerPrivacy.setTrackingConsent === 'function') {
+        window.Shopify.customerPrivacy.setTrackingConsent(payload, function () {});
+      }
+    }
+    if (window.Shopify.customerPrivacy && typeof window.Shopify.customerPrivacy.setTrackingConsent === 'function') {
+      applyConsent();
+    } else if (typeof window.Shopify.loadFeatures === 'function') {
+      window.Shopify.loadFeatures([{ name: 'consent-tracking-api', version: '0.1' }], function (err) {
+        if (!err) applyConsent();
+      });
+    }
+  }
+
+  window.mqHasAnalyticsConsent = function () {
+    try { return localStorage.getItem('mdq_cookie') === 'all'; } catch (e) { return false; }
+  };
   window.mqShowCookieBanner = function () { const el = document.getElementById('cookie-banner'); if (el) el.classList.remove('hidden'); };
   window.mqSetCookieConsent = function (v) {
     var choice = v === 'all' ? 'all' : 'essential';
     try { localStorage.setItem('mdq_cookie', choice); } catch (e) {}
+    syncShopifyPrivacyConsent(choice);
     const el = document.getElementById('cookie-banner');
     if (el) el.classList.add('hidden');
   };
@@ -678,7 +710,11 @@
     handleScroll();
     try {
       const consent = localStorage.getItem('mdq_cookie');
-      if (consent !== 'all' && consent !== 'essential') window.mqShowCookieBanner();
+      if (consent === 'all' || consent === 'essential') {
+        syncShopifyPrivacyConsent(consent);
+      } else {
+        window.mqShowCookieBanner();
+      }
       const savedPin = localStorage.getItem('mdq_pin_v1');
       const pinEl = document.getElementById('pdp-pin');
       if (savedPin && /^[1-9][0-9]{5}$/.test(savedPin) && pinEl) pinEl.value = savedPin;
