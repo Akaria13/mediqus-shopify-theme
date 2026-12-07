@@ -108,6 +108,48 @@
     }, 0);
   }
 
+  function updatePdpCrossSell() {
+    const card = document.getElementById('pdp-duo-card');
+    if (!card || !BOOT.products) return;
+    const sun = BOOT.products.sunscreen;
+    const cln = BOOT.products.cleanser;
+    if (!sun || !cln) return;
+    const hasSun = getVariantQty(sun.variantId) > 0;
+    const hasCln = getVariantQty(cln.variantId) > 0;
+    const isSunPdp = BOOT.productHandle === 'daily-shield';
+    const curProd = isSunPdp ? sun : cln;
+    const otherProd = isSunPdp ? cln : sun;
+    const hasCur = isSunPdp ? hasSun : hasCln;
+    const hasOther = isSunPdp ? hasCln : hasSun;
+    const eyebrow = document.getElementById('pdp-duo-eyebrow');
+    const titleEl = document.getElementById('pdp-duo-title');
+    const descEl = document.getElementById('pdp-duo-desc');
+    const btn = document.getElementById('pdp-duo-btn');
+    if (!btn) return;
+    const duoPaise = Math.max(0, (sun.pricePaise || 129900) + (cln.pricePaise || 99900) - DUO_DISC * 100);
+    const otherAddon = Math.max(0, (otherProd.pricePaise || 99900) - DUO_DISC * 100);
+
+    if (hasSun && hasCln) {
+      if (eyebrow) { eyebrow.textContent = '[✓] DAILY DUO COMPLETE IN YOUR BAG'; eyebrow.classList.remove('text-amberpharma'); eyebrow.classList.add('text-olive'); }
+      if (titleEl) titleEl.textContent = 'Both AM Shield & PM Reset are in your bag';
+      if (descEl) descEl.textContent = '₹' + DUO_DISC + ' duo discount + free express shipping apply automatically at checkout.';
+      btn.textContent = 'OPEN APOTHECARY BAG →';
+      btn.onclick = function () { window.mqOpenCart(); };
+    } else if (hasCur && !hasOther) {
+      if (eyebrow) { eyebrow.textContent = curProd.title.toUpperCase() + ' ALREADY IN BAG · SAVE ₹' + DUO_DISC; eyebrow.classList.add('text-amberpharma'); eyebrow.classList.remove('text-olive'); }
+      if (titleEl) titleEl.textContent = 'Add ' + otherProd.title + ' to complete your duo';
+      if (descEl) descEl.textContent = 'Pay ' + fmtINR(otherAddon) + ' (instead of ' + fmtINR(otherProd.pricePaise) + ') for ' + otherProd.title + ' and unlock ₹' + DUO_DISC + ' savings.';
+      btn.textContent = '+ ADD ' + otherProd.title.toUpperCase() + ' — ' + fmtINR(otherAddon);
+      btn.onclick = function () { window.mqAddToCart(otherProd.variantId, 1, btn); };
+    } else {
+      if (eyebrow) { eyebrow.textContent = 'COMPLETE YOUR ROUTINE · SAVE ₹' + DUO_DISC + ' EXTRA'; eyebrow.classList.add('text-amberpharma'); eyebrow.classList.remove('text-olive'); }
+      if (titleEl) titleEl.textContent = 'Pair with ' + otherProd.title;
+      if (descEl) descEl.textContent = 'Add ' + otherProd.title + ' for ' + fmtINR(otherAddon) + ' (instead of ' + fmtINR(otherProd.pricePaise) + '). Unlocks The Daily Duo + automatic checkout savings.';
+      btn.textContent = '+ COMPLETE THE DAILY DUO — ' + fmtINR(duoPaise) + ' TOTAL';
+      btn.onclick = function () { window.mqAddDailyDuo(btn); };
+    }
+  }
+
   function updateBadges() {
     const count = cartState.item_count || 0;
     ['nav-bag-count', 'mobile-bag-count'].forEach(function (id) {
@@ -121,6 +163,7 @@
         el.classList.add('bag-tick');
       }
     });
+    updatePdpCrossSell();
   }
 
   async function refreshCart() {
@@ -725,6 +768,8 @@
   });
 
   document.addEventListener('DOMContentLoaded', function () {
+    const gfonts = document.getElementById('mq-gfonts-css');
+    if (gfonts && gfonts.media !== 'all') gfonts.media = 'all';
     const drawer = document.getElementById('cart-drawer');
     if (drawer) drawer.addEventListener('click', handleDrawerClick);
     const policySelect = document.getElementById('policy-select');

@@ -42,7 +42,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link id="mq-gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   {{ 'mediqus.css' | asset_url | stylesheet_tag }}
@@ -123,6 +123,28 @@
           { "@type": "Question", "name": "Is Balancing Cleanser dermatologist-tested for sensitive skin?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Balancing Cleanser has passed dermatologist-monitored patch testing with zero irritation and is formulated at skin-friendly pH 5.5 without sulfates, fragrance, or essential oils." } },
           { "@type": "Question", "name": "Does Balancing Cleanser remove sunscreen completely without a separate cleansing oil?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is specifically calibrated to lift Daily Shield SPF 50+ PA++++, sweat, and daily sebum in a single 60-second wash." } }
           {%- endif -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+  {%- if template.name == 'product' or template.name == 'page' or template.name == 'cart' -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": {{ shop.url | json }}
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": {% if template.name == 'product' %}{{ product.title | json }}{% elsif template.name == 'cart' %}"Bag"{% else %}{{ page.title | default: page_title | json }}{% endif %},
+            "item": {{ canonical_url | json }}
+          }
         ]
       }
     </script>

@@ -68,8 +68,12 @@
           PHILOSOPHY
         </a>
         <a href="{{ routes.account_url }}"
-           class="flex-1 h-full px-2 border-r border-ink flex items-center justify-center text-center whitespace-nowrap text-graphite hover:text-ink hover:bg-linen transition-colors">
-          <span>ACCOUNT</span>
+           class="flex-1 h-full px-2 border-r border-ink flex items-center justify-center text-center whitespace-nowrap {% if customer %}text-olive font-semibold{% else %}text-graphite hover:text-ink{% endif %} hover:bg-linen transition-colors">
+          {%- if customer -%}
+            <span>ACCOUNT · {{ customer.first_name | default: 'ORDERS' | upcase | escape }}</span>
+          {%- else -%}
+            <span>ACCOUNT</span>
+          {%- endif -%}
         </a>
         <button type="button" onclick="mqOpenCart()" aria-label="Open bag" class="flex-1 h-full px-2 bg-uv text-ink font-semibold hover:bg-ink hover:text-uv transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
           <span>BAG</span>
@@ -91,8 +95,8 @@
         OUR PHILOSOPHY — CLEAN SEVEN™
       </a>
       <a href="{{ routes.account_url }}" class="w-full text-left px-4 sm:px-6 py-3.5 hover:bg-linen flex items-center justify-between">
-        <span>ACCOUNT · ORDERS</span>
-        <span class="text-xs text-olive">TRACKING</span>
+        <span>{% if customer %}ACCOUNT · {{ customer.first_name | default: 'ORDERS' | upcase | escape }}{% else %}ACCOUNT · ORDERS{% endif %}</span>
+        <span class="text-xs text-olive">{% if customer %}SIGNED IN{% else %}TRACKING{% endif %}</span>
       </a>
     </div>
   </header>

@@ -240,7 +240,7 @@
       <form onsubmit="mqCheckPincode(event)" class="border border-hairline bg-linen/40 p-3.5 mb-5">
         <div class="flex items-center gap-2">
           <label for="pdp-pin" class="font-mono text-xs tracking-wider text-graphite shrink-0">DELIVERY:</label>
-          <input id="pdp-pin" data-fmt="pin" inputmode="numeric" pattern="[1-9][0-9]{5}" autocomplete="postal-code" placeholder="6-digit pincode" class="flex-1 min-w-0 px-3 py-2 bg-parchment border border-ink font-sans text-sm focus:bg-linen">
+          <input id="pdp-pin" data-fmt="pin" inputmode="numeric" pattern="[1-9][0-9]{5}" autocomplete="postal-code" placeholder="6-digit pincode" class="flex-1 min-w-0 px-3 py-2 bg-parchment border border-ink font-sans text-base focus:bg-linen">
           <button type="submit" class="btn-secondary px-4 py-2 text-xs shrink-0">CHECK</button>
         </div>
         <p id="pin-result" aria-live="polite" class="mt-2.5 min-h-[2.75rem] flex items-center text-xs text-graphite leading-relaxed">
@@ -248,12 +248,12 @@
         </p>
       </form>
 
-      <!-- Daily Duo Cross-Sell (OOS-Aware) -->
+      <!-- Daily Duo Cross-Sell (OOS-Aware + Cart-State-Aware) -->
       <div class="pt-4 border-t border-hairline">
         {%- if product.available and other_prod.available -%}
-          <div class="border border-ink bg-linen p-4">
+          <div id="pdp-duo-card" class="border border-ink bg-linen p-4">
             <div class="flex items-center justify-between font-mono text-xs tracking-[0.12em] mb-1">
-              <span class="text-amberpharma font-semibold">COMPLETE YOUR ROUTINE · SAVE ₹{{ settings.duo_discount_inr | default: 199 }} EXTRA</span>
+              <span id="pdp-duo-eyebrow" class="text-amberpharma font-semibold">COMPLETE YOUR ROUTINE · SAVE ₹{{ settings.duo_discount_inr | default: 199 }} EXTRA</span>
               <span class="text-olive font-semibold">{{ duo_total_paise | money_without_trailing_zeros }}</span>
             </div>
             <div class="flex items-center gap-3.5 my-2.5">
@@ -261,13 +261,13 @@
                 <img src="{{ other_thumb }}" width="200" height="200" alt="MEDIQUS {{ other_short }}" loading="lazy" class="w-full h-full object-cover">
               </div>
               <div>
-                <div class="text-sm font-semibold text-ink">Pair with {{ other_short }} ({{ other_format }})</div>
-                <p class="text-xs text-graphite mt-1 mb-3.5 leading-relaxed">
+                <div id="pdp-duo-title" class="text-sm font-semibold text-ink">Pair with {{ other_short }} ({{ other_format }})</div>
+                <p id="pdp-duo-desc" class="text-xs text-graphite mt-1 mb-3.5 leading-relaxed">
                   Add {{ other_short }} for <strong class="text-ink">{{ other_addon_paise | money_without_trailing_zeros }}</strong> (instead of {{ other_var.price | money_without_trailing_zeros }}). Unlocks The Daily Duo + automatic checkout savings.
                 </p>
               </div>
             </div>
-            <button type="button" onclick="mqAddDailyDuo(this)" class="w-full btn-checkout py-3 text-xs font-semibold">
+            <button id="pdp-duo-btn" type="button" onclick="mqAddDailyDuo(this)" class="w-full btn-checkout py-3 text-xs font-semibold">
               + COMPLETE THE DAILY DUO — {{ duo_total_paise | money_without_trailing_zeros }} TOTAL
             </button>
           </div>
