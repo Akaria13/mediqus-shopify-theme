@@ -14,19 +14,22 @@
   <button id="toast-action" type="button" class="hidden shrink-0 text-uv underline underline-offset-4 font-semibold hover:text-parchment"></button>
 </div>
 
-<!-- Back-in-stock Waitlist Modal -->
+<!-- Native Shopify Contact Waitlist Modal -->
 <div id="waitlist-modal" data-mq-backdrop="waitlist" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-ink/60" role="dialog" aria-modal="true" aria-labelledby="wl-title">
-  <form data-mq-submit="waitlist" class="w-full max-w-sm bg-parchment border border-ink p-6">
-    <input type="hidden" id="wl-item">
-    <h2 id="wl-title" class="font-serif text-2xl mb-2">Get notified</h2>
-    <p class="text-sm text-graphite mb-4 leading-relaxed">We will send one message on WhatsApp or SMS when it is back in stock. No other marketing.</p>
-    <label for="wl-phone" class="block font-mono text-xs tracking-widest text-graphite mb-1.5">MOBILE NUMBER</label>
-    <input id="wl-phone" data-fmt="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" class="w-full px-3.5 py-3.5 bg-parchment border border-ink text-base mb-4">
-    <div class="grid grid-cols-2 gap-2">
-      <button type="button" data-mq-action="close-waitlist" class="btn-secondary py-3 text-xs">CANCEL</button>
-      <button type="submit" class="btn-primary py-3 text-xs font-semibold">NOTIFY ME</button>
-    </div>
-  </form>
+  <div class="w-full max-w-sm bg-parchment border border-ink p-6">
+    {%- form 'contact', id: 'waitlist-contact-form' -%}
+      <input type="hidden" id="wl-item" name="contact[product]" value="">
+      <input type="hidden" name="contact[body]" id="wl-body" value="Restock notification request">
+      <h2 id="wl-title" class="font-serif text-3xl mb-2">Restock notification</h2>
+      <p class="text-sm text-graphite mb-4 leading-relaxed">Enter your email address to receive one message when the next batch is released.</p>
+      <label for="wl-email" class="block font-mono text-[11px] tracking-widest text-graphite mb-1.5">EMAIL ADDRESS</label>
+      <input id="wl-email" name="contact[email]" type="email" autocomplete="email" required placeholder="you@domain.com" class="w-full px-3.5 py-3 bg-parchment border border-ink text-base mb-4">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-mq-action="close-waitlist" class="btn-secondary py-3 text-xs">CANCEL</button>
+        <button type="submit" class="btn-primary py-3 text-xs">NOTIFY ME</button>
+      </div>
+    {%- endform -%}
+  </div>
 </div>
 
 <!-- Clinical Verification Summary Modal -->
@@ -34,30 +37,31 @@
   <div class="w-full max-w-lg bg-parchment border border-ink p-6">
     <div class="flex items-center justify-between pb-3 mb-4 border-b border-ink">
       <span class="font-mono text-xs tracking-[0.14em] text-olive font-semibold">CLINICAL VERIFICATION SUMMARY</span>
-      <button type="button" data-mq-action="close-lab" class="font-mono text-xs px-3 min-h-[44px] border border-ink hover:bg-ink hover:text-parchment">CLOSE [X]</button>
+      <button type="button" data-mq-action="close-lab" class="font-mono text-xs px-3 min-h-[44px] border border-hairline hover:border-ink hover:bg-ink hover:text-parchment transition-colors">CLOSE [X]</button>
     </div>
     <h2 id="lab-modal-title" class="font-serif text-2xl sm:text-3xl text-ink mb-2">Independent Testing Dossier</h2>
     <p class="text-sm text-graphite leading-relaxed mb-5">
-      Summary of independent clinical and safety testing conducted on the finished MEDIQUS formulation (claim substantiation summary).
+      Summary of independent clinical and safety testing conducted on the finished MEDIQUS formulation.
     </p>
-    <div class="border-t border-l border-ink grid grid-cols-1 sm:grid-cols-2 font-mono text-xs mb-5">
-      <div class="p-3.5 border-r border-b border-ink">
+    <div class="border-t border-l border-hairline grid grid-cols-1 sm:grid-cols-2 font-mono text-xs mb-5">
+      <div class="p-3.5 border-r border-b border-hairline">
         <div class="text-graphite">SPF / PA METHOD</div>
         <div class="text-olive font-semibold mt-1">ISO 24444 (SPF 50+) · ISO 24442 (PA++++)</div>
       </div>
-      <div class="p-3.5 border-r border-b border-ink">
-        <div class="text-graphite">DERMATOLOGIST PATCH TEST</div>
-        <div class="text-olive font-semibold mt-1">Dermatologically tested · Non-irritant</div>
+      <div class="p-3.5 border-r border-b border-hairline">
+        <div class="text-graphite">PATCH TOLERANCE</div>
+        <div class="text-olive font-semibold mt-1">{{ settings.patch_test_verdict | default: 'Non-irritant · Passed' | escape }}</div>
       </div>
-      <div class="p-3.5 border-r border-b border-ink">
-        <div class="text-graphite">TESTING LABORATORY</div>
-        <div class="text-ink font-semibold mt-1">Independent NABL / ISO Accredited Lab (COA on request)</div>
+      <div class="p-3.5 border-r border-b border-hairline">
+        <div class="text-graphite">TESTING STANDARD</div>
+        <div class="text-ink font-semibold mt-1">Independent ISO / NABL Accredited Protocol</div>
       </div>
-      <div class="p-3.5 border-r border-b border-ink">
-        <div class="text-graphite">REPORT REF / DATE</div>
-        <div class="text-ink font-semibold mt-1">Published prior to batch dispatch</div>
+      <div class="p-3.5 border-r border-b border-hairline">
+        <div class="text-graphite">BATCH RELEASE</div>
+        <div class="text-ink font-semibold mt-1">Verified prior to dispatch</div>
       </div>
     </div>
+
     {%- assign sun_coa = settings.coa_sunscreen_url | strip -%}
     {%- assign cln_coa = settings.coa_cleanser_url | strip -%}
     {%- assign has_sun_coa = false -%}
@@ -66,9 +70,7 @@
       {%- assign sun_h = sun_coa | slice: 0, 8 -%}
       {%- assign sun_s = sun_coa | slice: 0, 1 -%}
       {%- assign sun_p2 = sun_coa | slice: 0, 2 -%}
-      {%- if sun_h == 'https://' -%}
-        {%- assign has_sun_coa = true -%}
-      {%- elsif sun_s == '/' and sun_p2 != '//' -%}
+      {%- if sun_h == 'https://' or sun_s == '/' and sun_p2 != '//' -%}
         {%- assign has_sun_coa = true -%}
       {%- endif -%}
     {%- endif -%}
@@ -76,9 +78,7 @@
       {%- assign cln_h = cln_coa | slice: 0, 8 -%}
       {%- assign cln_s = cln_coa | slice: 0, 1 -%}
       {%- assign cln_p2 = cln_coa | slice: 0, 2 -%}
-      {%- if cln_h == 'https://' -%}
-        {%- assign has_cln_coa = true -%}
-      {%- elsif cln_s == '/' and cln_p2 != '//' -%}
+      {%- if cln_h == 'https://' or cln_s == '/' and cln_p2 != '//' -%}
         {%- assign has_cln_coa = true -%}
       {%- endif -%}
     {%- endif -%}
@@ -100,8 +100,11 @@
       </div>
     {%- endif -%}
 
-    <p class="text-xs text-graphite leading-relaxed">
-      Full COA PDFs and INCI declarations are available via {{ settings.support_email | default: 'support' }}.
-    </p>
+    {%- assign raw_email = settings.support_email | strip -%}
+    {%- unless raw_email == blank or raw_email contains '[' -%}
+      <p class="text-xs text-graphite leading-relaxed">
+        Batch COA PDFs and full regulatory dossiers are available on request via <span class="text-ink">{{ raw_email | escape }}</span>.
+      </p>
+    {%- endunless -%}
   </div>
 </div>

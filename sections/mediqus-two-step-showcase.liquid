@@ -2,187 +2,131 @@
 {%- assign mq_cleanser = all_products['balancing-cleanser'] -%}
 {%- assign s_var = mq_sunscreen.selected_or_first_available_variant -%}
 {%- assign c_var = mq_cleanser.selected_or_first_available_variant -%}
-{%- assign s_save = s_var.compare_at_price | minus: s_var.price -%}
-{%- assign c_save = c_var.compare_at_price | minus: c_var.price -%}
-{%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
-{%- assign duo_full_paise = s_var.price | plus: c_var.price -%}
-{%- assign duo_price_paise = duo_full_paise | minus: duo_disc_paise -%}
 
-<section id="daily-system-showcase" class="border-b-2 border-ink bg-parchment">
+<section id="daily-system-showcase" class="border-b border-ink bg-parchment">
   <div class="max-w-[1440px] mx-auto">
-    <div class="px-4 xs:px-5 sm:px-8 py-4 border-b border-ink flex flex-wrap items-center justify-between gap-2 bg-linen">
-      <div class="flex items-center gap-2.5 font-mono text-xs tracking-[0.12em]">
-        <span class="font-semibold text-ink">THE ESSENTIAL TWO</span>
-        <span class="text-hairline">|</span>
-        <span class="text-graphite">STEP 01 AM</span>
-        <span class="text-amberpharma font-bold">→</span>
-        <span class="text-graphite">STEP 02 PM</span>
+    <div class="px-4 xs:px-5 sm:px-8 lg:px-12 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-2 bg-linen/60 font-mono text-xs tracking-[0.12em]">
+      <div class="flex items-center gap-2.5 text-ink">
+        <span class="font-semibold">THE ESSENTIAL TWO</span>
+        <span class="text-graphite hidden sm:inline">· AM TO PM DAILY RITUAL</span>
       </div>
-      <span class="font-mono text-xs text-olive font-semibold">
+      <span class="text-olive font-semibold">
         {%- if mq_sunscreen.available and mq_cleanser.available -%}
-          PAIR BOTH · SAVE ₹{{ settings.duo_discount_inr | default: 199 }} AUTOMATICALLY
+          Automatic ₹{{ settings.duo_discount_inr | default: 199 }} Duo savings in bag
         {%- else -%}
-          INDIVIDUAL STEPS AVAILABLE · DUO RESTOCKING SOON
+          Individual essentials available
         {%- endif -%}
       </span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 mq-fold-split">
+    <div class="grid grid-cols-1 md:grid-cols-2 mq-fold-split divide-y md:divide-y-0 md:divide-x divide-hairline">
       <!-- 01 Daily Shield -->
-      <article class="p-5 sm:p-7 lg:p-10 flex flex-col justify-between border-b md:border-b-0 md:border-r border-ink">
+      <article class="px-4 xs:px-5 sm:px-8 lg:px-12 py-9 sm:py-12 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between font-mono text-xs tracking-widest mb-3.5">
-            <span class="text-amberpharma font-semibold">01 · SHIELD &amp; PROTECT (AM)</span>
-            <span class="text-graphite uppercase">50 ML AIRLESS PUMP</span>
+          <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.14em] mb-4">
+            <span class="text-amberpharma font-semibold">STEP 01 · MORNING DEFENSE</span>
+            <span class="text-graphite">50 ML AIRLESS PUMP</span>
           </div>
 
-          <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="block bg-linen border border-ink overflow-hidden hard-hover aspect-[16/10] mb-5">
+          <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="editorial-frame block bg-linen border border-hairline overflow-hidden aspect-[4/3] mb-6">
             <img src="{{ 'showcase-daily-shield.webp' | asset_url }}"
                  srcset="{{ 'showcase-daily-shield-720.webp' | asset_url }} 720w, {{ 'showcase-daily-shield.webp' | asset_url }} 1200w"
-                 sizes="(min-width: 768px) 46vw, 94vw"
+                 sizes="(min-width: 768px) 44vw, 94vw"
                  width="1200" height="896"
-                 alt="MEDIQUS 01 Daily Shield SPF 50+ PA++++ — Step 01 Shield & Protect"
+                 alt="MEDIQUS 01 Daily Shield SPF 50+ PA++++"
                  loading="lazy" decoding="async"
                  class="w-full h-full object-cover">
           </a>
 
-          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
-            <h2 class="font-serif text-3xl sm:text-4xl leading-[1.08] text-ink">
-              <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="hover:opacity-75 transition-opacity">Daily Shield</a>
+          <div class="flex items-baseline justify-between gap-3 mb-2">
+            <h2 class="font-serif text-3xl sm:text-4xl text-ink">
+              <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="hover:text-amberpharma transition-colors">Daily Shield</a>
             </h2>
-            <span class="font-mono text-xs text-olive font-semibold">IN-VIVO ISO 24444 · PA++++</span>
+            <span class="font-mono text-xs text-graphite">SPF 50+ PA++++</span>
           </div>
-          <p class="text-sm sm:text-base text-graphite leading-relaxed mb-4">
-            Weightless broad-spectrum defense calibrated for 38°C+ heat—sets breathable satin-matte in 45 seconds without silicone heaviness or white cast.
-          </p>
 
-          <div class="grid grid-cols-3 border border-ink bg-linen/70 divide-x divide-ink font-mono text-[11px] mb-5">
-            <div class="p-2.5 sm:p-3">
-              <div class="text-graphite">VERIFICATION</div>
-              <div class="text-ink font-semibold mt-0.5">SPF 50+ · ISO</div>
-            </div>
-            <div class="p-2.5 sm:p-3">
-              <div class="text-graphite">FITZPATRICK III–V</div>
-              <div class="text-olive font-semibold mt-0.5">0% White Cast</div>
-            </div>
-            <div class="p-2.5 sm:p-3">
-              <div class="text-graphite">DAILY COST</div>
-              <div class="text-ink font-semibold mt-0.5">~₹22 / day (60d)</div>
-            </div>
-          </div>
+          <p class="text-sm sm:text-base text-graphite leading-relaxed mb-7 max-w-lg">
+            Weightless serum-fluid protection calibrated to dry satin-matte in 45 seconds—breathing comfortably under heat without silicone heaviness.
+          </p>
         </div>
 
-        <div class="pt-4 border-t border-hairline">
-          <div class="flex items-baseline justify-between mb-3.5 font-mono">
-            <div class="flex items-baseline gap-2.5">
-              <span class="text-2xl font-semibold text-ink">{{ s_var.price | money_without_trailing_zeros }}</span>
-              {%- if s_var.compare_at_price > s_var.price -%}<span class="text-sm text-graphite line-through">{{ s_var.compare_at_price | money_without_trailing_zeros }}</span>{%- endif -%}
-              <span class="text-xs text-graphite">Incl. taxes</span>
+        <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-baseline gap-2.5 font-mono">
+              <span class="price-nums text-xl font-semibold text-ink">{{ s_var.price | money_without_trailing_zeros }}</span>
+              {%- if s_var.compare_at_price > s_var.price -%}<span class="text-xs text-graphite line-through">{{ s_var.compare_at_price | money_without_trailing_zeros }}</span>{%- endif -%}
+              <span class="text-[11px] text-graphite">· ~₹22 / day</span>
             </div>
-            {%- if s_save > 0 -%}<span class="text-[11px] px-2 py-0.5 bg-ink text-parchment font-semibold">SAVE {{ s_save | money_without_trailing_zeros }}</span>{%- endif -%}
+            <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="inline-block mt-1 font-mono text-xs text-ink underline underline-offset-4 hover:text-amberpharma transition-colors">
+              Clinical Specification →
+            </a>
           </div>
-          <div class="grid grid-cols-1 duo:grid-cols-2 gap-2.5">
-            {%- if mq_sunscreen.available -%}
-              <button type="button" data-mq-action="add-sku" data-variant-id="{{ s_var.id }}" class="btn-checkout min-h-[48px] text-xs font-semibold text-center">ADD STEP 01</button>
-            {%- else -%}
-              <button type="button" data-mq-action="open-waitlist" data-handle="daily-shield" class="btn-secondary min-h-[48px] text-xs text-center">SOLD OUT · NOTIFY ME</button>
-            {%- endif -%}
-            <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="btn-secondary min-h-[48px] text-xs text-center inline-flex items-center justify-center">FULL SPECIFICATION →</a>
-          </div>
+
+          {%- if mq_sunscreen.available -%}
+            <button type="button" data-mq-action="add-sku" data-variant-id="{{ s_var.id }}" class="btn-checkout px-6 min-h-[46px] text-xs">
+              ADD STEP 01
+            </button>
+          {%- else -%}
+            <button type="button" data-mq-action="open-waitlist" data-handle="daily-shield" class="btn-secondary px-5 min-h-[46px] text-xs">
+              NOTIFY ME
+            </button>
+          {%- endif -%}
         </div>
       </article>
 
       <!-- 02 Balancing Cleanser -->
-      <article class="p-5 sm:p-7 lg:p-10 flex flex-col justify-between">
+      <article class="px-4 xs:px-5 sm:px-8 lg:px-12 py-9 sm:py-12 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between font-mono text-xs tracking-widest mb-3.5">
-            <span class="text-amberpharma font-semibold">02 · WASH &amp; RESET (PM)</span>
-            <span class="text-graphite uppercase">150 ML PUMP BOTTLE</span>
+          <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.14em] mb-4">
+            <span class="text-amberpharma font-semibold">STEP 02 · EVENING RESET</span>
+            <span class="text-graphite">150 ML APOTHECARY PUMP</span>
           </div>
 
-          <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="block bg-linen border border-ink overflow-hidden hard-hover aspect-[16/10] mb-5">
+          <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="editorial-frame block bg-linen border border-hairline overflow-hidden aspect-[4/3] mb-6">
             <img src="{{ 'showcase-balancing-cleanser.webp' | asset_url }}"
                  srcset="{{ 'showcase-balancing-cleanser-720.webp' | asset_url }} 720w, {{ 'showcase-balancing-cleanser.webp' | asset_url }} 1200w"
-                 sizes="(min-width: 768px) 46vw, 94vw"
+                 sizes="(min-width: 768px) 44vw, 94vw"
                  width="1200" height="896"
-                 alt="MEDIQUS 02 Balancing Cleanser pH 5.5 — Step 02 Wash & Reset"
+                 alt="MEDIQUS 02 Balancing Cleanser pH 5.5"
                  loading="lazy" decoding="async"
                  class="w-full h-full object-cover">
           </a>
 
-          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
-            <h2 class="font-serif text-3xl sm:text-4xl leading-[1.08] text-ink">
-              <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="hover:opacity-75 transition-opacity">Balancing Cleanser</a>
+          <div class="flex items-baseline justify-between gap-3 mb-2">
+            <h2 class="font-serif text-3xl sm:text-4xl text-ink">
+              <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="hover:text-amberpharma transition-colors">Balancing Cleanser</a>
             </h2>
-            <span class="font-mono text-xs text-olive font-semibold">pH 5.5 · ZERO SULFATES</span>
+            <span class="font-mono text-xs text-graphite">pH 5.5 GEL</span>
           </div>
-          <p class="text-sm sm:text-base text-graphite leading-relaxed mb-4">
-            Lifts photostable SPF 50+, sweat, and urban sebum in one cushioned 60-second rinse—leaving skin calm and barrier-balanced without rebound shine.
-          </p>
 
-          <div class="grid grid-cols-3 border border-ink bg-linen/70 divide-x divide-ink font-mono text-[11px] mb-5">
-            <div class="p-2.5 sm:p-3">
-              <div class="text-graphite">ACID MANTLE</div>
-              <div class="text-ink font-semibold mt-0.5">pH 5.5 Buffered</div>
-            </div>
-            <div class="p-2.5 sm:p-3">
-              <div class="text-graphite">SPF REMOVAL</div>
-              <div class="text-olive font-semibold mt-0.5">1-Wash Cleanse</div>
-            </div>
-            <div class="p-2.5 sm:p-3">
-              <div class="text-graphite">DAILY COST</div>
-              <div class="text-ink font-semibold mt-0.5">~₹15 / day (65d)</div>
-            </div>
-          </div>
+          <p class="text-sm sm:text-base text-graphite leading-relaxed mb-7 max-w-lg">
+            A cushioned, sulfate-free rinse engineered to dissolve photostable UV filters, sweat, and urban sebum in one wash while keeping skin calm.
+          </p>
         </div>
 
-        <div class="pt-4 border-t border-hairline">
-          <div class="flex items-baseline justify-between mb-3.5 font-mono">
-            <div class="flex items-baseline gap-2.5">
-              <span class="text-2xl font-semibold text-ink">{{ c_var.price | money_without_trailing_zeros }}</span>
-              {%- if c_var.compare_at_price > c_var.price -%}<span class="text-sm text-graphite line-through">{{ c_var.compare_at_price | money_without_trailing_zeros }}</span>{%- endif -%}
-              <span class="text-xs text-graphite">Incl. taxes</span>
+        <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-baseline gap-2.5 font-mono">
+              <span class="price-nums text-xl font-semibold text-ink">{{ c_var.price | money_without_trailing_zeros }}</span>
+              {%- if c_var.compare_at_price > c_var.price -%}<span class="text-xs text-graphite line-through">{{ c_var.compare_at_price | money_without_trailing_zeros }}</span>{%- endif -%}
+              <span class="text-[11px] text-graphite">· ~₹15 / day</span>
             </div>
-            {%- if c_save > 0 -%}<span class="text-[11px] px-2 py-0.5 bg-ink text-parchment font-semibold">SAVE {{ c_save | money_without_trailing_zeros }}</span>{%- endif -%}
+            <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="inline-block mt-1 font-mono text-xs text-ink underline underline-offset-4 hover:text-amberpharma transition-colors">
+              Clinical Specification →
+            </a>
           </div>
-          <div class="grid grid-cols-1 duo:grid-cols-2 gap-2.5">
-            {%- if mq_cleanser.available -%}
-              <button type="button" data-mq-action="add-sku" data-variant-id="{{ c_var.id }}" class="btn-checkout min-h-[48px] text-xs font-semibold text-center">ADD STEP 02</button>
-            {%- else -%}
-              <button type="button" data-mq-action="open-waitlist" data-handle="balancing-cleanser" class="btn-secondary min-h-[48px] text-xs text-center">SOLD OUT · NOTIFY ME</button>
-            {%- endif -%}
-            <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="btn-secondary min-h-[48px] text-xs text-center inline-flex items-center justify-center">FULL SPECIFICATION →</a>
-          </div>
+
+          {%- if mq_cleanser.available -%}
+            <button type="button" data-mq-action="add-sku" data-variant-id="{{ c_var.id }}" class="btn-checkout px-6 min-h-[46px] text-xs">
+              ADD STEP 02
+            </button>
+          {%- else -%}
+            <button type="button" data-mq-action="open-waitlist" data-handle="balancing-cleanser" class="btn-secondary px-5 min-h-[46px] text-xs">
+              NOTIFY ME
+            </button>
+          {%- endif -%}
         </div>
       </article>
-    </div>
-
-    <!-- Single Primary Solar UV Yellow CTA Band (Rule 2: Max 1 Yellow CTA Per Viewport) -->
-    <div class="border-t border-ink bg-linen px-5 sm:px-8 lg:px-10 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="font-mono text-xs tracking-[0.12em] text-olive font-semibold mb-1">
-          COMPLETE AM + PM DAILY SYSTEM · 60-DAY SUPPLY
-        </div>
-        <p class="text-sm text-ink">
-          Pair Daily Shield (50 ml) + Balancing Cleanser (150 ml) to unlock automatic <strong class="font-semibold">₹{{ settings.duo_discount_inr | default: 199 }} duo savings</strong> + free launch express shipping.
-        </p>
-      </div>
-      <div class="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
-        {%- if mq_sunscreen.available and mq_cleanser.available -%}
-          <div class="font-mono text-left sm:text-right">
-            <span class="text-xs text-graphite line-through mr-1.5">{{ duo_full_paise | money_without_trailing_zeros }}</span>
-            <span class="text-lg font-semibold text-ink">{{ duo_price_paise | money_without_trailing_zeros }}</span>
-            <div class="text-[11px] text-olive font-semibold">SAVE ₹{{ settings.duo_discount_inr | default: 199 }} + FREE SHIPPING</div>
-          </div>
-          <button type="button" data-mq-action="add-duo" class="btn-primary w-full sm:w-auto px-7 min-h-[52px] text-xs font-semibold text-center">
-            SHOP THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}
-          </button>
-        {%- else -%}
-          <button type="button" data-mq-action="add-duo" class="btn-primary w-full sm:w-auto px-7 min-h-[52px] text-xs font-semibold text-center">
-            ADD AVAILABLE SYSTEM
-          </button>
-        {%- endif -%}
-      </div>
     </div>
   </div>
 </section>

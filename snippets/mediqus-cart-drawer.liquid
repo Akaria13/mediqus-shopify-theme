@@ -1,16 +1,13 @@
 <div id="cart-backdrop" data-mq-action="close-cart" class="drawer-backdrop fixed inset-0 z-50 bg-ink/40 opacity-0 pointer-events-none"></div>
 
 <aside id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag" tabindex="-1" inert class="drawer-panel fixed inset-y-0 right-0 z-50 w-full max-w-md bg-parchment border-l border-ink flex flex-col translate-x-full">
-  <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-ink bg-parchment shrink-0">
-    <div class="min-w-0 flex flex-col gap-1">
-      <span id="drawer-title" class="font-mono text-xs font-semibold tracking-widest uppercase whitespace-nowrap">APOTHECARY BAG [{{ cart.item_count }}]</span>
-      <span id="drawer-step-badge" class="self-start inline-block font-mono text-[10px] tracking-[0.08em] text-graphite border border-hairline px-2 py-0.5 bg-parchment whitespace-nowrap">SHOPIFY BAG</span>
-    </div>
-    <button type="button" data-mq-action="close-cart" class="font-mono text-xs px-3.5 min-h-[44px] bg-parchment border border-ink hover:bg-ink hover:text-parchment transition-colors whitespace-nowrap shrink-0">
+  <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-ink bg-parchment shrink-0">
+    <span id="drawer-title" class="font-mono text-xs font-semibold tracking-[0.12em] uppercase whitespace-nowrap">APOTHECARY BAG [{{ cart.item_count }}]</span>
+    <button type="button" data-mq-action="close-cart" class="font-mono text-xs px-3.5 min-h-[44px] bg-parchment border border-hairline hover:border-ink hover:bg-ink hover:text-parchment transition-colors whitespace-nowrap shrink-0">
       CLOSE [X]
     </button>
   </div>
 
   <div id="drawer-content" class="flex-1 overflow-y-auto bg-parchment"></div>
-  <div id="drawer-footer" class="relative border-t border-ink bg-parchment p-4 sm:p-5 safe-pb-drawer shrink-0"></div>
+  <div id="drawer-footer" class="relative border-t border-ink bg-parchment p-5 safe-pb-drawer shrink-0"></div>
 </aside>

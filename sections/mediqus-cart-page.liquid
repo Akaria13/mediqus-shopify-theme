@@ -2,36 +2,39 @@
 {%- assign mq_cleanser = all_products['balancing-cleanser'] -%}
 {%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
 {%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
+
 <section class="border-b border-ink bg-parchment py-12 sm:py-16">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-ink">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+    <div class="flex flex-wrap items-end justify-between gap-4 pb-6 mb-8 border-b border-ink">
       <div>
-        <div class="font-mono text-xs tracking-[0.16em] text-amberpharma font-semibold mb-2">APOTHECARY BAG [{{ cart.item_count }}]</div>
+        <div class="font-mono text-[11px] tracking-[0.16em] text-amberpharma font-semibold mb-2">APOTHECARY BAG [{{ cart.item_count }}]</div>
         <h1 class="font-serif text-3xl sm:text-5xl text-ink">Your Daily System Bag</h1>
       </div>
       <a href="{{ routes.root_url }}" class="btn-secondary px-5 py-3 text-xs">← CONTINUE EXPLORING</a>
     </div>
 
     {%- if cart.item_count == 0 -%}
-      <div class="border border-ink bg-linen p-8 sm:p-12 text-center max-w-xl mx-auto">
-        <div class="font-mono text-xs tracking-widest text-graphite mb-3">YOUR APOTHECARY BAG IS EMPTY</div>
+      <div class="border border-hairline bg-linen p-8 sm:p-14 text-center max-w-xl mx-auto">
+        <div class="font-mono text-xs tracking-widest text-graphite mb-3">YOUR BAG IS EMPTY</div>
         <p class="font-serif text-3xl mb-6">Begin with The Essential Two.</p>
-        <button type="button" data-mq-action="add-duo" class="btn-primary px-6 py-4 text-xs font-semibold w-full sm:w-auto">ADD THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</button>
+        <button type="button" data-mq-action="add-duo" class="btn-primary px-7 py-4 text-xs w-full sm:w-auto">ADD THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</button>
       </div>
     {%- else -%}
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-8 border border-ink divide-y divide-hairline bg-parchment">
+        <div class="lg:col-span-8 border border-hairline divide-y divide-hairline bg-parchment">
           {%- assign seen_vids = '' -%}
+          {%- assign subtotal_orig = 0 -%}
           {%- for item in cart.items -%}
+            {%- assign subtotal_orig = subtotal_orig | plus: item.original_line_price -%}
             {%- assign vid_token = ',' | append: item.variant_id | append: ',' -%}
             {%- unless seen_vids contains vid_token -%}
               {%- assign seen_vids = seen_vids | append: vid_token -%}
               {%- assign grp_qty = 0 -%}
-              {%- assign grp_price = 0 -%}
+              {%- assign grp_orig = 0 -%}
               {%- for sub in cart.items -%}
                 {%- if sub.variant_id == item.variant_id -%}
                   {%- assign grp_qty = grp_qty | plus: sub.quantity -%}
-                  {%- assign grp_price = grp_price | plus: sub.final_line_price -%}
+                  {%- assign grp_orig = grp_orig | plus: sub.original_line_price -%}
                 {%- endif -%}
               {%- endfor -%}
               <div class="p-5 flex items-center justify-between gap-4">
@@ -44,22 +47,24 @@
                     <div class="font-mono text-xs text-graphite">{{ item.variant.title }} · Qty {{ grp_qty }}</div>
                   </div>
                 </div>
-                <div class="font-mono text-sm font-semibold shrink-0">{{ grp_price | money_without_trailing_zeros }}</div>
+                <div class="price-nums text-sm font-semibold shrink-0">{{ grp_orig | money_without_trailing_zeros }}</div>
               </div>
             {%- endunless -%}
           {%- endfor -%}
         </div>
+
         <div class="lg:col-span-4 border border-ink bg-linen p-6 flex flex-col justify-between">
-          <div>
-            <div class="font-mono text-xs text-graphite tracking-widest mb-3">SUMMARY</div>
+          <div class="space-y-2.5 font-mono text-xs">
+            <div class="text-[11px] text-graphite tracking-[0.14em] mb-4">SUMMARY</div>
+            <div class="flex justify-between text-graphite"><span>SUBTOTAL</span><span>{{ subtotal_orig | money_without_trailing_zeros }}</span></div>
             {%- if cart.total_discount > 0 -%}
-              <div class="flex justify-between font-mono text-xs text-olive mb-2"><span>AUTOMATIC SAVINGS</span><span>−{{ cart.total_discount | money_without_trailing_zeros }}</span></div>
+              <div class="flex justify-between text-olive font-semibold"><span>DAILY DUO SAVINGS</span><span>−{{ cart.total_discount | money_without_trailing_zeros }}</span></div>
             {%- endif -%}
-            <div class="flex justify-between font-mono text-xs text-olive mb-4"><span>LAUNCH EXPRESS SHIPPING</span><span>FREE</span></div>
-            <div class="flex justify-between font-mono text-base font-semibold pt-3 border-t border-ink mb-6"><span>TOTAL</span><span>{{ cart.total_price | money_without_trailing_zeros }}</span></div>
+            <div class="flex justify-between text-graphite pb-3"><span>EXPRESS SHIPPING</span><span class="text-olive">FREE</span></div>
+            <div class="flex justify-between font-mono text-base font-semibold pt-4 border-t border-ink mb-6"><span>TOTAL</span><span class="price-nums">{{ cart.total_price | money_without_trailing_zeros }}</span></div>
           </div>
           <form action="{{ routes.cart_url }}" method="post" novalidate class="m-0">
-            <button type="submit" name="checkout" class="w-full btn-checkout gokwik-checkout py-3.5 text-xs font-semibold text-center block">CHECKOUT →</button>
+            <button type="submit" name="checkout" class="w-full btn-checkout gokwik-checkout py-4 text-xs text-center block">CHECKOUT →</button>
           </form>
         </div>
       </div>

@@ -144,14 +144,14 @@
     const otherAddon = Math.max(0, (otherProd.pricePaise || 99900) - DUO_DISC * 100);
 
     if (hasSun && hasCln) {
-      if (eyebrow) { eyebrow.textContent = '[✓] DAILY DUO COMPLETE IN YOUR BAG'; eyebrow.classList.remove('text-amberpharma'); eyebrow.classList.add('text-olive'); }
+      if (eyebrow) { eyebrow.textContent = '[✓] DAILY DUO IN BAG'; eyebrow.classList.remove('text-amberpharma'); eyebrow.classList.add('text-olive'); }
       if (titleEl) titleEl.textContent = 'Both AM Shield & PM Reset are in your bag';
       if (descEl) descEl.textContent = '₹' + DUO_DISC + ' duo discount + free express shipping apply automatically at checkout.';
       btn.textContent = 'OPEN APOTHECARY BAG →';
       btn.setAttribute('data-mq-action', 'open-cart');
       btn.removeAttribute('data-variant-id');
     } else if (hasCur && !hasOther) {
-      if (eyebrow) { eyebrow.textContent = curProd.title.toUpperCase() + ' ALREADY IN BAG · SAVE ₹' + DUO_DISC; eyebrow.classList.add('text-amberpharma'); eyebrow.classList.remove('text-olive'); }
+      if (eyebrow) { eyebrow.textContent = curProd.title.toUpperCase() + ' IN BAG · SAVE ₹' + DUO_DISC; eyebrow.classList.add('text-amberpharma'); eyebrow.classList.remove('text-olive'); }
       if (titleEl) titleEl.textContent = 'Add ' + otherProd.title + ' to complete your duo';
       if (descEl) descEl.textContent = 'Pay ' + fmtINR(otherAddon) + ' (instead of ' + fmtINR(otherProd.pricePaise) + ') for ' + otherProd.title + ' and unlock ₹' + DUO_DISC + ' savings.';
       btn.textContent = '+ ADD ' + otherProd.title.toUpperCase() + ' — ' + fmtINR(otherAddon);
@@ -188,6 +188,18 @@
         el.classList.add('bag-tick');
       }
     });
+    ['nav-bag-btn', 'mobile-bag-btn'].forEach(function (btnId) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.classList.toggle('bg-ink', count > 0);
+      btn.classList.toggle('text-parchment', count > 0);
+      btn.classList.toggle('hover:bg-parchment', count > 0);
+      btn.classList.toggle('hover:text-ink', count > 0);
+      btn.classList.toggle('bg-parchment', count === 0);
+      btn.classList.toggle('text-ink', count === 0);
+      btn.classList.toggle('hover:bg-ink', count === 0);
+      btn.classList.toggle('hover:text-parchment', count === 0);
+    });
     updatePdpCrossSell();
   }
 
@@ -211,7 +223,6 @@
 
   function renderDrawer() {
     const titleEl = document.getElementById('drawer-title');
-    const badgeEl = document.getElementById('drawer-step-badge');
     const contentEl = document.getElementById('drawer-content');
     const footerEl = document.getElementById('drawer-footer');
     if (!titleEl || !contentEl || !footerEl) return;
@@ -221,13 +232,12 @@
     const clnProd = BOOT.products && BOOT.products.cleanser ? BOOT.products.cleanser : {};
     const duoPricePaise = Math.max(0, (sunProd.pricePaise || 129900) + (clnProd.pricePaise || 99900) - DUO_DISC * 100);
 
-    titleEl.textContent = 'APOTHECARY BAG [' + count + ']';
-    if (badgeEl) badgeEl.textContent = isSyncing ? 'SYNCING...' : (count > 0 ? 'READY FOR CHECKOUT' : 'EMPTY');
+    titleEl.textContent = isSyncing ? 'APOTHECARY BAG · SYNCING' : ('APOTHECARY BAG [' + count + ']');
 
     if (count === 0) {
       contentEl.innerHTML =
         '<div class="min-h-full flex flex-col"><div class="p-8 text-center flex flex-col items-center justify-center flex-1">' +
-        '<div class="font-mono text-xs tracking-widest text-graphite mb-3">YOUR APOTHECARY BAG IS EMPTY</div>' +
+        '<div class="font-mono text-xs tracking-[0.14em] text-graphite mb-3">YOUR BAG IS EMPTY</div>' +
         '<p class="font-serif text-3xl mb-6">Begin with The Essential Two.</p>' +
         '<button type="button" data-cart-action="add-duo" class="btn-primary px-6 py-4 text-xs font-semibold mb-3 w-full">ADD THE DAILY DUO — ' + fmtINR(duoPricePaise) + '</button>' +
         '<button type="button" data-cart-action="close" class="btn-secondary px-6 py-3 text-xs w-full">CONTINUE EXPLORING</button>' +
@@ -247,32 +257,33 @@
       const addonPaise = Math.max(0, (clnProd.pricePaise || 99900) - DUO_DISC * 100);
       const clnThumb = safeImageUrl(clnProd.thumb || '');
       upsellHTML =
-        '<div class="mx-5 mt-4 p-4 border border-ink bg-linen">' +
+        '<div class="mx-5 mt-4 p-4 border border-hairline bg-linen">' +
         '<div class="flex items-center gap-3 mb-3">' +
         (clnThumb ? '<div class="w-12 h-12 bg-parchment border border-hairline shrink-0 overflow-hidden"><img src="' + esc(clnThumb) + '" width="200" height="200" alt="MEDIQUS Balancing Cleanser" class="w-full h-full object-cover"></div>' : '') +
         '<div class="min-w-0">' +
-        '<div class="font-mono text-xs text-amberpharma font-semibold tracking-wider mb-0.5">GOES WELL WITH · SAVE EXTRA ₹' + DUO_DISC + '</div>' +
+        '<div class="font-mono text-[11px] text-amberpharma font-semibold tracking-wider mb-0.5">PAIR STEP 02 · SAVE ₹' + DUO_DISC + '</div>' +
         '<div class="text-sm font-semibold truncate">Balancing Cleanser (150 ml)</div>' +
-        '<div class="text-xs text-graphite mt-0.5">Unlocks Daily Duo (' + fmtINR(duoPricePaise) + ' total)</div>' +
+        '<div class="text-xs text-graphite mt-0.5">Completes The Daily Duo (' + fmtINR(duoPricePaise) + ' total)</div>' +
         '</div></div>' +
-        '<button type="button" data-cart-action="add-sku" data-variant-id="' + clnProd.variantId + '" class="w-full btn-primary py-2.5 text-xs font-semibold">+ ADD BALANCING CLEANSER — ' + fmtINR(addonPaise) + ' (WAS ' + fmtINR(clnProd.pricePaise) + ')</button>' +
+        '<button type="button" data-cart-action="add-sku" data-variant-id="' + clnProd.variantId + '" class="w-full btn-secondary py-2.5 text-xs font-semibold">+ ADD FOR ' + fmtINR(addonPaise) + ' (MRP ' + fmtINR(clnProd.pricePaise) + ')</button>' +
         '</div>';
     } else if (bothInStock && hasCln && !hasSun && sunProd.variantId) {
       const addonPaise = Math.max(0, (sunProd.pricePaise || 129900) - DUO_DISC * 100);
       const sunThumb = safeImageUrl(sunProd.thumb || '');
       upsellHTML =
-        '<div class="mx-5 mt-4 p-4 border border-ink bg-linen">' +
+        '<div class="mx-5 mt-4 p-4 border border-hairline bg-linen">' +
         '<div class="flex items-center gap-3 mb-3">' +
         (sunThumb ? '<div class="w-12 h-12 bg-parchment border border-hairline shrink-0 overflow-hidden"><img src="' + esc(sunThumb) + '" width="200" height="200" alt="MEDIQUS Daily Shield SPF 50+" class="w-full h-full object-cover"></div>' : '') +
         '<div class="min-w-0">' +
-        '<div class="font-mono text-xs text-amberpharma font-semibold tracking-wider mb-0.5">GOES WELL WITH · SAVE EXTRA ₹' + DUO_DISC + '</div>' +
+        '<div class="font-mono text-[11px] text-amberpharma font-semibold tracking-wider mb-0.5">PAIR STEP 01 · SAVE ₹' + DUO_DISC + '</div>' +
         '<div class="text-sm font-semibold truncate">Daily Shield SPF 50+ (50 ml)</div>' +
-        '<div class="text-xs text-graphite mt-0.5">Unlocks Daily Duo (' + fmtINR(duoPricePaise) + ' total)</div>' +
+        '<div class="text-xs text-graphite mt-0.5">Completes The Daily Duo (' + fmtINR(duoPricePaise) + ' total)</div>' +
         '</div></div>' +
-        '<button type="button" data-cart-action="add-sku" data-variant-id="' + sunProd.variantId + '" class="w-full btn-primary py-2.5 text-xs font-semibold">+ ADD DAILY SHIELD — ' + fmtINR(addonPaise) + ' (WAS ' + fmtINR(sunProd.pricePaise) + ')</button>' +
+        '<button type="button" data-cart-action="add-sku" data-variant-id="' + sunProd.variantId + '" class="w-full btn-secondary py-2.5 text-xs font-semibold">+ ADD FOR ' + fmtINR(addonPaise) + ' (MRP ' + fmtINR(sunProd.pricePaise) + ')</button>' +
         '</div>';
     }
 
+    const subtotalOriginal = grouped.reduce(function (s, g) { return s + (g.original_line_price || g.final_line_price); }, 0);
     const itemsHTML = grouped.map(function (group) {
       const isSun = group.handle === 'daily-shield';
       const meta = isSun ? sunProd : clnProd;
@@ -281,6 +292,7 @@
       const fmt = meta.format || (group.variant_title || '');
       const atMax = group.quantity >= MAX_QTY;
       const rowBusy = syncingVariantId === group.variant_id;
+      const displayLine = group.original_line_price || group.final_line_price;
       return (
         '<div class="p-5 flex gap-4 transition-opacity duration-150 ' + (rowBusy ? 'opacity-60 pointer-events-none' : '') + '">' +
         '<div class="w-16 h-16 bg-linen border border-hairline flex items-center justify-center shrink-0 overflow-hidden">' +
@@ -288,55 +300,53 @@
         '</div>' +
         '<div class="flex-1 min-w-0">' +
         '<div class="flex justify-between items-start gap-2">' +
-        '<div>' +
-        (stepTag ? '<div class="font-mono text-xs text-amberpharma">' + esc(stepTag) + '</div>' : '') +
+        '<div class="min-w-0">' +
+        (stepTag ? '<div class="font-mono text-[11px] text-amberpharma">' + esc(stepTag) + '</div>' : '') +
         '<div class="text-sm font-semibold truncate">' + esc(group.product_title) + '</div>' +
         '<div class="font-mono text-xs text-graphite">' + esc(fmt) + '</div>' +
         '</div>' +
-        '<button type="button" data-cart-action="remove" data-variant-id="' + group.variant_id + '" ' + (isSyncing ? 'disabled' : '') + ' class="font-mono text-xs text-graphite hover:text-ink underline inline-flex items-center justify-center min-h-[44px] min-w-[44px] -m-2">REMOVE</button>' +
+        '<button type="button" data-cart-action="remove" data-variant-id="' + group.variant_id + '" ' + (isSyncing ? 'disabled' : '') + ' class="font-mono text-[11px] text-graphite hover:text-ink underline underline-offset-4 inline-flex items-center justify-center min-h-[36px] px-1 -mr-1">REMOVE</button>' +
         '</div>' +
         '<div class="flex items-center justify-between mt-3">' +
         '<div class="inline-flex items-center border border-ink font-mono text-xs">' +
-        '<button type="button" data-cart-action="dec" data-variant-id="' + group.variant_id + '" ' + (isSyncing ? 'disabled' : '') + ' class="min-w-[44px] min-h-[44px] hover:bg-linen" aria-label="Decrease quantity">−</button>' +
-        '<span class="min-w-[2.4rem] min-h-[44px] inline-flex items-center justify-center border-x border-ink">' + (rowBusy ? '<span class="sync-dots">···</span>' : group.quantity) + '</span>' +
-        '<button type="button" data-cart-action="inc" data-variant-id="' + group.variant_id + '" ' + (isSyncing || atMax ? 'disabled' : '') + ' title="' + (atMax ? 'Maximum ' + MAX_QTY + ' units per product' : 'Increase quantity') + '" class="min-w-[44px] min-h-[44px] hover:bg-linen" aria-label="Increase quantity">+</button>' +
+        '<button type="button" data-cart-action="dec" data-variant-id="' + group.variant_id + '" ' + (isSyncing ? 'disabled' : '') + ' class="min-w-[40px] min-h-[40px] hover:bg-linen" aria-label="Decrease quantity">−</button>' +
+        '<span class="min-w-[2.25rem] min-h-[40px] inline-flex items-center justify-center border-x border-ink">' + (rowBusy ? '<span class="sync-dots">···</span>' : group.quantity) + '</span>' +
+        '<button type="button" data-cart-action="inc" data-variant-id="' + group.variant_id + '" ' + (isSyncing || atMax ? 'disabled' : '') + ' title="' + (atMax ? 'Maximum ' + MAX_QTY + ' units per product' : 'Increase quantity') + '" class="min-w-[40px] min-h-[40px] hover:bg-linen" aria-label="Increase quantity">+</button>' +
         '</div>' +
-        '<div class="font-mono text-right">' +
-        (group.original_line_price > group.final_line_price ? '<span class="text-xs text-graphite line-through mr-1.5">' + fmtINR(group.original_line_price) + '</span>' : '') +
-        '<span class="text-xs font-semibold">' + fmtINR(group.final_line_price) + '</span>' +
-        '</div></div></div></div>'
+        '<div class="price-nums text-right text-sm font-semibold text-ink">' + fmtINR(displayLine) + '</div>' +
+        '</div></div></div>'
       );
     }).join('');
 
     const totalDiscount = cartState.total_discount || 0;
     contentEl.innerHTML =
-      '<div class="px-5 py-3.5 border-b border-hairline bg-parchment">' +
-      '<div class="grid grid-cols-2 gap-2 font-mono text-xs mb-2">' +
-      '<div class="px-2.5 py-1.5 border border-ink text-center ' + (hasSun ? 'bg-ink text-parchment font-semibold' : 'bg-parchment text-graphite') + '">01 SHIELD ' + (hasSun ? '✓' : '') + '</div>' +
-      '<div class="px-2.5 py-1.5 border border-ink text-center ' + (hasCln ? 'bg-ink text-parchment font-semibold' : 'bg-parchment text-graphite') + '">02 WASH ' + (hasCln ? '✓' : '') + '</div>' +
+      '<div class="px-5 py-3.5 border-b border-hairline bg-linen/50">' +
+      '<div class="grid grid-cols-2 gap-2 font-mono text-[11px] mb-2">' +
+      '<div class="px-2.5 py-1.5 border text-center ' + (hasSun ? 'border-ink bg-ink text-parchment font-semibold' : 'border-hairline bg-parchment text-graphite') + '">01 SHIELD ' + (hasSun ? '✓' : '') + '</div>' +
+      '<div class="px-2.5 py-1.5 border text-center ' + (hasCln ? 'border-ink bg-ink text-parchment font-semibold' : 'border-hairline bg-parchment text-graphite') + '">02 WASH ' + (hasCln ? '✓' : '') + '</div>' +
       '</div>' +
-      '<div class="font-mono text-xs text-olive font-semibold">' +
-      (duoUnlocked ? '[✓] DAILY SYSTEM COMPLETE · ₹' + DUO_DISC + ' DUO SAVINGS' : 'ROUTINE 50% COMPLETE · ADD STEP ' + (hasSun ? '02' : '01') + ' TO SAVE ₹' + DUO_DISC) +
+      '<div class="font-mono text-[11px] ' + (duoUnlocked ? 'text-olive font-semibold' : 'text-graphite') + '">' +
+      (duoUnlocked ? '[✓] DAILY SYSTEM COMPLETE' : 'Add Step ' + (hasSun ? '02 Balancing Cleanser' : '01 Daily Shield') + ' to unlock ₹' + DUO_DISC + ' Duo savings') +
       '</div></div>' +
       '<div class="divide-y divide-hairline">' + itemsHTML + '</div>' +
       upsellHTML +
-      '<div class="m-5 p-4 border border-hairline bg-parchment space-y-2 font-mono text-xs">' +
-      (totalDiscount > 0 ? '<div class="flex justify-between text-olive"><span>AUTOMATIC DUO SAVINGS</span><span>−' + fmtINR(totalDiscount) + '</span></div>' : '') +
-      '<div class="flex justify-between text-olive"><span>LAUNCH EXPRESS SHIPPING</span><span>FREE</span></div>' +
+      '<div class="m-5 p-4 border border-hairline bg-linen/50 space-y-2 font-mono text-xs">' +
+      '<div class="flex justify-between text-graphite"><span>SUBTOTAL</span><span>' + fmtINR(subtotalOriginal) + '</span></div>' +
+      (totalDiscount > 0 ? '<div class="flex justify-between text-olive font-semibold"><span>DAILY DUO SAVINGS</span><span>−' + fmtINR(totalDiscount) + '</span></div>' : '') +
+      '<div class="flex justify-between text-graphite"><span>EXPRESS SHIPPING</span><span class="text-olive">FREE</span></div>' +
       '</div>';
 
     const cartActionPath = safeRoutePath(BOOT.routes && BOOT.routes.cart, '/cart');
     footerEl.innerHTML =
       (isSyncing ? '<div class="sync-bar" aria-hidden="true"></div>' : '') +
-      '<div class="flex items-center justify-between font-mono text-xs text-olive mb-1.5">' +
-      '<span>[✓] FREE EXPRESS SHIPPING · 2–5 DAYS</span>' +
-      (totalDiscount > 0 ? '<span>SAVING ' + fmtINR(totalDiscount) + '</span>' : '') +
+      '<div class="flex justify-between items-baseline font-mono mb-3.5">' +
+      '<span class="text-xs tracking-wider text-ink font-semibold">TOTAL</span>' +
+      '<span class="price-nums text-base font-semibold text-ink">' + (isSyncing ? '<span class="sync-dots">···</span>' : fmtINR(cartState.total_price)) + '</span>' +
       '</div>' +
-      '<div class="flex justify-between font-mono text-sm font-semibold mb-3"><span>TOTAL</span><span>' + (isSyncing ? '<span class="sync-dots">···</span>' : fmtINR(cartState.total_price)) + '</span></div>' +
       '<form action="' + esc(cartActionPath) + '" method="post" novalidate class="m-0">' +
-      '<button type="submit" name="checkout" data-cart-action="checkout" ' + (isSyncing ? 'disabled' : '') + ' class="w-full btn-checkout gokwik-checkout py-3.5 text-xs font-semibold text-center block ' + (isSyncing ? 'pointer-events-none opacity-60' : '') + '">' + (isSyncing ? 'UPDATING BAG...' : 'CHECKOUT →') + '</button>' +
+      '<button type="submit" name="checkout" data-cart-action="checkout" ' + (isSyncing ? 'disabled' : '') + ' class="w-full btn-checkout gokwik-checkout py-4 text-xs font-semibold text-center block ' + (isSyncing ? 'pointer-events-none opacity-60' : '') + '">' + (isSyncing ? 'UPDATING BAG...' : 'CHECKOUT →') + '</button>' +
       '</form>' +
-      '<div class="mt-2.5 text-center font-mono text-[11px] text-graphite">Prepaid express checkout · UPI, Cards &amp; NetBanking · Free launch shipping</div>';
+      '<div class="mt-2.5 text-center font-mono text-[11px] text-graphite">UPI, Cards &amp; NetBanking · Dispatches within 24 hrs</div>';
   }
 
   window.mqOpenCart = async function () {
@@ -713,20 +723,17 @@
     const wl = document.getElementById('waitlist-modal');
     if (!wl) return;
     returnFocusEl = document.activeElement;
-    document.getElementById('wl-item').value = handle;
+    const itemInput = document.getElementById('wl-item');
+    const bodyInput = document.getElementById('wl-body');
+    const emailInput = document.getElementById('wl-email');
+    if (itemInput) itemInput.value = handle;
+    if (bodyInput) bodyInput.value = 'Restock alert requested for: ' + (handle || 'daily-duo');
     wl.classList.remove('hidden');
-    document.getElementById('wl-phone').focus();
+    if (emailInput) emailInput.focus();
   };
   window.mqCloseWaitlist = function () {
     const wl = document.getElementById('waitlist-modal');
     if (wl) { wl.classList.add('hidden'); if (returnFocusEl && returnFocusEl.focus) returnFocusEl.focus(); }
-  };
-  window.mqSubmitWaitlist = function (e) {
-    e.preventDefault();
-    const phone = normalizePhone(document.getElementById('wl-phone').value);
-    if (!phone) { window.mqShowToast('ENTER A VALID 10-DIGIT MOBILE'); return; }
-    window.mqCloseWaitlist();
-    window.mqShowToast('WE WILL MESSAGE +91 ' + fmtPhone(phone) + ' WHEN IT IS BACK');
   };
   function syncShopifyPrivacyConsent(choice) {
     var allow = choice === 'all';
@@ -828,7 +835,6 @@
     if (!form) return;
     const kind = form.getAttribute('data-mq-submit');
     if (kind === 'pincode') window.mqCheckPincode(e);
-    else if (kind === 'waitlist') window.mqSubmitWaitlist(e);
   });
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -848,6 +854,9 @@
     }
     updateBadges();
     handleScroll();
+    if (window.location.search.indexOf('contact_posted=true') !== -1) {
+      window.mqShowToast('RESTOCK NOTIFICATION REGISTERED');
+    }
     try {
       const consent = localStorage.getItem('mdq_cookie');
       if (consent === 'all' || consent === 'essential') {

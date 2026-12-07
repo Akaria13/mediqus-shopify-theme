@@ -3,42 +3,54 @@
 {%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
 {%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
 
-<footer class="bg-parchment border-t border-ink">
-  <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12">
-    <div class="md:col-span-6 p-6 sm:p-10 border-b md:border-b-0 md:border-r border-ink">
-      <div class="font-mono text-lg font-semibold tracking-[0.26em] mb-4">MEDIQUS</div>
-      <p class="font-serif text-2xl sm:text-3xl max-w-md mb-4">
-        Better ingredients + better architecture = better product.
+<footer class="bg-linen border-t border-ink text-ink">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+    <div class="md:col-span-6">
+      <div class="font-sans text-base font-semibold tracking-[0.24em] mb-4">MEDIQUS</div>
+      <p class="font-serif text-3xl sm:text-4xl leading-[1.12] max-w-md mb-4 text-ink">
+        Clean by intention.<br><span class="hero-em">Clinical</span> by science.
       </p>
-      <p class="text-sm text-graphite">Clean by intention. Clinical by science. Designed for real skin in real climates.</p>
+      <p class="text-sm text-graphite max-w-md leading-relaxed">
+        Essential barrier-first skincare formulated without seven common irritants—calibrated specifically for Indian heat and humidity.
+      </p>
     </div>
-    <div class="md:col-span-3 p-6 sm:p-10 border-b md:border-b-0 md:border-r border-hairline font-mono text-xs space-y-3">
-      <div class="text-xs text-graphite tracking-widest mb-2">THE DAILY SYSTEM</div>
-      <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="block hover:text-amberpharma">01 · DAILY SHIELD SPF 50+ (50 ML)</a>
-      <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="block hover:text-amberpharma">02 · BALANCING CLEANSER (150 ML)</a>
-      <button type="button" data-mq-action="add-duo" class="block text-left hover:text-amberpharma">THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</button>
+
+    <div class="md:col-span-3 font-mono text-xs space-y-3.5">
+      <div class="text-[11px] text-graphite tracking-[0.14em] mb-3">THE DAILY SYSTEM</div>
+      <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="block hover:text-amberpharma transition-colors">01 · DAILY SHIELD SPF 50+ (50 ML)</a>
+      <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="block hover:text-amberpharma transition-colors">02 · BALANCING CLEANSER (150 ML)</a>
+      <button type="button" data-mq-action="add-duo" class="block text-left underline underline-offset-4 hover:text-amberpharma transition-colors">
+        THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}
+      </button>
     </div>
-    <div class="md:col-span-3 p-6 sm:p-10 font-mono text-xs space-y-3">
-      <div class="text-xs text-graphite tracking-widest mb-2">APOTHECARY</div>
-      <a href="/pages/philosophy" class="block hover:text-amberpharma">OUR PHILOSOPHY (CLEAN SEVEN™)</a>
-      <a href="{{ routes.account_url }}" class="block hover:text-amberpharma">ACCOUNT &amp; ORDERS</a>
-      <button type="button" data-mq-action="open-cart" class="block text-left hover:text-amberpharma">VIEW APOTHECARY BAG</button>
+
+    <div class="md:col-span-3 font-mono text-xs space-y-3.5">
+      <div class="text-[11px] text-graphite tracking-[0.14em] mb-3">APOTHECARY</div>
+      <a href="/pages/philosophy" class="block hover:text-amberpharma transition-colors">CLEAN SEVEN™ PHILOSOPHY</a>
+      <a href="{{ routes.account_url }}" class="block hover:text-amberpharma transition-colors">ACCOUNT &amp; ORDERS</a>
+      <button type="button" data-mq-action="open-cart" class="block text-left hover:text-amberpharma transition-colors">VIEW APOTHECARY BAG</button>
     </div>
   </div>
-  <nav aria-label="Policies" class="border-t border-hairline px-6 sm:px-10 py-5 max-w-[1440px] mx-auto flex flex-wrap gap-x-6 gap-y-2 text-sm">
-    <a href="/pages/privacy-policy" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Privacy Policy</a>
-    <a href="/pages/terms-and-conditions" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Terms &amp; Conditions</a>
-    <a href="/pages/cookie-policy" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Cookie Policy</a>
-    <a href="/pages/disclaimer" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Disclaimer</a>
-    <a href="/pages/shipping-delivery" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Shipping &amp; Delivery</a>
-    <a href="/pages/returns" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Returns</a>
-    <a href="/pages/refunds" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Refunds</a>
-    <a href="/pages/cancellations" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Cancellations</a>
-    <button type="button" data-mq-action="show-cookie" class="text-graphite hover:text-ink underline-offset-4 hover:underline min-h-[44px] inline-flex items-center">Cookie settings</button>
-  </nav>
-  <div class="border-t border-hairline px-6 sm:px-10 py-4 max-w-[1440px] mx-auto flex flex-wrap justify-between gap-2 text-sm text-graphite">
-    <span>© {{ 'now' | date: '%Y' }} MEDIQUS Clinical Skincare. All rights reserved.</span>
-    <span>Free launch express shipping across India · UPI &amp; Cards</span>
+
+  <div class="border-t border-hairline">
+    <nav aria-label="Policies" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono text-graphite">
+      <a href="/pages/privacy-policy" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Privacy</a>
+      <a href="/pages/terms-and-conditions" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Terms</a>
+      <a href="/pages/cookie-policy" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Cookies</a>
+      <a href="/pages/disclaimer" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Disclaimer</a>
+      <a href="/pages/shipping-delivery" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Shipping</a>
+      <a href="/pages/returns" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Returns</a>
+      <a href="/pages/refunds" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Refunds</a>
+      <a href="/pages/cancellations" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Cancellations</a>
+      <button type="button" data-mq-action="show-cookie" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Cookie Settings</button>
+    </nav>
+  </div>
+
+  <div class="border-t border-hairline bg-parchment">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex flex-wrap justify-between gap-2 font-mono text-[11px] text-graphite">
+      <span>© {{ 'now' | date: '%Y' }} MEDIQUS CLINICAL SKINCARE</span>
+      <span>INDIA PREPAID EXPRESS SHIPPING · UPI, CARDS &amp; NETBANKING</span>
+    </div>
   </div>
 </footer>
 
