@@ -1,34 +1,32 @@
 {%- assign sticky_var = product.selected_or_first_available_variant -%}
 {%- if product.handle == 'daily-shield' -%}
-  {%- assign sticky_step = '01 · SHIELD & PROTECT' -%}
-  {%- assign sticky_format = '50 ML · AIRLESS PUMP' -%}
+  {%- assign sticky_step = '01 // SHIELD' -%}
 {%- else -%}
-  {%- assign sticky_step = '02 · WASH & RESET' -%}
-  {%- assign sticky_format = '150 ML · PUMP BOTTLE' -%}
+  {%- assign sticky_step = '02 // RESET' -%}
 {%- endif -%}
 
-<div id="sticky-cro-bar" class="sticky-cro-bar fixed bottom-0 left-0 right-0 z-30 bg-parchment border-t border-ink translate-y-full opacity-0 pointer-events-none">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
-    <div class="flex items-center gap-4 min-w-0">
-      <span class="hidden sm:inline-block font-mono text-xs px-2 py-0.5 border border-ink bg-linen text-ink uppercase">{{ sticky_step }}</span>
+<div id="sticky-cro-bar" class="sticky-cro-bar fixed bottom-0 left-0 right-0 z-30 bg-ink text-parchment border-t border-ink translate-y-full opacity-0 pointer-events-none">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2.5 sm:gap-4">
+    <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+      <span class="hidden sm:inline-block font-mono text-[10px] px-2 py-1 bg-uv text-ink font-bold uppercase tracking-wider shrink-0">{{ sticky_step }}</span>
       <div class="truncate">
-        <div class="font-mono text-xs sm:text-sm font-semibold tracking-wider truncate">{{ product.title | remove: 'Mediqus ' }}</div>
-        <div id="sticky-cro-sub" class="font-mono text-xs text-graphite">{{ sticky_format }}</div>
+        <div class="font-condensed text-lg sm:text-xl font-bold uppercase tracking-wide leading-none truncate">{{ product.title | remove: 'Mediqus ' }}</div>
+        <div id="sticky-cro-sub" class="font-mono text-[10px] text-parchment/85 mt-0.5 truncate"><span>{% if product.handle == 'daily-shield' %}50 ML{% else %}150 ML{% endif %}</span><span class="hidden sm:inline">{% if product.handle == 'daily-shield' %} · AIRLESS PUMP{% else %} · PUMP BOTTLE{% endif %}</span><span id="sticky-cro-bag-qty"></span></div>
       </div>
     </div>
-    <div class="flex items-center gap-4 shrink-0">
+    <div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
       <div class="text-right font-mono">
         {%- if sticky_var.compare_at_price > sticky_var.price -%}
-          <span class="text-xs text-graphite line-through mr-1.5">{{ sticky_var.compare_at_price | money_without_trailing_zeros }}</span>
+          <span class="text-xs text-parchment/70 line-through mr-1">{{ sticky_var.compare_at_price | money_without_trailing_zeros }}</span>
         {%- endif -%}
-        <span class="text-sm sm:text-base font-semibold text-ink">{{ sticky_var.price | money_without_trailing_zeros }}</span>
+        <span class="price-nums text-sm sm:text-base font-bold text-parchment">{{ sticky_var.price | money_without_trailing_zeros }}</span>
       </div>
       {%- if product.available -%}
-        <button id="sticky-cro-btn" type="button" data-mq-action="add-pdp" data-variant-id="{{ sticky_var.id }}" class="btn-primary px-4 sm:px-6 min-h-[44px] text-xs font-semibold">
+        <button id="sticky-cro-btn" type="button" data-mq-action="add-pdp" data-variant-id="{{ sticky_var.id }}" class="btn-primary px-4 sm:px-6 min-h-[44px] text-xs font-bold">
           ADD TO BAG
         </button>
       {%- else -%}
-        <button type="button" data-mq-action="open-waitlist" data-handle="{{ product.handle }}" class="btn-secondary px-4 sm:px-6 min-h-[44px] text-xs font-semibold">
+        <button type="button" data-mq-action="open-waitlist" data-handle="{{ product.handle }}" class="border border-parchment/70 text-parchment hover:bg-parchment hover:text-ink font-mono px-4 sm:px-5 min-h-[44px] text-xs font-bold">
           NOTIFY ME
         </button>
       {%- endif -%}

@@ -13,22 +13,22 @@
 {%- assign clean_email = settings.support_email | strip -%}
 {%- assign clean_phone = settings.support_phone | strip -%}
 
-<div class="border-b border-hairline bg-parchment">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-2.5 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-graphite">
+<div class="border-b border-ink bg-purewhite">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-graphite">
     <a href="{{ routes.root_url }}" class="hover:text-ink hover:underline underline-offset-4">HOME</a>
     <span>/</span>
     <span>{{ group_name | upcase }}</span>
     <span>/</span>
-    <span class="text-ink font-medium">{{ page.title | upcase }}</span>
+    <span class="text-ink font-bold">{{ page.title | upcase }}</span>
   </div>
 </div>
 
-<section class="bg-parchment">
+<section class="bg-parchment border-b border-ink">
   <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
-    <aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-hairline p-4 sm:p-6 lg:p-8">
+    <aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-ink p-4 sm:p-6 lg:p-8 bg-purewhite">
       <div class="lg:sticky lg:top-20 pr-1">
         <label for="policy-select" class="lg:hidden block font-mono text-xs tracking-widest text-graphite mb-2">POLICIES</label>
-        <select id="policy-select" class="lg:hidden w-full px-3.5 py-3 bg-parchment border border-ink font-sans text-base mb-4">
+        <select id="policy-select" class="lg:hidden w-full px-3.5 py-3 bg-parchment border border-ink font-mono text-sm mb-4">
           <option value="/pages/privacy-policy" {% if h == 'privacy-policy' %}selected{% endif %}>Privacy Policy</option>
           <option value="/pages/terms-and-conditions" {% if h == 'terms-and-conditions' %}selected{% endif %}>Terms &amp; Conditions</option>
           <option value="/pages/cookie-policy" {% if h == 'cookie-policy' %}selected{% endif %}>Cookie Policy</option>
@@ -39,20 +39,20 @@
           <option value="/pages/cancellations" {% if h == 'cancellations' %}selected{% endif %}>Cancellations</option>
         </select>
 
-        <nav aria-label="Policies" class="hidden lg:block">
+        <nav aria-label="Policies" class="hidden lg:block font-mono text-xs">
           <div class="mb-6">
-            <div class="font-mono text-[11px] tracking-widest text-graphite mb-2 px-3">LEGAL</div>
-            <a href="/pages/privacy-policy" class="block w-full text-left px-3 py-2 text-sm border-l-2 {% if h == 'privacy-policy' %}border-ink bg-linen font-semibold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-linen/60{% endif %}">Privacy Policy</a>
-            <a href="/pages/terms-and-conditions" class="block w-full text-left px-3 py-2 text-sm border-l-2 {% if h == 'terms-and-conditions' %}border-ink bg-linen font-semibold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-linen/60{% endif %}">Terms &amp; Conditions</a>
-            <a href="/pages/cookie-policy" class="block w-full text-left px-3 py-2 text-sm border-l-2 {% if h == 'cookie-policy' %}border-ink bg-linen font-semibold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-linen/60{% endif %}">Cookie Policy</a>
-            <a href="/pages/disclaimer" class="block w-full text-left px-3 py-2 text-sm border-l-2 {% if h == 'disclaimer' %}border-ink bg-linen font-semibold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-linen/60{% endif %}">Disclaimer</a>
+            <div class="text-[10px] tracking-[0.14em] text-uv font-bold mb-2 px-3">01 // LEGAL</div>
+            <a href="/pages/privacy-policy" class="block w-full text-left px-3 py-2 border-l-2 {% if h == 'privacy-policy' %}border-ink bg-parchment font-bold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-parchment/60{% endif %}">Privacy Policy</a>
+            <a href="/pages/terms-and-conditions" class="block w-full text-left px-3 py-2 border-l-2 {% if h == 'terms-and-conditions' %}border-ink bg-parchment font-bold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-parchment/60{% endif %}">Terms &amp; Conditions</a>
+            <a href="/pages/cookie-policy" class="block w-full text-left px-3 py-2 border-l-2 {% if h == 'cookie-policy' %}border-ink bg-parchment font-bold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-parchment/60{% endif %}">Cookie Policy</a>
+            <a href="/pages/disclaimer" class="block w-full text-left px-3 py-2 border-l-2 {% if h == 'disclaimer' %}border-ink bg-parchment font-bold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-parchment/60{% endif %}">Disclaimer</a>
           </div>
           <div>
-            <div class="font-mono text-[11px] tracking-widest text-graphite mb-2 px-3">ORDERS &amp; DELIVERY</div>
-            <a href="/pages/shipping-delivery" class="block w-full text-left px-3 py-2 text-sm border-l-2 {% if h == 'shipping-delivery' %}border-ink bg-linen font-semibold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-linen/60{% endif %}">Shipping &amp; Delivery</a>
-            <a href="/pages/returns" class="block w-full text-left px-3 py-2 text-sm border-l-2 {% if h == 'returns' %}border-ink bg-linen font-semibold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-linen/60{% endif %}">Returns</a>
-            <a href="/pages/refunds" class="block w-full text-left px-3 py-2 text-sm border-l-2 {% if h == 'refunds' %}border-ink bg-linen font-semibold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-linen/60{% endif %}">Refunds</a>
-            <a href="/pages/cancellations" class="block w-full text-left px-3 py-2 text-sm border-l-2 {% if h == 'cancellations' %}border-ink bg-linen font-semibold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-linen/60{% endif %}">Cancellations</a>
+            <div class="text-[10px] tracking-[0.14em] text-uv font-bold mb-2 px-3">02 // ORDERS</div>
+            <a href="/pages/shipping-delivery" class="block w-full text-left px-3 py-2 border-l-2 {% if h == 'shipping-delivery' %}border-ink bg-parchment font-bold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-parchment/60{% endif %}">Shipping &amp; Delivery</a>
+            <a href="/pages/returns" class="block w-full text-left px-3 py-2 border-l-2 {% if h == 'returns' %}border-ink bg-parchment font-bold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-parchment/60{% endif %}">Returns</a>
+            <a href="/pages/refunds" class="block w-full text-left px-3 py-2 border-l-2 {% if h == 'refunds' %}border-ink bg-parchment font-bold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-parchment/60{% endif %}">Refunds</a>
+            <a href="/pages/cancellations" class="block w-full text-left px-3 py-2 border-l-2 {% if h == 'cancellations' %}border-ink bg-parchment font-bold text-ink{% else %}border-transparent text-graphite hover:text-ink hover:bg-parchment/60{% endif %}">Cancellations</a>
           </div>
         </nav>
       </div>
@@ -60,57 +60,45 @@
 
     <article class="lg:col-span-9 px-4 sm:px-8 lg:px-16 py-10 lg:py-16">
       <div class="max-w-[68ch]">
-        <div class="font-mono text-[11px] tracking-[0.16em] text-amberpharma mb-3">{{ group_name | upcase }}</div>
-        <h1 class="font-serif text-4xl sm:text-5xl leading-[1.06] mb-3">{{ page.title }}</h1>
-        <p class="text-sm text-graphite mb-8">Last updated: {{ settings.policy_updated | default: 'December 2026' | remove: 'Draft · ' }}</p>
+        <div class="font-mono text-[11px] tracking-[0.16em] text-uv font-bold mb-2">{{ group_name | upcase }}</div>
+        <h1 class="font-condensed font-display mq-h1 text-ink mb-3">{{ page.title }}</h1>
+        <p class="font-mono text-xs text-graphite mb-8">UPDATED: {{ settings.policy_updated | default: 'DECEMBER 2026' | remove: 'Draft · ' | upcase }}</p>
 
         {%- if h == 'privacy-policy' -%}
-          <div class="border border-hairline bg-linen p-5 mb-10"><div class="font-mono text-[11px] tracking-widest text-graphite mb-2">IN SHORT</div><p class="text-base leading-relaxed">We collect only what is needed to fulfill orders and support checkout. We never sell personal data.</p></div>
-          <div class="space-y-8 text-base leading-[1.75] text-ink/90">
-            <section><h2 class="font-serif text-2xl sm:text-3xl mb-3 text-ink">1. Who we are</h2><p>{{ clean_co | escape }} runs {{ shop.domain }}. Under India’s Digital Personal Data Protection Act, 2023 (DPDP Act), we act as Data Fiduciary for personal details processed through this store.</p></section>
-            <section><h2 class="font-serif text-2xl sm:text-3xl mb-3 text-ink">2. What we collect</h2><ul class="list-disc pl-5 space-y-2"><li>Contact details: name, mobile number, and email.</li><li>Delivery details: shipping address and pincode.</li><li>Order records: items ordered and payment confirmation (UPI/Card details remain strictly on our payment processor).</li></ul></section>
+          <div class="border border-ink bg-purewhite p-5 mb-10"><div class="font-mono text-[10px] tracking-widest text-graphite mb-2">SUMMARY</div><p class="text-sm leading-relaxed">We collect only what is needed to fulfill orders and support checkout. We never sell personal data.</p></div>
+          <div class="space-y-8 text-sm sm:text-base leading-[1.75] text-ink/90">
+            <section><h2 class="font-bold text-lg uppercase tracking-wide mb-2 text-ink">1. Who we are</h2><p>{{ clean_co | escape }} runs {{ shop.domain }}. Under India’s Digital Personal Data Protection Act, 2023 (DPDP Act), we act as Data Fiduciary for details processed through this store.</p></section>
+            <section><h2 class="font-bold text-lg uppercase tracking-wide mb-2 text-ink">2. What we collect</h2><ul class="list-disc pl-5 space-y-2"><li>Contact details: name, mobile number, and email.</li><li>Delivery details: shipping address and pincode.</li><li>Order records: items ordered and payment confirmation (UPI/Card details remain strictly on our payment processor).</li></ul></section>
             {%- unless clean_gov == blank or clean_gov contains '[' -%}
-              <section><h2 class="font-serif text-2xl sm:text-3xl mb-3 text-ink">3. Grievance Officer</h2><p>{{ clean_gov | escape }}{% unless clean_addr contains '[' %}, {{ clean_addr | escape }}{% endunless %}.{% unless clean_gov_email contains '[' %} Email: {{ clean_gov_email | escape }}.{% endunless %} We acknowledge requests within 48 hours.</p></section>
+              <section><h2 class="font-bold text-lg uppercase tracking-wide mb-2 text-ink">3. Grievance Officer</h2><p>{{ clean_gov | escape }}{% unless clean_addr contains '[' %}, {{ clean_addr | escape }}{% endunless %}.{% unless clean_gov_email contains '[' %} Email: {{ clean_gov_email | escape }}.{% endunless %}</p></section>
             {%- endunless -%}
           </div>
         {%- elsif h == 'terms-and-conditions' -%}
-          <div class="border border-hairline bg-linen p-5 mb-10"><div class="font-mono text-[11px] tracking-widest text-graphite mb-2">IN SHORT</div><p class="text-base leading-relaxed">Orders are prepaid (UPI, cards, NetBanking) with free launch express shipping across India.</p></div>
-          <div class="space-y-8 text-base leading-[1.75] text-ink/90">
-            <section><h2 class="font-serif text-2xl sm:text-3xl mb-3 text-ink">1. Cosmetic Products &amp; Pricing</h2><p>MEDIQUS formulations are cosmetic skincare products, not medicines. Listed INR prices include applicable taxes.</p></section>
-            <section><h2 class="font-serif text-2xl sm:text-3xl mb-3 text-ink">2. Automatic Daily Duo Pricing</h2><p>Automatic ₹199 Duo savings apply whenever both Daily Shield and Balancing Cleanser are placed in your bag simultaneously while in stock.</p></section>
-            <section><h2 class="font-serif text-2xl sm:text-3xl mb-3 text-ink">3. Governing Law</h2><p>Governed by the laws of India{% unless clean_city == blank or clean_city contains '[' %} with courts at {{ clean_city | escape }}{% endunless %}, without reducing rights under the Consumer Protection Act, 2019.</p></section>
+          <div class="border border-ink bg-purewhite p-5 mb-10"><div class="font-mono text-[10px] tracking-widest text-graphite mb-2">SUMMARY</div><p class="text-sm leading-relaxed">Orders are prepaid (UPI, cards, NetBanking) with free launch express shipping across India.</p></div>
+          <div class="space-y-8 text-sm sm:text-base leading-[1.75] text-ink/90">
+            <section><h2 class="font-bold text-lg uppercase tracking-wide mb-2 text-ink">1. Cosmetic Products &amp; Pricing</h2><p>MEDIQUS formulations are cosmetic skincare products, not medicines. Listed INR prices include taxes.</p></section>
+            <section><h2 class="font-bold text-lg uppercase tracking-wide mb-2 text-ink">2. Automatic Daily Duo Pricing</h2><p>Automatic ₹199 Duo savings apply whenever both Daily Shield and Balancing Cleanser are placed in your bag simultaneously while in stock.</p></section>
+            <section><h2 class="font-bold text-lg uppercase tracking-wide mb-2 text-ink">3. Governing Law</h2><p>Governed by the laws of India{% unless clean_city == blank or clean_city contains '[' %} with courts at {{ clean_city | escape }}{% endunless %}.</p></section>
           </div>
         {%- elsif h == 'cookie-policy' -%}
-          <div class="border border-hairline bg-linen p-5 mb-10"><div class="font-mono text-[11px] tracking-widest text-graphite mb-2">IN SHORT</div><p class="text-base leading-relaxed">Essential cookies maintain your shopping bag and checkout security. Analytics and advertising cookies run only with consent.</p><button type="button" data-mq-action="show-cookie" class="btn-secondary mt-4 px-5 py-3 text-xs">COOKIE SETTINGS</button></div>
-          <div class="space-y-8 text-base leading-[1.75] text-ink/90">
-            <section><h2 class="font-serif text-2xl sm:text-3xl mb-3 text-ink">1. Essential &amp; Preference Cookies</h2><p>Required for Shopify cart persistence, session integrity, and saved delivery pincode estimation.</p></section>
-            <section><h2 class="font-serif text-2xl sm:text-3xl mb-3 text-ink">2. Analytics &amp; Advertising Cookies</h2><p>Activated strictly if accepted. Update preferences anytime via Cookie Settings above or in the site footer.</p></section>
-          </div>
+          <div class="border border-ink bg-purewhite p-5 mb-10"><div class="font-mono text-[10px] tracking-widest text-graphite mb-2">SUMMARY</div><p class="text-sm leading-relaxed">Essential cookies maintain your shopping bag and checkout security. Analytics cookies run only with consent.</p><button type="button" data-mq-action="show-cookie" class="btn-secondary mt-4 px-5 py-3 text-xs">COOKIE SETTINGS</button></div>
         {%- elsif h == 'disclaimer' -%}
-          <div class="border border-hairline bg-linen p-5 mb-10"><div class="font-mono text-[11px] tracking-widest text-graphite mb-2">IN SHORT</div><p class="text-base leading-relaxed">Our formulas are cosmetics intended for external topical use. Perform a patch test first; skincare results vary individually.</p></div>
-          <div class="space-y-8 text-base leading-[1.75] text-ink/90">
-            <section><h2 class="font-serif text-2xl sm:text-3xl mb-3 text-ink">1. Patch Test Recommendation</h2><p>Test a small amount on your inner forearm for 24 hours prior to facial application and discontinue if irritation occurs.</p></section>
-            <section><h2 class="font-serif text-2xl sm:text-3xl mb-3 text-ink">2. Sun Exposure Guidance</h2><p>Apply generously before outdoor exposure and reapply every 2–3 hours or after swimming and heavy sweating.</p></section>
-          </div>
+          <div class="border border-ink bg-purewhite p-5 mb-10"><div class="font-mono text-[10px] tracking-widest text-graphite mb-2">SUMMARY</div><p class="text-sm leading-relaxed">External topical cosmetics. Perform a patch test first before full facial application.</p></div>
         {%- elsif h == 'shipping-delivery' -%}
-          <div class="border border-hairline bg-linen p-5 mb-10"><div class="font-mono text-[11px] tracking-widest text-graphite mb-2">IN SHORT</div><p class="text-base leading-relaxed">Launch express shipping is complimentary across India. Orders dispatch within 24 business hours.</p></div>
-          <div class="space-y-8 text-base leading-[1.75] text-ink/90">
-            <section><h2 class="font-serif text-2xl sm:text-3xl mb-3 text-ink">1. Delivery Windows</h2><ul class="list-disc pl-5 space-y-2"><li>Metro zones: 2–4 working days</li><li>Rest of India: 3–5 working days</li><li>Remote corridors: 5–8 working days</li></ul></section>
-            <section><h2 class="font-serif text-2xl sm:text-3xl mb-3 text-ink">2. Transit Protection</h2><p>Every order ships in cushioned protective packaging. Report transit damage within 48 hours of delivery with photos for immediate replacement.</p></section>
-          </div>
+          <div class="border border-ink bg-purewhite p-5 mb-10"><div class="font-mono text-[10px] tracking-widest text-graphite mb-2">SUMMARY</div><p class="text-sm leading-relaxed">Launch express shipping is complimentary across India. Orders dispatch within 24 business hours.</p></div>
         {%- elsif h == 'returns' -%}
-          <div class="border border-hairline bg-linen p-5 mb-10"><div class="font-mono text-[11px] tracking-widest text-graphite mb-2">IN SHORT</div><p class="text-base leading-relaxed">Return sealed, unopened products within 14 days of delivery, or report damaged/incorrect items within 48 hours.</p></div>
+          <div class="border border-ink bg-purewhite p-5 mb-10"><div class="font-mono text-[10px] tracking-widest text-graphite mb-2">SUMMARY</div><p class="text-sm leading-relaxed">Return sealed, unopened products within 14 days of delivery, or report damaged items within 48 hours.</p></div>
         {%- elsif h == 'refunds' -%}
-          <div class="border border-hairline bg-linen p-5 mb-10"><div class="font-mono text-[11px] tracking-widest text-graphite mb-2">IN SHORT</div><p class="text-base leading-relaxed">Approved refunds credit back automatically to your original prepaid method within 5–7 business days.</p></div>
+          <div class="border border-ink bg-purewhite p-5 mb-10"><div class="font-mono text-[10px] tracking-widest text-graphite mb-2">SUMMARY</div><p class="text-sm leading-relaxed">Approved refunds credit back automatically to your original payment method within 5–7 business days.</p></div>
         {%- elsif h == 'cancellations' -%}
-          <div class="border border-hairline bg-linen p-5 mb-10"><div class="font-mono text-[11px] tracking-widest text-graphite mb-2">IN SHORT</div><p class="text-base leading-relaxed">Cancel any order prior to dispatch at zero fee for a full refund to your original payment method.</p></div>
+          <div class="border border-ink bg-purewhite p-5 mb-10"><div class="font-mono text-[10px] tracking-widest text-graphite mb-2">SUMMARY</div><p class="text-sm leading-relaxed">Cancel any order prior to dispatch at zero fee for a full refund.</p></div>
         {%- else -%}
           <div class="prose max-w-none text-base leading-[1.75] text-ink/90">{{ page.content }}</div>
         {%- endif -%}
 
         {%- unless clean_email == blank or clean_email contains '[' -%}
-          <div class="border border-hairline p-5 mt-12">
-            <div class="font-semibold mb-1">Questions?</div>
+          <div class="border border-ink bg-purewhite p-5 mt-12">
+            <div class="font-bold mb-1">Questions?</div>
             <p class="text-sm text-graphite">Write to {{ clean_email | escape }}{% unless clean_phone contains '[' %} or call {{ clean_phone | escape }}{% endunless %}.</p>
           </div>
         {%- endunless -%}

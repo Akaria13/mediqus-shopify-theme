@@ -6,89 +6,166 @@
 {%- assign duo_full_paise = mq_sunscreen.price | plus: mq_cleanser.price -%}
 {%- assign duo_price_paise = duo_full_paise | minus: duo_disc_paise -%}
 
-<section class="border-b border-ink bg-parchment">
-  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+<section class="border-b border-ink bg-ink text-ink">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-ink bg-parchment">
 
-    <!-- Left Editorial Thesis -->
-    <div class="lg:col-span-6 px-4 xs:px-5 sm:px-8 lg:px-14 xl:px-16 py-9 sm:py-12 lg:py-16 flex flex-col justify-center lg:border-r lg:border-hairline">
-      <div class="max-w-xl">
-        <div class="font-mono text-[11px] sm:text-xs tracking-[0.16em] text-amberpharma font-semibold mb-3 sm:mb-4">
-          01 AM SHIELD · 02 PM RESET
-        </div>
-
-        <h1 class="font-serif mq-h1 text-ink mb-4 sm:mb-5">
-          Clinical rigor.<br>Weightless <span class="hero-em">sensory</span> pleasure.
+    <!-- LEFT 8 COLS: Monumental Poster Type + Spec Strip + Studio Vessel Frame -->
+    <div class="lg:col-span-8 flex flex-col lg:border-r lg:border-ink">
+      <!-- Top Poster Headline Lockup -->
+      <div class="px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5 pb-2 bg-parchment">
+        <h1 class="font-condensed font-display mq-hero-word text-ink">
+          CLINICAL RIGOR
         </h1>
+      </div>
 
-        <p class="text-graphite text-sm sm:text-base lg:text-lg leading-relaxed mb-6 lg:mb-8 max-w-lg">
-          A disciplined two-step daily system formulated specifically for heat, humidity, and barrier resilience.
-        </p>
+      <!-- Technical Protocol Ticker Divider -->
+      <div class="border-y border-ink bg-purewhite px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.08em] uppercase text-ink">
+        <span>ISO 24444 // SPF 50+ PA++++</span>
+        <span class="hidden sm:inline text-graphite">|</span>
+        <span>pH 5.5 // NON-STRIPPING</span>
+        <span class="hidden md:inline text-graphite">|</span>
+        <span class="hidden md:inline font-bold">38°C+ HUMID_CALIBRATED →</span>
+      </div>
 
-        <!-- Compact Mobile Duo Photography (Order 01 -> 02) -->
-        <div class="lg:hidden mb-6 border border-hairline bg-linen overflow-hidden">
-          <div class="aspect-[16/9] w-full overflow-hidden">
-            <img src="{{ 'daily-duo-hero-720.webp' | asset_url }}"
-                 srcset="{{ 'daily-duo-hero-720.webp' | asset_url }} 720w, {{ 'daily-duo-hero.webp' | asset_url }} 1440w"
-                 sizes="94vw"
-                 width="1440" height="804"
-                 alt="MEDIQUS The Daily Duo — 01 Daily Shield SPF 50+ PA++++ and 02 Balancing Cleanser pH 5.5"
-                 loading="eager" fetchpriority="high" decoding="sync"
-                 class="w-full h-full object-cover">
+      <div class="px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 bg-parchment border-b border-ink flex items-baseline justify-between gap-4">
+        <div class="font-condensed font-display mq-hero-word text-ink">
+          DAILY SYSTEM
+        </div>
+        <span class="hidden sm:inline-block font-mono text-[10px] tracking-[0.14em] text-graphite">REF // SL-01-02</span>
+      </div>
+
+      <!-- Lower Split: Earned Formulation Telemetry + Full-Bleed Vessels -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 flex-1">
+        <!-- Left Spec Ledger + Clinical EAN Barcode -->
+        <div class="sm:col-span-5 p-4 sm:p-5 lg:p-6 border-b sm:border-b-0 sm:border-r border-ink bg-parchment flex flex-col justify-between gap-5">
+          <div>
+            <div class="font-condensed font-bold text-3xl sm:text-4xl leading-[0.9] uppercase text-ink mb-2.5">
+              BARRIER &amp;<br>UV DEFENSE
+            </div>
+            <p class="text-xs text-graphite leading-relaxed mb-4">
+              Two clean clinical formulations engineered for heat, humidity, and weightless daily wear.
+            </p>
+            <div class="border-t border-ink/20 pt-2.5 space-y-1.5 font-mono text-[10px] sm:text-[11px]">
+              <div class="flex justify-between gap-2"><span class="text-graphite">FILTERS:</span><span class="font-bold text-ink text-right">Photostable UVA1 / UVB</span></div>
+              <div class="flex justify-between gap-2"><span class="text-graphite">AUDIT:</span><span class="font-bold text-ink text-right">Clean Seven™ (07 / 07)</span></div>
+              <div class="flex justify-between gap-2"><span class="text-graphite">FINISH:</span><span class="font-bold text-ink text-right">Zero White Cast</span></div>
+            </div>
+          </div>
+
+          <!-- Crisp Inline Clinical Barcode Stamp -->
+          <div class="pt-3 border-t border-hairline">
+            <svg viewBox="0 0 220 42" class="w-full max-w-[200px] h-9 text-ink" aria-hidden="true">
+              <rect x="0" y="0" width="3" height="32" fill="currentColor"/><rect x="5" y="0" width="2" height="32" fill="currentColor"/>
+              <rect x="11" y="0" width="5" height="32" fill="currentColor"/><rect x="19" y="0" width="2" height="32" fill="currentColor"/>
+              <rect x="25" y="0" width="3" height="32" fill="currentColor"/><rect x="32" y="0" width="6" height="32" fill="currentColor"/>
+              <rect x="42" y="0" width="2" height="32" fill="currentColor"/><rect x="48" y="0" width="4" height="32" fill="currentColor"/>
+              <rect x="55" y="0" width="2" height="32" fill="currentColor"/><rect x="61" y="0" width="5" height="32" fill="currentColor"/>
+              <rect x="70" y="0" width="2" height="32" fill="currentColor"/><rect x="76" y="0" width="3" height="32" fill="currentColor"/>
+              <rect x="83" y="0" width="6" height="32" fill="currentColor"/><rect x="93" y="0" width="2" height="32" fill="currentColor"/>
+              <rect x="99" y="0" width="4" height="32" fill="currentColor"/><rect x="108" y="0" width="2" height="32" fill="currentColor"/>
+              <rect x="114" y="0" width="3" height="32" fill="currentColor"/><rect x="121" y="0" width="5" height="32" fill="currentColor"/>
+              <rect x="130" y="0" width="2" height="32" fill="currentColor"/><rect x="136" y="0" width="4" height="32" fill="currentColor"/>
+              <rect x="144" y="0" width="2" height="32" fill="currentColor"/><rect x="150" y="0" width="5" height="32" fill="currentColor"/>
+              <rect x="159" y="0" width="3" height="32" fill="currentColor"/><rect x="166" y="0" width="2" height="32" fill="currentColor"/>
+              <rect x="172" y="0" width="6" height="32" fill="currentColor"/><rect x="182" y="0" width="2" height="32" fill="currentColor"/>
+              <rect x="188" y="0" width="4" height="32" fill="currentColor"/><rect x="196" y="0" width="2" height="32" fill="currentColor"/>
+              <rect x="202" y="0" width="5" height="32" fill="currentColor"/><rect x="211" y="0" width="2" height="32" fill="currentColor"/>
+              <rect x="216" y="0" width="4" height="32" fill="currentColor"/>
+              <text x="0" y="41" font-family="monospace" font-size="9" letter-spacing="2" fill="currentColor">8 906142 010205</text>
+            </svg>
           </div>
         </div>
 
-        <!-- Primary Conversion Anchor (Sole Ochre Focal CTA Above Fold) -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 mb-7">
-          <button type="button" data-mq-action="add-duo" class="btn-primary w-full sm:w-auto px-7 min-h-[52px] text-xs text-center inline-flex items-center justify-center shrink-0">
-            {%- if s_avail and c_avail -%}
-              SHOP THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}
-            {%- elsif s_avail -%}
-              SHOP DAILY SHIELD — {{ mq_sunscreen.price | money_without_trailing_zeros }}
-            {%- elsif c_avail -%}
-              SHOP CLEANSER — {{ mq_cleanser.price | money_without_trailing_zeros }}
-            {%- else -%}
-              NOTIFY ME WHEN BACK
-            {%- endif -%}
-          </button>
-
-          {%- if s_avail and c_avail -%}
-            <div class="font-mono text-xs text-graphite flex items-center gap-2">
-              <span class="line-through">{{ duo_full_paise | money_without_trailing_zeros }}</span>
-              <span class="text-olive font-semibold">Save ₹{{ settings.duo_discount_inr | default: 199 }} on pair</span>
-            </div>
-          {%- endif -%}
-        </div>
-
-        <!-- Calm Subordinate Individual Entry Links -->
-        <div class="pt-5 border-t border-hairline flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-graphite">
-          <span class="text-[11px] tracking-wider uppercase text-graphite">Explore separately:</span>
-          <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="text-ink hover:text-amberpharma underline underline-offset-4 transition-colors">
-            01 Daily Shield →
-          </a>
-          <span class="text-hairline" aria-hidden="true">·</span>
-          <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="text-ink hover:text-amberpharma underline underline-offset-4 transition-colors">
-            02 Balancing Cleanser →
-          </a>
+        <!-- Center Flush Vessel Photography (Zero Padding Walls) -->
+        <div class="sm:col-span-7 bg-linen relative overflow-hidden min-h-[240px] sm:min-h-[280px]">
+          <img src="{{ 'daily-duo-hero.webp' | asset_url }}"
+               srcset="{{ 'daily-duo-hero-720.webp' | asset_url }} 720w, {{ 'daily-duo-hero.webp' | asset_url }} 1440w"
+               sizes="(min-width: 1024px) 38vw, 94vw"
+               width="1440" height="804"
+               alt="MEDIQUS 01 Daily Shield SPF 50+ PA++++ and 02 Balancing Cleanser pH 5.5"
+               loading="eager" fetchpriority="high" decoding="sync"
+               class="w-full h-full object-cover">
         </div>
       </div>
     </div>
 
-    <!-- Right Architectural Photography Stage (Desktop) -->
-    <div class="hidden lg:flex lg:col-span-6 bg-linen px-10 xl:px-14 py-12 xl:py-16 flex-col justify-center">
-      <div class="border border-ink bg-parchment overflow-hidden">
-        <div class="px-5 py-3 border-b border-hairline flex items-center justify-between font-mono text-[11px] tracking-[0.14em] text-graphite bg-parchment">
-          <span>THE DAILY SYSTEM</span>
-          <span>01 AM · 02 PM</span>
+    <!-- RIGHT 4 COLS: High-Voltage Signal Orange Conversion Block + Dark Solo Step Selectors -->
+    <div class="lg:col-span-4 flex flex-col border-t lg:border-t-0 border-ink">
+      <!-- Signal Orange 50+ UV Module -->
+      <div class="bg-uv text-ink p-5 sm:p-6 flex-1 flex flex-col justify-between border-b border-ink">
+        <div>
+          <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.12em] font-bold pb-2 border-b border-ink/30">
+            <span>UV DEFENSE INDEX // ISO 24444</span>
+            <span>PA++++</span>
+          </div>
+
+          <div class="flex items-end justify-between mt-3 mb-2">
+            <span class="font-condensed font-extrabold text-[104px] sm:text-[120px] xl:text-[134px] leading-[0.76] tracking-[-0.04em] text-ink">50+</span>
+            <span class="font-mono text-xs font-bold tracking-widest pb-1">SPF</span>
+          </div>
+
+          <!-- Broad-Spectrum Absorbance Plot SVG (290nm–400nm) -->
+          <div class="mt-3 mb-4 border border-ink bg-uv/50 p-2">
+            <svg viewBox="0 0 280 76" class="w-full h-16 text-ink" role="img" aria-label="Broad-spectrum UV absorbance profile 290 to 400 nanometers">
+              <g stroke="currentColor" stroke-opacity="0.22" stroke-width="1">
+                <line x1="0" y1="18" x2="280" y2="18"/><line x1="0" y1="36" x2="280" y2="36"/><line x1="0" y1="54" x2="280" y2="54"/>
+                <line x1="56" y1="0" x2="56" y2="62"/><line x1="112" y1="0" x2="112" y2="62"/><line x1="168" y1="0" x2="168" y2="62"/><line x1="224" y1="0" x2="224" y2="62"/>
+              </g>
+              <path d="M 4 58 C 28 56, 38 14, 62 12 C 82 10, 96 28, 118 16 C 142 4, 162 8, 194 22 C 222 34, 248 50, 276 58"
+                    fill="none" stroke="currentColor" stroke-width="2"/>
+              <text x="4" y="73" font-family="monospace" font-size="8.5" font-weight="700" fill="currentColor">290NM UVB</text>
+              <text x="115" y="73" font-family="monospace" font-size="8.5" font-weight="700" fill="currentColor">340NM UVA</text>
+              <text x="234" y="73" font-family="monospace" font-size="8.5" font-weight="700" fill="currentColor">400NM</text>
+            </svg>
+          </div>
         </div>
-        <div class="aspect-[16/9] w-full overflow-hidden bg-linen">
-          <img src="{{ 'daily-duo-hero.webp' | asset_url }}"
-               srcset="{{ 'daily-duo-hero-720.webp' | asset_url }} 720w, {{ 'daily-duo-hero.webp' | asset_url }} 1440w"
-               sizes="(min-width: 1024px) 46vw, 100vw"
-               width="1440" height="804"
-               alt="MEDIQUS The Daily Duo — 01 Daily Shield SPF 50+ PA++++ and 02 Balancing Cleanser pH 5.5"
-               loading="eager" fetchpriority="high" decoding="sync"
-               class="w-full h-full object-cover">
+
+        <div>
+          {%- if s_avail and c_avail -%}
+            <div class="flex items-center justify-between font-mono text-[11px] font-bold mb-2">
+              <span class="line-through opacity-75">{{ duo_full_paise | money_without_trailing_zeros }}</span>
+              <span>SAVE ₹{{ settings.duo_discount_inr | default: 199 }} AUTOMATICALLY</span>
+            </div>
+          {%- endif -%}
+          <button type="button" data-mq-action="add-duo" class="w-full btn-checkout py-4 px-5 text-xs flex items-center justify-between">
+            <span>
+              {%- if s_avail and c_avail -%}
+                SHOP DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}
+              {%- elsif s_avail -%}
+                SHOP DAILY SHIELD — {{ mq_sunscreen.price | money_without_trailing_zeros }}
+              {%- elsif c_avail -%}
+                SHOP CLEANSER — {{ mq_cleanser.price | money_without_trailing_zeros }}
+              {%- else -%}
+                NOTIFY ME WHEN BACK
+              {%- endif -%}
+            </span>
+            <span>→</span>
+          </button>
         </div>
+      </div>
+
+      <!-- Dark Obsidian Solo Step Selector -->
+      <div class="bg-ink text-parchment grid grid-cols-2 divide-x divide-parchment/15">
+        <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="p-4 hover:bg-parchment hover:text-ink transition-colors group flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-2">
+            <span class="font-condensed font-extrabold text-4xl leading-none">01</span>
+            <span class="font-mono text-xs text-uv group-hover:text-ink">↘</span>
+          </div>
+          <div class="font-mono text-[10px] tracking-wider uppercase leading-snug">
+            <div class="font-bold">DAILY SHIELD</div>
+            <div class="text-parchment/80 group-hover:text-ink/80">50 ML · {{ mq_sunscreen.price | money_without_trailing_zeros }}</div>
+          </div>
+        </a>
+        <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="p-4 hover:bg-parchment hover:text-ink transition-colors group flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-2">
+            <span class="font-condensed font-extrabold text-4xl leading-none">02</span>
+            <span class="font-mono text-xs text-uv group-hover:text-ink">↘</span>
+          </div>
+          <div class="font-mono text-[10px] tracking-wider uppercase leading-snug">
+            <div class="font-bold">CLEANSER</div>
+            <div class="text-parchment/80 group-hover:text-ink/80">150 ML · {{ mq_cleanser.price | money_without_trailing_zeros }}</div>
+          </div>
+        </a>
       </div>
     </div>
 

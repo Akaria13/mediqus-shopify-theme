@@ -3,53 +3,57 @@
 {%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
 {%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
 
-<footer class="bg-linen border-t border-ink text-ink">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+<footer class="bg-ink text-parchment border-t border-ink">
+  <div class="mq-ruler border-b border-parchment/15" aria-hidden="true"></div>
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
     <div class="md:col-span-6">
-      <div class="font-sans text-base font-semibold tracking-[0.24em] mb-4">MEDIQUS</div>
-      <p class="font-serif text-3xl sm:text-4xl leading-[1.12] max-w-md mb-4 text-ink">
-        Clean by intention.<br><span class="hero-em">Clinical</span> by science.
+      <div class="flex items-center gap-3 mb-4">
+        <span class="font-sans text-xl font-extrabold tracking-[0.2em] text-parchment">MEDIQUS</span>
+        <span class="w-2 h-2 bg-uv inline-block" aria-hidden="true"></span>
+      </div>
+      <p class="font-condensed font-display text-4xl sm:text-5xl text-parchment mb-4">
+        CLEAN BY INTENTION.<br>CLINICAL BY SCIENCE.
       </p>
-      <p class="text-sm text-graphite max-w-md leading-relaxed">
-        Essential barrier-first skincare formulated without seven common irritants—calibrated specifically for Indian heat and humidity.
+      <p class="font-mono text-xs text-parchment/80 max-w-md leading-relaxed">
+        Barrier-first formulations stripped of seven common shortcuts—calibrated for humid Indian heat.
       </p>
     </div>
 
     <div class="md:col-span-3 font-mono text-xs space-y-3.5">
-      <div class="text-[11px] text-graphite tracking-[0.14em] mb-3">THE DAILY SYSTEM</div>
-      <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="block hover:text-amberpharma transition-colors">01 · DAILY SHIELD SPF 50+ (50 ML)</a>
-      <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="block hover:text-amberpharma transition-colors">02 · BALANCING CLEANSER (150 ML)</a>
-      <button type="button" data-mq-action="add-duo" class="block text-left underline underline-offset-4 hover:text-amberpharma transition-colors">
+      <div class="text-[10px] text-uv tracking-[0.16em] font-bold mb-3">01 // DAILY SYSTEM</div>
+      <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="block text-parchment/90 hover:text-uv transition-colors">01 · DAILY SHIELD SPF 50+ (50 ML)</a>
+      <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="block text-parchment/90 hover:text-uv transition-colors">02 · BALANCING CLEANSER (150 ML)</a>
+      <button type="button" data-mq-action="add-duo" class="block text-left text-parchment underline underline-offset-4 hover:text-uv transition-colors">
         THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}
       </button>
     </div>
 
     <div class="md:col-span-3 font-mono text-xs space-y-3.5">
-      <div class="text-[11px] text-graphite tracking-[0.14em] mb-3">APOTHECARY</div>
-      <a href="/pages/philosophy" class="block hover:text-amberpharma transition-colors">CLEAN SEVEN™ PHILOSOPHY</a>
-      <a href="{{ routes.account_url }}" class="block hover:text-amberpharma transition-colors">ACCOUNT &amp; ORDERS</a>
-      <button type="button" data-mq-action="open-cart" class="block text-left hover:text-amberpharma transition-colors">VIEW APOTHECARY BAG</button>
+      <div class="text-[10px] text-uv tracking-[0.16em] font-bold mb-3">02 // DISPENSARY</div>
+      <a href="/pages/philosophy" class="block text-parchment/90 hover:text-uv transition-colors">CLEAN SEVEN™ MANIFESTO</a>
+      <a href="{{ routes.account_url }}" class="block text-parchment/90 hover:text-uv transition-colors">ACCOUNT &amp; ORDERS</a>
+      <button type="button" data-mq-action="open-cart" class="block text-left text-parchment/90 hover:text-uv transition-colors">VIEW APOTHECARY BAG</button>
     </div>
   </div>
 
-  <div class="border-t border-hairline">
-    <nav aria-label="Policies" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono text-graphite">
-      <a href="/pages/privacy-policy" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Privacy</a>
-      <a href="/pages/terms-and-conditions" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Terms</a>
-      <a href="/pages/cookie-policy" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Cookies</a>
-      <a href="/pages/disclaimer" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Disclaimer</a>
-      <a href="/pages/shipping-delivery" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Shipping</a>
-      <a href="/pages/returns" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Returns</a>
-      <a href="/pages/refunds" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Refunds</a>
-      <a href="/pages/cancellations" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Cancellations</a>
-      <button type="button" data-mq-action="show-cookie" class="hover:text-ink underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Cookie Settings</button>
+  <div class="border-t border-parchment/15">
+    <nav aria-label="Policies" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-mono text-parchment/80">
+      <a href="/pages/privacy-policy" class="hover:text-parchment underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Privacy</a>
+      <a href="/pages/terms-and-conditions" class="hover:text-parchment underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Terms</a>
+      <a href="/pages/cookie-policy" class="hover:text-parchment underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Cookies</a>
+      <a href="/pages/disclaimer" class="hover:text-parchment underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Disclaimer</a>
+      <a href="/pages/shipping-delivery" class="hover:text-parchment underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Shipping</a>
+      <a href="/pages/returns" class="hover:text-parchment underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Returns</a>
+      <a href="/pages/refunds" class="hover:text-parchment underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Refunds</a>
+      <a href="/pages/cancellations" class="hover:text-parchment underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Cancellations</a>
+      <button type="button" data-mq-action="show-cookie" class="hover:text-parchment underline-offset-4 hover:underline min-h-[36px] inline-flex items-center">Cookie Settings</button>
     </nav>
   </div>
 
-  <div class="border-t border-hairline bg-parchment">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-4 flex flex-wrap justify-between gap-2 font-mono text-[11px] text-graphite">
+  <div class="border-t border-parchment/15 bg-[#0D0D0D]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap justify-between gap-2 font-mono text-[10px] tracking-[0.12em] text-parchment/75">
       <span>© {{ 'now' | date: '%Y' }} MEDIQUS CLINICAL SKINCARE</span>
-      <span>INDIA PREPAID EXPRESS SHIPPING · UPI, CARDS &amp; NETBANKING</span>
+      <span>INDIA EXPRESS SHIPPING // UPI, CARDS &amp; NETBANKING</span>
     </div>
   </div>
 </footer>

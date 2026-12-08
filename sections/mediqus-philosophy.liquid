@@ -3,173 +3,233 @@
 {%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
 {%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
 
-<div class="border-b border-hairline bg-parchment">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-2.5 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] text-graphite">
+<div class="border-b border-ink bg-purewhite">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] text-graphite">
     <div>
       <a href="{{ routes.root_url }}" class="hover:text-ink underline-offset-4 hover:underline">HOME</a>
       <span class="mx-2">/</span>
-      <span class="text-ink font-medium">PHILOSOPHY</span>
+      <span class="text-ink font-bold">PHILOSOPHY</span>
     </div>
-    <span>REF · 04 · CLEAN SEVEN™</span>
+    <span>INDEX_CODE // CLEAN_07</span>
   </div>
 </div>
 
-<!-- Manifesto Header: Centered Monograph Proportion, Zero Filler Widgets -->
-<section class="border-b border-ink bg-ink text-parchment">
-  <div class="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20 text-center">
-    <div class="max-w-3xl mx-auto">
-      <div class="font-mono text-[11px] tracking-[0.18em] text-parchment/60 mb-4">
-        OUR PHILOSOPHY · THE CLEAN SEVEN™ STANDARD
+<!-- SL24 Plate 01 Manifesto Layout -->
+<section class="mq-grid-bg text-parchment border-b border-ink">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pb-16">
+    <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.14em] text-parchment/80 mb-2">
+      <span>01. MANIFESTO</span>
+      <span>INDEX_CODE: CLEAN_07_V2</span>
+    </div>
+    <div class="mq-ruler border-t border-parchment/20 mb-8 relative flex items-center justify-center" aria-hidden="true">
+      <span class="font-mono text-[10px] text-parchment/70 bg-ink px-1">+</span>
+    </div>
+
+    <h1 class="font-condensed font-display text-5xl sm:text-6xl lg:text-[78px] leading-[0.9] text-parchment mb-3">
+      CLEAN DOES NOT MEAN NATURAL.<br>CLINICAL DOES NOT MEAN HARSH.
+    </h1>
+    <div class="font-mono text-sm sm:text-lg tracking-[0.06em] text-parchment/85 pb-8 mb-8 border-b border-parchment/20">
+      FORMULATION PHASE: <span class="text-uv font-bold">CLEAN SEVEN™</span>
+    </div>
+
+    <!-- Asymmetric Two-Column Plate Split -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <!-- Left: Embossed Swiss Matrix Specimen (12x4) -->
+      <div class="lg:col-span-6">
+        <div class="bg-[#DCDCD8] text-ink border border-parchment p-5 sm:p-6">
+          <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.12em] text-graphite pb-3 mb-4 border-b border-ink/25">
+            <span>[STANDARD: CLEAN-07]</span>
+            <span>[EXCLUSIONS: 07 / 07]</span>
+          </div>
+          <!-- Minimal Architectural Grid Matrix -->
+          <div class="grid grid-cols-7 border-t border-l border-ink/40 font-mono text-[10px] text-center mb-5 bg-purewhite/60">
+            <div class="p-2 border-r border-b border-ink/40 font-bold">01</div>
+            <div class="p-2 border-r border-b border-ink/40 font-bold">02</div>
+            <div class="p-2 border-r border-b border-ink/40 font-bold">03</div>
+            <div class="p-2 border-r border-b border-ink/40 font-bold">04</div>
+            <div class="p-2 border-r border-b border-ink/40 font-bold">05</div>
+            <div class="p-2 border-r border-b border-ink/40 font-bold">06</div>
+            <div class="p-2 border-r border-b border-ink/40 font-bold bg-uv text-ink">07</div>
+            <div class="p-2 border-r border-b border-ink/40 text-graphite truncate">SIL</div>
+            <div class="p-2 border-r border-b border-ink/40 text-graphite truncate">PEG</div>
+            <div class="p-2 border-r border-b border-ink/40 text-graphite truncate">PRB</div>
+            <div class="p-2 border-r border-b border-ink/40 text-graphite truncate">SLS</div>
+            <div class="p-2 border-r border-b border-ink/40 text-graphite truncate">FRG</div>
+            <div class="p-2 border-r border-b border-ink/40 text-graphite truncate">EOS</div>
+            <div class="p-2 border-r border-b border-ink/40 text-graphite truncate">ALC</div>
+          </div>
+          <div class="flex items-end justify-between gap-4">
+            <div class="font-condensed font-extrabold text-7xl sm:text-8xl leading-[0.76] tracking-[-0.04em] text-ink/90 select-none">
+              C7
+            </div>
+            <svg viewBox="0 0 140 36" class="w-32 h-9 text-ink shrink-0" aria-hidden="true">
+              <rect x="0" y="0" width="3" height="28" fill="currentColor"/><rect x="5" y="0" width="2" height="28" fill="currentColor"/>
+              <rect x="10" y="0" width="5" height="28" fill="currentColor"/><rect x="18" y="0" width="2" height="28" fill="currentColor"/>
+              <rect x="24" y="0" width="4" height="28" fill="currentColor"/><rect x="31" y="0" width="2" height="28" fill="currentColor"/>
+              <rect x="37" y="0" width="5" height="28" fill="currentColor"/><rect x="46" y="0" width="2" height="28" fill="currentColor"/>
+              <rect x="52" y="0" width="3" height="28" fill="currentColor"/><rect x="59" y="0" width="5" height="28" fill="currentColor"/>
+              <rect x="68" y="0" width="2" height="28" fill="currentColor"/><rect x="74" y="0" width="4" height="28" fill="currentColor"/>
+              <rect x="82" y="0" width="2" height="28" fill="currentColor"/><rect x="88" y="0" width="6" height="28" fill="currentColor"/>
+              <rect x="98" y="0" width="2" height="28" fill="currentColor"/><rect x="104" y="0" width="4" height="28" fill="currentColor"/>
+              <rect x="112" y="0" width="3" height="28" fill="currentColor"/><rect x="119" y="0" width="5" height="28" fill="currentColor"/>
+              <rect x="128" y="0" width="2" height="28" fill="currentColor"/><rect x="134" y="0" width="4" height="28" fill="currentColor"/>
+              <text x="0" y="35" font-family="monospace" font-size="8" letter-spacing="1.5" fill="currentColor">CLEAN SEVEN VERIFIED</text>
+            </svg>
+          </div>
+        </div>
       </div>
-      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.06] mb-5 text-parchment">
-        Clean does not mean natural.<br>Clinical does not mean <span class="hero-em">harsh.</span>
-      </h1>
-      <p class="font-serif italic text-xl sm:text-2xl text-parchment/90 mb-5">
-        Clean by intention. Clinical by science.
-      </p>
-      <p class="text-parchment/75 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed">
-        What we leave out is just as intentional as what we put in. We never reject a molecule simply because it is synthetic—and we never include one simply because it is natural. Every ingredient earns its place through safety, barrier compatibility, and composure in humid heat.
-      </p>
+
+      <!-- Right: Crisp Editorial Principles + System Metadata -->
+      <div class="lg:col-span-6 flex flex-col justify-between gap-6">
+        <div>
+          <h2 class="font-condensed font-bold text-3xl sm:text-4xl uppercase text-parchment mb-3">
+            CLEAN BY INTENTION. CLINICAL BY SCIENCE.
+          </h2>
+          <p class="text-sm sm:text-base text-parchment/85 leading-relaxed mb-6">
+            What we leave out is just as intentional as what we put in. We never reject a molecule simply because it is synthetic—and we never include one simply because it is natural. Every ingredient earns its place through safety, barrier compatibility, and composure in humid Indian heat.
+          </p>
+        </div>
+
+        <div class="border-t border-parchment/20 pt-4 font-mono text-[11px] space-y-2 text-parchment/80">
+          <div class="flex justify-between gap-4"><span>FORMULATION_ARCHITECTURE:</span><span class="text-parchment font-bold">CLEAN SEVEN™</span></div>
+          <div class="flex justify-between gap-4"><span>BIODEGRADABLE_RHEOLOGY:</span><span class="text-parchment font-bold">ZERO MICROPLASTICS</span></div>
+          <div class="flex justify-between gap-4"><span>IRRITATION_STATUS:</span><span class="text-uv font-bold">ZERO SCENT / ZERO EOs</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- Quick Monograph Navigation -->
-<nav id="monograph-index-bar" class="sticky top-14 z-30 bg-parchment border-b border-ink" aria-label="Clean Seven Quick Jump">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-2.5 overflow-x-auto">
-    <div class="flex items-center justify-start lg:justify-between gap-3 min-w-max font-mono text-xs tracking-[0.1em]">
-      <a href="#clean-seven-row-01" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-linen transition-colors inline-flex items-center gap-1.5"><span class="text-amberpharma font-semibold">01</span><span>SILICONES</span></a>
-      <span class="text-hairline select-none" aria-hidden="true">·</span>
-      <a href="#clean-seven-row-02" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-linen transition-colors inline-flex items-center gap-1.5"><span class="text-amberpharma font-semibold">02</span><span>PEGS</span></a>
-      <span class="text-hairline select-none" aria-hidden="true">·</span>
-      <a href="#clean-seven-row-03" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-linen transition-colors inline-flex items-center gap-1.5"><span class="text-amberpharma font-semibold">03</span><span>PARABENS</span></a>
-      <span class="text-hairline select-none" aria-hidden="true">·</span>
-      <a href="#clean-seven-row-04" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-linen transition-colors inline-flex items-center gap-1.5"><span class="text-amberpharma font-semibold">04</span><span>SULFATES</span></a>
-      <span class="text-hairline select-none" aria-hidden="true">·</span>
-      <a href="#clean-seven-row-05" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-linen transition-colors inline-flex items-center gap-1.5"><span class="text-amberpharma font-semibold">05</span><span>FRAGRANCE</span></a>
-      <span class="text-hairline select-none" aria-hidden="true">·</span>
-      <a href="#clean-seven-row-06" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-linen transition-colors inline-flex items-center gap-1.5"><span class="text-amberpharma font-semibold">06</span><span>ESSENTIAL OILS</span></a>
-      <span class="text-hairline select-none" aria-hidden="true">·</span>
-      <a href="#clean-seven-row-07" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-linen transition-colors inline-flex items-center gap-1.5"><span class="text-amberpharma font-semibold">07</span><span>ALCOHOLS</span></a>
+<nav id="monograph-index-bar" class="sticky top-14 z-30 bg-purewhite border-b border-ink" aria-label="Clean Seven Quick Jump">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
+    <div class="flex items-center justify-start lg:justify-between gap-3 min-w-max font-mono text-xs tracking-[0.08em]">
+      <a href="#clean-seven-row-01" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-parchment transition-colors inline-flex items-center gap-1.5"><span class="text-uv font-bold">01</span><span>SILICONES</span></a>
+      <span class="text-hairline select-none" aria-hidden="true">/</span>
+      <a href="#clean-seven-row-02" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-parchment transition-colors inline-flex items-center gap-1.5"><span class="text-uv font-bold">02</span><span>PEGS</span></a>
+      <span class="text-hairline select-none" aria-hidden="true">/</span>
+      <a href="#clean-seven-row-03" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-parchment transition-colors inline-flex items-center gap-1.5"><span class="text-uv font-bold">03</span><span>PARABENS</span></a>
+      <span class="text-hairline select-none" aria-hidden="true">/</span>
+      <a href="#clean-seven-row-04" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-parchment transition-colors inline-flex items-center gap-1.5"><span class="text-uv font-bold">04</span><span>SULFATES</span></a>
+      <span class="text-hairline select-none" aria-hidden="true">/</span>
+      <a href="#clean-seven-row-05" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-parchment transition-colors inline-flex items-center gap-1.5"><span class="text-uv font-bold">05</span><span>FRAGRANCE</span></a>
+      <span class="text-hairline select-none" aria-hidden="true">/</span>
+      <a href="#clean-seven-row-06" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-parchment transition-colors inline-flex items-center gap-1.5"><span class="text-uv font-bold">06</span><span>ESSENTIAL OILS</span></a>
+      <span class="text-hairline select-none" aria-hidden="true">/</span>
+      <a href="#clean-seven-row-07" class="px-2.5 py-1.5 text-graphite hover:text-ink hover:bg-parchment transition-colors inline-flex items-center gap-1.5"><span class="text-uv font-bold">07</span><span>ALCOHOLS</span></a>
     </div>
   </div>
 </nav>
 
 <!-- Clean Seven Clinical Exclusions Ledger -->
 <section id="clean-seven-monograph" class="border-b border-ink bg-parchment">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 mb-8 border-b border-hairline">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-ink">
       <div>
-        <div class="font-mono text-[11px] tracking-[0.16em] text-amberpharma font-semibold mb-2">THE SEVEN EXCLUSIONS</div>
-        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl leading-[1.08] text-ink">Formulated by the Clean Seven™ standard.</h2>
+        <div class="font-mono text-[11px] tracking-[0.14em] text-uv font-bold mb-1.5">02 // THE SEVEN EXCLUSIONS</div>
+        <h2 class="font-condensed font-display mq-h2 text-ink">CLEAN SEVEN™ MONOGRAPH</h2>
       </div>
-      <span class="font-mono text-[11px] tracking-[0.12em] text-graphite shrink-0">OPEN CLINICAL MONOGRAPH · 07 EXCLUSIONS</span>
+      <span class="font-mono text-[11px] tracking-[0.12em] text-graphite shrink-0">07 / 07 MANDATORY EXCLUSIONS</span>
     </div>
 
-    <div class="hidden lg:grid lg:grid-cols-[24%_38%_38%] bg-linen border-t border-x border-ink font-mono text-[11px] tracking-[0.14em] text-graphite uppercase">
-      <div class="px-7 py-3.5 border-r border-hairline">EXCLUSION</div>
-      <div class="px-7 py-3.5 border-r border-hairline">WHY WE LEAVE IT OUT</div>
+    <div class="hidden lg:grid lg:grid-cols-[24%_38%_38%] bg-ink text-parchment border-t border-x border-ink font-mono text-[11px] tracking-[0.12em] uppercase">
+      <div class="px-7 py-3.5 border-r border-parchment/15">EXCLUSION</div>
+      <div class="px-7 py-3.5 border-r border-parchment/15">WHY WE LEAVE IT OUT</div>
       <div class="px-7 py-3.5">HOW WE FORMULATE INSTEAD</div>
     </div>
 
-    <div class="border border-ink divide-y divide-hairline">
+    <div class="border border-ink divide-y divide-ink bg-purewhite">
       <article id="clean-seven-row-01" class="grid grid-cols-1 lg:grid-cols-[24%_38%_38%] scroll-mt-28">
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="font-mono text-xs text-amberpharma font-semibold mb-2">01 / 07</div><h3 class="font-serif text-2xl text-ink mb-1.5">No Silicones</h3><p class="text-xs text-graphite leading-snug">No occlusive slip shortcuts.</p></div>
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="lg:hidden font-mono text-[11px] text-graphite font-semibold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">Silicones are widely used for artificial glide and instant blurring. Heavy silicone films feel suffocating in heat and humidity, trap sweat on oily skin, and trigger pilling during afternoon reapplication.</p></div>
-        <div class="bg-linen/60 p-6 lg:p-7"><div class="lg:hidden font-mono text-[11px] text-ink font-semibold mb-1.5">HOW WE FORMULATE INSTEAD</div><div class="font-mono text-[11px] tracking-[0.12em] text-olive font-semibold mb-1.5">MEDIQUS ALTERNATIVE</div><p class="text-sm text-ink leading-relaxed">We engineer spreadability and a refined satin-matte dry-down using modern, breathable bio-derived emollients that let skin stay comfortable.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="font-mono text-xs text-uv font-bold mb-1.5">01 / 07</div><h3 class="font-condensed font-bold text-2xl uppercase text-ink mb-1">No Silicones</h3><p class="text-xs text-graphite">No occlusive slip shortcuts.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="lg:hidden font-mono text-[11px] text-graphite font-bold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">Silicones create artificial glide but feel suffocating in heat and humidity, trap sweat on oily skin, and trigger pilling during afternoon reapplication.</p></div>
+        <div class="bg-parchment p-6"><div class="lg:hidden font-mono text-[11px] text-ink font-bold mb-1.5">MEDIQUS ARCHITECTURE</div><p class="text-sm text-ink leading-relaxed">We engineer spreadability and a breathable satin-matte dry-down using modern bio-derived emollients.</p></div>
       </article>
       <article id="clean-seven-row-02" class="grid grid-cols-1 lg:grid-cols-[24%_38%_38%] scroll-mt-28">
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="font-mono text-xs text-amberpharma font-semibold mb-2">02 / 07</div><h3 class="font-serif text-2xl text-ink mb-1.5">No PEGs &amp; Derivatives</h3><p class="text-xs text-graphite leading-snug">Clean emulsification architecture.</p></div>
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="lg:hidden font-mono text-[11px] text-graphite font-semibold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">Polyethylene glycols (PEGs) are traditional emulsifiers that can feel tacky in damp climates and increase permeability on already sensitized or compromised barriers.</p></div>
-        <div class="bg-linen/60 p-6 lg:p-7"><div class="lg:hidden font-mono text-[11px] text-ink font-semibold mb-1.5">HOW WE FORMULATE INSTEAD</div><div class="font-mono text-[11px] tracking-[0.12em] text-olive font-semibold mb-1.5">MEDIQUS ALTERNATIVE</div><p class="text-sm text-ink leading-relaxed">We build uniform active dispersion using next-generation non-PEG emulsifiers for calm, weightless absorption.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="font-mono text-xs text-uv font-bold mb-1.5">02 / 07</div><h3 class="font-condensed font-bold text-2xl uppercase text-ink mb-1">No PEGs &amp; Derivatives</h3><p class="text-xs text-graphite">Modern emulsification architecture.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="lg:hidden font-mono text-[11px] text-graphite font-bold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">Polyethylene glycols (PEGs) can feel tacky in damp weather and increase permeability on sensitized or reactive barriers.</p></div>
+        <div class="bg-parchment p-6"><div class="lg:hidden font-mono text-[11px] text-ink font-bold mb-1.5">MEDIQUS ARCHITECTURE</div><p class="text-sm text-ink leading-relaxed">We build uniform dispersion using skin-compatible non-PEG emulsifiers for calm, weightless absorption.</p></div>
       </article>
       <article id="clean-seven-row-03" class="grid grid-cols-1 lg:grid-cols-[24%_38%_38%] scroll-mt-28">
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="font-mono text-xs text-amberpharma font-semibold mb-2">03 / 07</div><h3 class="font-serif text-2xl text-ink mb-1.5">No Parabens</h3><p class="text-xs text-graphite leading-snug">Targeted modern preservation.</p></div>
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="lg:hidden font-mono text-[11px] text-graphite font-semibold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">We choose not to rely on legacy paraben preservatives, opting instead for modern preservation systems matched carefully to each formula’s exact pH and air-protection packaging.</p></div>
-        <div class="bg-linen/60 p-6 lg:p-7"><div class="lg:hidden font-mono text-[11px] text-ink font-semibold mb-1.5">HOW WE FORMULATE INSTEAD</div><div class="font-mono text-[11px] tracking-[0.12em] text-olive font-semibold mb-1.5">MEDIQUS ALTERNATIVE</div><p class="text-sm text-ink leading-relaxed">Precision multi-functional preservation inside protective packaging keeps every batch microbiologically stable and gentle.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="font-mono text-xs text-uv font-bold mb-1.5">03 / 07</div><h3 class="font-condensed font-bold text-2xl uppercase text-ink mb-1">No Parabens</h3><p class="text-xs text-graphite">Targeted modern preservation.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="lg:hidden font-mono text-[11px] text-graphite font-bold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">We bypass legacy paraben systems in favor of globally validated modern preservation calibrated specifically to each product’s exact pH.</p></div>
+        <div class="bg-parchment p-6"><div class="lg:hidden font-mono text-[11px] text-ink font-bold mb-1.5">MEDIQUS ARCHITECTURE</div><p class="text-sm text-ink leading-relaxed">Multi-functional stabilization inside air-protecting vessels keeps every batch sterile and calm.</p></div>
       </article>
       <article id="clean-seven-row-04" class="grid grid-cols-1 lg:grid-cols-[24%_38%_38%] scroll-mt-28">
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="font-mono text-xs text-amberpharma font-semibold mb-2">04 / 07</div><h3 class="font-serif text-2xl text-ink mb-1.5">No Harsh Sulfates</h3><p class="text-xs text-graphite leading-snug">Zero SLS or SLES stripping.</p></div>
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="lg:hidden font-mono text-[11px] text-graphite font-semibold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">Aggressive sulfate surfactants strip surface barrier lipids alongside debris—leaving skin tight, sensitized, and quick to trigger rebound oiliness in humid weather.</p></div>
-        <div class="bg-linen/60 p-6 lg:p-7"><div class="lg:hidden font-mono text-[11px] text-ink font-semibold mb-1.5">HOW WE FORMULATE INSTEAD</div><div class="font-mono text-[11px] tracking-[0.12em] text-olive font-semibold mb-1.5">MEDIQUS ALTERNATIVE</div><p class="text-sm text-ink leading-relaxed">Calibrated amphoteric and glucoside surfactants lift photostable UV filters, sweat, and excess sebum while preserving pH 5.5 comfort.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="font-mono text-xs text-uv font-bold mb-1.5">04 / 07</div><h3 class="font-condensed font-bold text-2xl uppercase text-ink mb-1">No Harsh Sulfates</h3><p class="text-xs text-graphite">Zero SLS or SLES stripping.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="lg:hidden font-mono text-[11px] text-graphite font-bold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">Aggressive sulfates strip barrier lipids alongside debris—leaving skin tight, sensitized, and quick to trigger rebound oiliness.</p></div>
+        <div class="bg-parchment p-6"><div class="lg:hidden font-mono text-[11px] text-ink font-bold mb-1.5">MEDIQUS ARCHITECTURE</div><p class="text-sm text-ink leading-relaxed">Amphoteric and glucoside surfactants lift photostable SPF filters and sebum cleanly at balanced pH 5.5.</p></div>
       </article>
       <article id="clean-seven-row-05" class="grid grid-cols-1 lg:grid-cols-[24%_38%_38%] scroll-mt-28">
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="font-mono text-xs text-amberpharma font-semibold mb-2">05 / 07</div><h3 class="font-serif text-2xl text-ink mb-1.5">No Fragrance &amp; Dyes</h3><p class="text-xs text-graphite leading-snug">Unscented and unadorned.</p></div>
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="lg:hidden font-mono text-[11px] text-graphite font-semibold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">Added perfume and decorative dyes contribute zero barrier benefit while ranking among the most frequent causes of silent redness and delayed contact sensitization.</p></div>
-        <div class="bg-linen/60 p-6 lg:p-7"><div class="lg:hidden font-mono text-[11px] text-ink font-semibold mb-1.5">HOW WE FORMULATE INSTEAD</div><div class="font-mono text-[11px] tracking-[0.12em] text-olive font-semibold mb-1.5">MEDIQUS ALTERNATIVE</div><p class="text-sm text-ink leading-relaxed">Completely unscented formulas whose color reflects only the natural appearance of functional UV and barrier ingredients.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="font-mono text-xs text-uv font-bold mb-1.5">05 / 07</div><h3 class="font-condensed font-bold text-2xl uppercase text-ink mb-1">No Fragrance &amp; Dyes</h3><p class="text-xs text-graphite">Unscented and unadorned.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="lg:hidden font-mono text-[11px] text-graphite font-bold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">Perfume masking and decorative dyes contribute zero functional barrier performance while causing silent redness and contact sensitivity.</p></div>
+        <div class="bg-parchment p-6"><div class="lg:hidden font-mono text-[11px] text-ink font-bold mb-1.5">MEDIQUS ARCHITECTURE</div><p class="text-sm text-ink leading-relaxed">Completely unscented formulas whose color reflects purely the unadulterated functional ingredients.</p></div>
       </article>
       <article id="clean-seven-row-06" class="grid grid-cols-1 lg:grid-cols-[24%_38%_38%] scroll-mt-28">
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="font-mono text-xs text-amberpharma font-semibold mb-2">06 / 07</div><h3 class="font-serif text-2xl text-ink mb-1.5">No Essential Oils</h3><p class="text-xs text-graphite leading-snug">Natural ≠ inherently gentle.</p></div>
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="lg:hidden font-mono text-[11px] text-graphite font-semibold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">Volatile aromatic plant oils—such as citrus, lavender, or peppermint—oxidize upon light and air exposure and commonly provoke sensitivity under daily sun.</p></div>
-        <div class="bg-linen/60 p-6 lg:p-7"><div class="lg:hidden font-mono text-[11px] text-ink font-semibold mb-1.5">HOW WE FORMULATE INSTEAD</div><div class="font-mono text-[11px] tracking-[0.12em] text-olive font-semibold mb-1.5">MEDIQUS ALTERNATIVE</div><p class="text-sm text-ink leading-relaxed">Zero essential oils ensure daily predictability alongside retinoids, niacinamide, and targeted dermatologist actives.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="font-mono text-xs text-uv font-bold mb-1.5">06 / 07</div><h3 class="font-condensed font-bold text-2xl uppercase text-ink mb-1">No Essential Oils</h3><p class="text-xs text-graphite">Natural ≠ inherently gentle.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="lg:hidden font-mono text-[11px] text-graphite font-bold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">Volatile aromatic plant oils—including citrus, lavender, or peppermint—oxidize easily and provoke reactions under strong UV exposure.</p></div>
+        <div class="bg-parchment p-6"><div class="lg:hidden font-mono text-[11px] text-ink font-bold mb-1.5">MEDIQUS ARCHITECTURE</div><p class="text-sm text-ink leading-relaxed">Zero essential oils ensure predictability alongside retinoids, niacinamide, and acid routines.</p></div>
       </article>
       <article id="clean-seven-row-07" class="grid grid-cols-1 lg:grid-cols-[24%_38%_38%] scroll-mt-28">
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="font-mono text-xs text-amberpharma font-semibold mb-2">07 / 07</div><h3 class="font-serif text-2xl text-ink mb-1.5">No Drying Alcohols</h3><p class="text-xs text-graphite leading-snug">Fast set without lipid dehydration.</p></div>
-        <div class="bg-parchment p-6 lg:p-7 border-b lg:border-b-0 lg:border-r border-hairline"><div class="lg:hidden font-mono text-[11px] text-graphite font-semibold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">Simple denatured alcohols create a fleeting light touch by flashing off quickly—at the cost of long-term barrier dehydration and stinging around sensitive eyes.</p></div>
-        <div class="bg-linen/60 p-6 lg:p-7"><div class="lg:hidden font-mono text-[11px] text-ink font-semibold mb-1.5">HOW WE FORMULATE INSTEAD</div><div class="font-mono text-[11px] tracking-[0.12em] text-olive font-semibold mb-1.5">MEDIQUS ALTERNATIVE</div><p class="text-sm text-ink leading-relaxed">Weightless skin-feel is built through rheology architecture—so protective dry-down never undermines daily hydration.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="font-mono text-xs text-uv font-bold mb-1.5">07 / 07</div><h3 class="font-condensed font-bold text-2xl uppercase text-ink mb-1">No Drying Alcohols</h3><p class="text-xs text-graphite">Dry-down without dehydration.</p></div>
+        <div class="p-6 border-b lg:border-b-0 lg:border-r border-ink"><div class="lg:hidden font-mono text-[11px] text-graphite font-bold mb-1.5">WHY WE LEAVE IT OUT</div><p class="text-sm text-graphite leading-relaxed">Simple denatured alcohols create fleeting lightweight feel by evaporating rapidly—gradually dehydrating lipids and stinging around eyes.</p></div>
+        <div class="bg-parchment p-6"><div class="lg:hidden font-mono text-[11px] text-ink font-bold mb-1.5">MEDIQUS ARCHITECTURE</div><p class="text-sm text-ink leading-relaxed">Weightless skin-feel built via modern rheology—so UV protection never compromises hydration.</p></div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- Conversion Bridge -->
-<section class="bg-ink text-parchment border-b border-ink">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+<!-- Signal Orange Action Bridge -->
+<section class="bg-uv text-ink border-b border-ink">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
     <div class="max-w-2xl">
-      <div class="font-mono text-[11px] tracking-[0.16em] text-parchment/60 mb-3">PERFORMANCE FIRST · NEVER FEAR-BASED</div>
-      <h2 class="font-serif text-3xl sm:text-4xl leading-[1.08] text-parchment mb-3">Experience Clean Seven™ in two daily essentials.</h2>
-      <p class="text-sm sm:text-base text-parchment/75 leading-relaxed">Dermatologist patch-tested across every exclusion—built for calm, breathable skin from morning defense to evening reset.</p>
+      <div class="font-mono text-[11px] font-bold tracking-[0.14em] mb-2">03 // EXECUTION PROTOCOL</div>
+      <h2 class="font-condensed font-display mq-h2 text-ink mb-2">EXPERIENCE CLEAN SEVEN™ IN TWO ESSENTIALS.</h2>
+      <p class="text-sm sm:text-base text-ink/90 leading-relaxed">Dermatologist patch-tested across every exclusion—engineered for daily wear in tropical humidity.</p>
     </div>
     <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-      <button type="button" data-mq-action="add-duo" class="btn-primary px-7 min-h-[52px] text-xs text-center">SHOP THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</button>
-      <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="border border-parchment/70 text-parchment hover:bg-parchment hover:text-ink font-mono text-xs tracking-[0.08em] px-6 min-h-[52px] transition-colors text-center inline-flex items-center justify-center">EXPLORE DAILY SHIELD</a>
+      <button type="button" data-mq-action="add-duo" class="btn-checkout px-7 min-h-[52px] text-xs text-center">SHOP THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</button>
+      <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="border border-ink text-ink hover:bg-ink hover:text-uv font-mono font-bold text-xs tracking-[0.08em] px-6 min-h-[52px] transition-colors text-center inline-flex items-center justify-center">EXPLORE DAILY SHIELD</a>
     </div>
   </div>
 </section>
 
-<!-- Polymer Commitment & Transparency (Unboxed Editorial Split) -->
-<section class="bg-parchment">
-  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-hairline">
-    <div class="px-4 sm:px-8 lg:px-14 py-12 sm:py-16 flex flex-col justify-between">
+<!-- Polymer Commitment & Radical Clarity -->
+<section class="bg-parchment border-b border-ink">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-ink">
+    <div class="p-6 sm:p-10 lg:p-14 flex flex-col justify-between bg-purewhite">
       <div>
-        <div class="font-mono text-[11px] tracking-[0.16em] text-olive font-semibold mb-3">BIODEGRADABLE TEXTURE ARCHITECTURE</div>
-        <h2 class="font-serif text-3xl sm:text-4xl text-ink mb-4">Our Polymer Commitment</h2>
+        <div class="font-mono text-[11px] tracking-[0.14em] text-olive font-bold mb-2">04 // BIODEGRADABLE RHEOLOGY</div>
+        <h2 class="font-condensed font-bold text-4xl uppercase text-ink mb-4">OUR POLYMER COMMITMENT</h2>
         <p class="text-sm sm:text-base text-graphite leading-relaxed mb-4">
-          Many lightweight fluids rely on persistent synthetic acrylics (such as carbomers and crosspolymers) or insoluble microplastics solely for texture slip.
+          Lightweight gels frequently rely on synthetic acrylics (carbomers, crosspolymers) or persistent microplastics for viscosity.
         </p>
         <p class="text-sm sm:text-base text-ink leading-relaxed mb-8">
-          MEDIQUS builds viscosity using <strong>naturally derived, biodegradable-origin gums, starches, and refined cellulose networks</strong>—with zero synthetic acrylics and zero persistent microplastics.
+          MEDIQUS builds texture exclusively from <strong>biodegradable-origin plant gums, starches, and refined cellulose networks</strong>—with zero microplastics.
         </p>
       </div>
-      <div class="grid grid-cols-2 pt-5 border-t border-hairline font-mono text-xs gap-6">
-        <div>
-          <div class="text-olive font-semibold mb-1">✓ CHOSEN ARCHITECTURE</div>
-          <div class="text-graphite">Plant-derived gums &amp; refined cellulose</div>
-        </div>
-        <div>
-          <div class="text-amberpharma font-semibold mb-1">✕ LEFT OUT</div>
-          <div class="text-graphite">Synthetic acrylates &amp; microplastics</div>
-        </div>
+      <div class="grid grid-cols-2 border border-ink font-mono text-xs divide-x divide-ink">
+        <div class="p-4 bg-parchment"><div class="text-olive font-bold mb-1">✓ USED</div><div class="text-graphite">Plant gums &amp; refined cellulose</div></div>
+        <div class="p-4 bg-purewhite"><div class="text-uv font-bold mb-1">✕ EXCLUDED</div><div class="text-graphite">Synthetic acrylates &amp; microplastics</div></div>
       </div>
     </div>
 
-    <div class="px-4 sm:px-8 lg:px-14 py-12 sm:py-16 flex flex-col justify-between bg-linen/50">
+    <div class="p-6 sm:p-10 lg:p-14 flex flex-col justify-between bg-parchment">
       <div>
-        <div class="font-mono text-[11px] tracking-[0.16em] text-amberpharma font-semibold mb-3">RADICAL CLARITY</div>
-        <h2 class="font-serif text-3xl sm:text-4xl text-ink mb-4">What We Never Claim</h2>
+        <div class="font-mono text-[11px] tracking-[0.14em] text-uv font-bold mb-2">05 // RADICAL CLARITY</div>
+        <h2 class="font-condensed font-bold text-4xl uppercase text-ink mb-4">WHAT WE NEVER CLAIM</h2>
         <p class="text-sm sm:text-base text-graphite leading-relaxed mb-6">
-          Honest formulation means rejecting fear-based buzzwords. MEDIQUS intentionally does <strong class="text-ink">not</strong> market as:
+          Honest chemistry rejects fear-based marketing buzzwords. MEDIQUS intentionally does <strong class="text-ink">not</strong> claim to be:
         </p>
-        <div class="flex flex-wrap gap-2.5 font-mono text-xs mb-8">
-          <span class="border border-hairline bg-parchment px-3.5 py-2 text-ink">✕ 100% NATURAL</span>
-          <span class="border border-hairline bg-parchment px-3.5 py-2 text-ink">✕ ORGANIC</span>
-          <span class="border border-hairline bg-parchment px-3.5 py-2 text-ink">✕ HERBAL</span>
-          <span class="border border-hairline bg-parchment px-3.5 py-2 text-ink">✕ CHEMICAL-FREE</span>
-          <span class="border border-hairline bg-parchment px-3.5 py-2 text-ink">✕ SYNTHETIC-FREE</span>
+        <div class="flex flex-wrap gap-2 font-mono text-xs mb-8">
+          <span class="border border-ink bg-purewhite px-3.5 py-2.5 text-ink font-bold">✕ 100% NATURAL</span>
+          <span class="border border-ink bg-purewhite px-3.5 py-2.5 text-ink font-bold">✕ ORGANIC</span>
+          <span class="border border-ink bg-purewhite px-3.5 py-2.5 text-ink font-bold">✕ HERBAL</span>
+          <span class="border border-ink bg-purewhite px-3.5 py-2.5 text-ink font-bold">✕ CHEMICAL-FREE</span>
+          <span class="border border-ink bg-purewhite px-3.5 py-2.5 text-ink font-bold">✕ SYNTHETIC-FREE</span>
         </div>
       </div>
-      <p class="text-sm text-graphite leading-relaxed pt-5 border-t border-hairline">
-        A modern synthetic UV filter earns its place when it delivers photostable UVA1 protection; a natural extract is excluded the instant it compromises sensitivity.
+      <p class="text-xs font-mono text-graphite leading-relaxed pt-4 border-t border-hairline">
+        A modern synthetic UV filter earns its place when it protects skin photostably; a natural extract is excluded if it provokes sensitization.
       </p>
     </div>
   </div>

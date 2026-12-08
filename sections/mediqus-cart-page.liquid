@@ -4,24 +4,24 @@
 {%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
 
 <section class="border-b border-ink bg-parchment py-12 sm:py-16">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-    <div class="flex flex-wrap items-end justify-between gap-4 pb-6 mb-8 border-b border-ink">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 pb-6 mb-8 border-b-2 border-ink">
       <div>
-        <div class="font-mono text-[11px] tracking-[0.16em] text-amberpharma font-semibold mb-2">APOTHECARY BAG [{{ cart.item_count }}]</div>
-        <h1 class="font-serif text-3xl sm:text-5xl text-ink">Your Daily System Bag</h1>
+        <div class="font-mono text-[11px] tracking-[0.14em] text-uv font-bold mb-1.5">APOTHECARY BAG [{{ cart.item_count }}]</div>
+        <h1 class="font-condensed font-display mq-h1 text-ink">YOUR DAILY SYSTEM BAG</h1>
       </div>
-      <a href="{{ routes.root_url }}" class="btn-secondary px-5 py-3 text-xs">← CONTINUE EXPLORING</a>
+      <a href="{{ routes.root_url }}" class="btn-secondary px-5 py-3 text-xs">← CONTINUE</a>
     </div>
 
     {%- if cart.item_count == 0 -%}
-      <div class="border border-hairline bg-linen p-8 sm:p-14 text-center max-w-xl mx-auto">
-        <div class="font-mono text-xs tracking-widest text-graphite mb-3">YOUR BAG IS EMPTY</div>
-        <p class="font-serif text-3xl mb-6">Begin with The Essential Two.</p>
+      <div class="border border-ink bg-purewhite p-8 sm:p-14 text-center max-w-xl mx-auto">
+        <div class="font-mono text-xs tracking-widest text-graphite mb-2">EMPTY BUFFER</div>
+        <p class="font-condensed font-bold text-4xl uppercase mb-6">BEGIN WITH THE ESSENTIAL TWO</p>
         <button type="button" data-mq-action="add-duo" class="btn-primary px-7 py-4 text-xs w-full sm:w-auto">ADD THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</button>
       </div>
     {%- else -%}
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-8 border border-hairline divide-y divide-hairline bg-parchment">
+        <div class="lg:col-span-8 border border-ink divide-y divide-ink bg-purewhite">
           {%- assign seen_vids = '' -%}
           {%- assign subtotal_orig = 0 -%}
           {%- for item in cart.items -%}
@@ -40,31 +40,31 @@
               <div class="p-5 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-4 min-w-0">
                   {%- if item.image -%}
-                    <img src="{{ item.image | image_url: width: 200 }}" width="80" height="80" alt="{{ item.title | escape }}" class="w-16 h-16 border border-hairline object-cover shrink-0">
+                    <img src="{{ item.image | image_url: width: 200 }}" width="80" height="80" alt="{{ item.title | escape }}" class="w-16 h-16 border border-ink object-cover shrink-0">
                   {%- endif -%}
                   <div class="min-w-0">
-                    <div class="font-semibold text-sm truncate">{{ item.product.title }}</div>
-                    <div class="font-mono text-xs text-graphite">{{ item.variant.title }} · Qty {{ grp_qty }}</div>
+                    <div class="font-bold text-sm uppercase truncate">{{ item.product.title }}</div>
+                    <div class="font-mono text-xs text-graphite">{{ item.variant.title }} · QTY {{ grp_qty }}</div>
                   </div>
                 </div>
-                <div class="price-nums text-sm font-semibold shrink-0">{{ grp_orig | money_without_trailing_zeros }}</div>
+                <div class="price-nums text-sm font-bold shrink-0">{{ grp_orig | money_without_trailing_zeros }}</div>
               </div>
             {%- endunless -%}
           {%- endfor -%}
         </div>
 
-        <div class="lg:col-span-4 border border-ink bg-linen p-6 flex flex-col justify-between">
-          <div class="space-y-2.5 font-mono text-xs">
-            <div class="text-[11px] text-graphite tracking-[0.14em] mb-4">SUMMARY</div>
-            <div class="flex justify-between text-graphite"><span>SUBTOTAL</span><span>{{ subtotal_orig | money_without_trailing_zeros }}</span></div>
+        <div class="lg:col-span-4 border border-ink bg-ink text-parchment p-6 flex flex-col justify-between">
+          <div class="space-y-3 font-mono text-xs">
+            <div class="text-[10px] text-uv tracking-[0.14em] font-bold mb-4">ORDER_SUMMARY</div>
+            <div class="flex justify-between text-parchment/75"><span>SUBTOTAL</span><span>{{ subtotal_orig | money_without_trailing_zeros }}</span></div>
             {%- if cart.total_discount > 0 -%}
-              <div class="flex justify-between text-olive font-semibold"><span>DAILY DUO SAVINGS</span><span>−{{ cart.total_discount | money_without_trailing_zeros }}</span></div>
+              <div class="flex justify-between text-uv font-bold"><span>DAILY DUO SAVINGS</span><span>−{{ cart.total_discount | money_without_trailing_zeros }}</span></div>
             {%- endif -%}
-            <div class="flex justify-between text-graphite pb-3"><span>EXPRESS SHIPPING</span><span class="text-olive">FREE</span></div>
-            <div class="flex justify-between font-mono text-base font-semibold pt-4 border-t border-ink mb-6"><span>TOTAL</span><span class="price-nums">{{ cart.total_price | money_without_trailing_zeros }}</span></div>
+            <div class="flex justify-between text-parchment/75 pb-3"><span>EXPRESS SHIPPING</span><span class="text-parchment font-bold">FREE</span></div>
+            <div class="flex justify-between font-mono text-base font-bold pt-4 border-t border-parchment/25 mb-6"><span>TOTAL</span><span class="price-nums">{{ cart.total_price | money_without_trailing_zeros }}</span></div>
           </div>
           <form action="{{ routes.cart_url }}" method="post" novalidate class="m-0">
-            <button type="submit" name="checkout" class="w-full btn-checkout gokwik-checkout py-4 text-xs text-center block">CHECKOUT →</button>
+            <button type="submit" name="checkout" class="w-full btn-primary gokwik-checkout py-4 text-xs text-center block">CHECKOUT →</button>
           </form>
         </div>
       </div>

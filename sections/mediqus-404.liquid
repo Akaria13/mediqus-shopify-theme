@@ -4,63 +4,63 @@
 {%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
 {%- assign clean_email = settings.support_email | strip -%}
 
-<div class="border-b border-hairline bg-parchment">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-2.5 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] text-graphite">
+<div class="border-b border-ink bg-purewhite">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] text-graphite">
     <div>
       <a href="{{ routes.root_url }}" class="hover:text-ink underline-offset-4 hover:underline">HOME</a>
       <span class="mx-2">/</span>
-      <span class="text-ink font-medium">404</span>
+      <span class="text-ink font-bold">ERROR 404</span>
     </div>
-    <span class="hidden sm:inline">PAGE NOT FOUND</span>
+    <span class="hidden sm:inline">ROUTE_NOT_FOUND</span>
   </div>
 </div>
 
 <section class="border-b border-ink bg-parchment">
   <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 lg:min-h-[520px]">
-    <div class="p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between">
+    <div class="p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between bg-ink text-parchment">
       <div>
-        <div class="font-mono text-[11px] tracking-[0.16em] text-amberpharma font-semibold mb-4">ERROR 404</div>
-        <h1 class="font-serif mq-h1-404 text-ink mb-5">We can’t find that page.</h1>
-        <p class="text-sm sm:text-base text-graphite leading-relaxed max-w-md mb-6">
-          The link you followed may have moved or expired. Your apothecary bag remains intact.
+        <div class="font-mono text-[11px] tracking-[0.16em] text-uv font-bold mb-4">404 // ROUTE UNMAPPED</div>
+        <h1 class="font-condensed font-display mq-h1-404 text-parchment mb-5">PAGE NOT FOUND.</h1>
+        <p class="text-sm text-parchment/75 leading-relaxed max-w-md mb-6">
+          The link you requested has moved or expired. Your apothecary bag state remains preserved.
         </p>
       </div>
-      <div class="flex flex-col sm:flex-row gap-3 pt-6 border-t border-hairline">
+      <div class="flex flex-col sm:flex-row gap-3 pt-6 border-t border-parchment/20">
         <button type="button" data-mq-action="add-duo" class="btn-primary px-6 py-4 text-xs text-center">SHOP THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</button>
-        <a href="{{ routes.root_url }}" class="btn-secondary px-6 py-4 text-xs text-center inline-flex items-center justify-center">RETURN HOME</a>
+        <a href="{{ routes.root_url }}" class="border border-parchment/60 text-parchment hover:bg-parchment hover:text-ink font-mono font-bold px-6 py-4 text-xs text-center inline-flex items-center justify-center transition-colors">RETURN HOME</a>
       </div>
     </div>
 
-    <div class="bg-linen/50 flex flex-col justify-between">
-      <div class="px-6 sm:px-10 lg:px-12 py-4 border-b border-hairline flex items-center justify-between font-mono text-[11px] tracking-[0.14em] text-graphite">
-        <span>DISPENSARY INDEX</span>
-        <span>04 DESTINATIONS</span>
+    <div class="bg-parchment flex flex-col justify-between">
+      <div class="px-6 sm:px-10 lg:px-12 py-4 border-b border-ink flex items-center justify-between font-mono text-[11px] font-bold tracking-[0.14em] text-ink bg-purewhite">
+        <span>DISPENSARY DIRECTORY</span>
+        <span>04 NODES</span>
       </div>
-      <div class="flex-1 flex flex-col divide-y divide-hairline bg-parchment/70">
-        <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="w-full flex-1 px-6 sm:px-10 lg:px-12 py-5 text-left hover:bg-linen transition-colors group grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3">
-          <span class="font-mono text-xs text-graphite group-hover:text-amberpharma">01</span>
-          <div><div class="font-mono text-xs font-semibold tracking-[0.06em] text-ink">DAILY SHIELD</div><div class="text-xs text-graphite mt-0.5">50 ML · {{ mq_sunscreen.price | money_without_trailing_zeros }}</div></div>
-          <span class="text-right font-mono text-xs text-graphite group-hover:text-ink">→</span>
+      <div class="flex-1 flex flex-col divide-y divide-ink bg-purewhite">
+        <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="w-full flex-1 px-6 sm:px-10 lg:px-12 py-5 text-left hover:bg-parchment transition-colors group grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3">
+          <span class="font-mono text-xs text-uv font-bold">01</span>
+          <div><div class="font-mono text-xs font-bold tracking-[0.06em] text-ink">DAILY SHIELD</div><div class="text-xs text-graphite mt-0.5">50 ML · {{ mq_sunscreen.price | money_without_trailing_zeros }}</div></div>
+          <span class="text-right font-mono text-xs text-ink group-hover:text-uv">→</span>
         </a>
-        <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="w-full flex-1 px-6 sm:px-10 lg:px-12 py-5 text-left hover:bg-linen transition-colors group grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3">
-          <span class="font-mono text-xs text-graphite group-hover:text-amberpharma">02</span>
-          <div><div class="font-mono text-xs font-semibold tracking-[0.06em] text-ink">BALANCING CLEANSER</div><div class="text-xs text-graphite mt-0.5">150 ML · {{ mq_cleanser.price | money_without_trailing_zeros }}</div></div>
-          <span class="text-right font-mono text-xs text-graphite group-hover:text-ink">→</span>
+        <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="w-full flex-1 px-6 sm:px-10 lg:px-12 py-5 text-left hover:bg-parchment transition-colors group grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3">
+          <span class="font-mono text-xs text-uv font-bold">02</span>
+          <div><div class="font-mono text-xs font-bold tracking-[0.06em] text-ink">BALANCING CLEANSER</div><div class="text-xs text-graphite mt-0.5">150 ML · {{ mq_cleanser.price | money_without_trailing_zeros }}</div></div>
+          <span class="text-right font-mono text-xs text-ink group-hover:text-uv">→</span>
         </a>
-        <a href="/pages/philosophy" class="w-full flex-1 px-6 sm:px-10 lg:px-12 py-5 text-left hover:bg-linen transition-colors group grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3">
-          <span class="font-mono text-xs text-graphite group-hover:text-amberpharma">03</span>
-          <div><div class="font-mono text-xs font-semibold tracking-[0.06em] text-ink">CLEAN SEVEN™ PHILOSOPHY</div><div class="text-xs text-graphite mt-0.5">Our formulation standard</div></div>
-          <span class="text-right font-mono text-xs text-graphite group-hover:text-ink">→</span>
+        <a href="/pages/philosophy" class="w-full flex-1 px-6 sm:px-10 lg:px-12 py-5 text-left hover:bg-parchment transition-colors group grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3">
+          <span class="font-mono text-xs text-uv font-bold">03</span>
+          <div><div class="font-mono text-xs font-bold tracking-[0.06em] text-ink">CLEAN SEVEN™ MANIFESTO</div><div class="text-xs text-graphite mt-0.5">Our formulation standard</div></div>
+          <span class="text-right font-mono text-xs text-ink group-hover:text-uv">→</span>
         </a>
-        <a href="{{ routes.account_url }}" class="w-full flex-1 px-6 sm:px-10 lg:px-12 py-5 text-left hover:bg-linen transition-colors group grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3">
-          <span class="font-mono text-xs text-graphite group-hover:text-amberpharma">04</span>
-          <div><div class="font-mono text-xs font-semibold tracking-[0.06em] text-ink">ACCOUNT &amp; ORDERS</div><div class="text-xs text-graphite mt-0.5">Order status &amp; tracking</div></div>
-          <span class="text-right font-mono text-xs text-graphite group-hover:text-ink">→</span>
+        <a href="{{ routes.account_url }}" class="w-full flex-1 px-6 sm:px-10 lg:px-12 py-5 text-left hover:bg-parchment transition-colors group grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3">
+          <span class="font-mono text-xs text-uv font-bold">04</span>
+          <div><div class="font-mono text-xs font-bold tracking-[0.06em] text-ink">ACCOUNT &amp; ORDERS</div><div class="text-xs text-graphite mt-0.5">Order status &amp; tracking</div></div>
+          <span class="text-right font-mono text-xs text-ink group-hover:text-uv">→</span>
         </a>
       </div>
       {%- unless clean_email == blank or clean_email contains '[' -%}
-        <div class="px-6 sm:px-10 lg:px-12 py-4 border-t border-hairline font-mono text-xs text-graphite">
-          SUPPORT: <span class="text-ink">{{ clean_email | escape }}</span>
+        <div class="px-6 sm:px-10 lg:px-12 py-4 border-t border-ink font-mono text-xs text-graphite bg-parchment">
+          SUPPORT: <span class="text-ink font-bold">{{ clean_email | escape }}</span>
         </div>
       {%- endunless -%}
     </div>

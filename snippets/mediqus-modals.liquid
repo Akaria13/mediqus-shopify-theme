@@ -1,64 +1,66 @@
 <!-- Cookie Consent Banner -->
 <div id="cookie-banner" role="dialog" aria-label="Cookie preferences" class="hidden fixed {% if template.name == 'product' %}bottom-[76px] sm:bottom-24{% else %}bottom-0 sm:bottom-5{% endif %} left-0 right-0 sm:left-5 sm:right-auto sm:max-w-sm z-[60] bg-parchment border border-ink p-5">
-  <p class="font-medium mb-1">We use cookies</p>
-  <p class="text-sm text-graphite leading-relaxed mb-4">Essential cookies keep your bag and checkout working. With your OK we also use analytics and advertising cookies. <a href="/pages/cookie-policy" class="underline underline-offset-4 text-ink">Cookie Policy</a></p>
+  <div class="flex items-center gap-2 font-mono text-[10px] tracking-widest font-bold mb-1.5"><span class="w-1.5 h-1.5 bg-uv"></span><span>PRIVACY CONTROL</span></div>
+  <p class="font-bold text-sm mb-1">Cookies &amp; analytics preferences</p>
+  <p class="text-xs text-graphite leading-relaxed mb-4">Essential cookies power your shopping bag and checkout. With your OK we also enable analytics and measurement. <a href="/pages/cookie-policy" class="underline underline-offset-4 text-ink">Cookie Policy</a></p>
   <div class="grid grid-cols-2 gap-2">
-    <button type="button" data-mq-action="cookie-consent" data-consent="essential" class="btn-secondary py-3 text-xs">ESSENTIAL ONLY</button>
-    <button type="button" data-mq-action="cookie-consent" data-consent="all" class="btn-primary py-3 text-xs">ACCEPT ALL</button>
+    <button type="button" data-mq-action="cookie-consent" data-consent="essential" class="btn-secondary py-3 text-[11px]">ESSENTIAL ONLY</button>
+    <button type="button" data-mq-action="cookie-consent" data-consent="all" class="btn-primary py-3 text-[11px]">ACCEPT ALL</button>
   </div>
 </div>
 
 <!-- Toast Status Bar -->
-<div id="toast" role="status" aria-live="polite" class="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] left-4 right-4 sm:right-auto sm:left-5 max-w-md z-50 bg-ink text-parchment border border-ink px-4 py-3 font-mono text-xs tracking-wider opacity-0 pointer-events-none transition-opacity duration-150 flex items-center justify-between gap-4">
+<div id="toast" role="status" aria-live="polite" class="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] left-4 right-4 sm:right-auto sm:left-5 max-w-md z-50 bg-ink text-parchment border border-parchment/30 px-4 py-3 font-mono text-xs tracking-wider opacity-0 pointer-events-none transition-opacity duration-150 flex items-center justify-between gap-4">
   <span id="toast-msg"></span>
-  <button id="toast-action" type="button" class="hidden shrink-0 text-uv underline underline-offset-4 font-semibold hover:text-parchment"></button>
+  <button id="toast-action" type="button" class="hidden shrink-0 text-uv underline underline-offset-4 font-bold hover:text-parchment"></button>
 </div>
 
 <!-- Native Shopify Contact Waitlist Modal -->
-<div id="waitlist-modal" data-mq-backdrop="waitlist" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-ink/60" role="dialog" aria-modal="true" aria-labelledby="wl-title">
+<div id="waitlist-modal" data-mq-backdrop="waitlist" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-ink/70" role="dialog" aria-modal="true" aria-labelledby="wl-title">
   <div class="w-full max-w-sm bg-parchment border border-ink p-6">
     {%- form 'contact', id: 'waitlist-contact-form' -%}
       <input type="hidden" id="wl-item" name="contact[product]" value="">
       <input type="hidden" name="contact[body]" id="wl-body" value="Restock notification request">
-      <h2 id="wl-title" class="font-serif text-3xl mb-2">Restock notification</h2>
-      <p class="text-sm text-graphite mb-4 leading-relaxed">Enter your email address to receive one message when the next batch is released.</p>
-      <label for="wl-email" class="block font-mono text-[11px] tracking-widest text-graphite mb-1.5">EMAIL ADDRESS</label>
-      <input id="wl-email" name="contact[email]" type="email" autocomplete="email" required placeholder="you@domain.com" class="w-full px-3.5 py-3 bg-parchment border border-ink text-base mb-4">
+      <div class="font-mono text-[10px] tracking-[0.14em] text-uv font-bold mb-1">BATCH RESTOCK ALERT</div>
+      <h2 id="wl-title" class="font-condensed font-bold text-3xl uppercase mb-2">NOTIFY ME WHEN BACK</h2>
+      <p class="text-xs text-graphite mb-4 leading-relaxed">Enter your email to receive a single release notice when the next batch dispatches.</p>
+      <label for="wl-email" class="block font-mono text-[10px] tracking-widest text-graphite mb-1.5">EMAIL ADDRESS</label>
+      <input id="wl-email" name="contact[email]" type="email" autocomplete="email" required placeholder="you@domain.com" class="w-full px-3.5 py-3 bg-purewhite border border-ink text-sm mb-4">
       <div class="grid grid-cols-2 gap-2">
         <button type="button" data-mq-action="close-waitlist" class="btn-secondary py-3 text-xs">CANCEL</button>
-        <button type="submit" class="btn-primary py-3 text-xs">NOTIFY ME</button>
+        <button type="submit" class="btn-primary py-3 text-xs">REGISTER</button>
       </div>
     {%- endform -%}
   </div>
 </div>
 
 <!-- Clinical Verification Summary Modal -->
-<div id="lab-report-modal" data-mq-backdrop="lab" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-4 bg-ink/60" role="dialog" aria-modal="true" aria-labelledby="lab-modal-title">
+<div id="lab-report-modal" data-mq-backdrop="lab" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-4 bg-ink/75" role="dialog" aria-modal="true" aria-labelledby="lab-modal-title">
   <div class="w-full max-w-lg bg-parchment border border-ink p-6">
     <div class="flex items-center justify-between pb-3 mb-4 border-b border-ink">
-      <span class="font-mono text-xs tracking-[0.14em] text-olive font-semibold">CLINICAL VERIFICATION SUMMARY</span>
-      <button type="button" data-mq-action="close-lab" class="font-mono text-xs px-3 min-h-[44px] border border-hairline hover:border-ink hover:bg-ink hover:text-parchment transition-colors">CLOSE [X]</button>
+      <span class="font-mono text-[11px] tracking-[0.14em] text-ink font-bold inline-flex items-center gap-2"><span class="w-2 h-2 bg-uv"></span><span>CLINICAL VERIFICATION SUMMARY</span></span>
+      <button type="button" data-mq-action="close-lab" class="font-mono text-xs px-3 min-h-[40px] border border-ink bg-purewhite hover:bg-ink hover:text-parchment transition-colors">CLOSE [X]</button>
     </div>
-    <h2 id="lab-modal-title" class="font-serif text-2xl sm:text-3xl text-ink mb-2">Independent Testing Dossier</h2>
-    <p class="text-sm text-graphite leading-relaxed mb-5">
-      Summary of independent clinical and safety testing conducted on the finished MEDIQUS formulation.
+    <h2 id="lab-modal-title" class="font-condensed font-bold text-3xl sm:text-4xl uppercase text-ink mb-2">INDEPENDENT TESTING DOSSIER</h2>
+    <p class="text-xs text-graphite leading-relaxed mb-5">
+      Summary of independent clinical efficacy and human patch tolerance protocols completed on finished MEDIQUS formulas.
     </p>
-    <div class="border-t border-l border-hairline grid grid-cols-1 sm:grid-cols-2 font-mono text-xs mb-5">
-      <div class="p-3.5 border-r border-b border-hairline">
-        <div class="text-graphite">SPF / PA METHOD</div>
-        <div class="text-olive font-semibold mt-1">ISO 24444 (SPF 50+) · ISO 24442 (PA++++)</div>
+    <div class="border-t border-l border-ink grid grid-cols-1 sm:grid-cols-2 font-mono text-xs mb-5 bg-purewhite">
+      <div class="p-3.5 border-r border-b border-ink">
+        <div class="text-[10px] text-graphite">SPF / PA METHOD</div>
+        <div class="text-ink font-bold mt-1">ISO 24444 (SPF 50+) · ISO 24442 (PA++++)</div>
       </div>
-      <div class="p-3.5 border-r border-b border-hairline">
-        <div class="text-graphite">PATCH TOLERANCE</div>
-        <div class="text-olive font-semibold mt-1">{{ settings.patch_test_verdict | default: 'Non-irritant · Passed' | escape }}</div>
+      <div class="p-3.5 border-r border-b border-ink">
+        <div class="text-[10px] text-graphite">PATCH TOLERANCE</div>
+        <div class="text-olive font-bold mt-1">{{ settings.patch_test_verdict | default: 'Non-irritant · Passed' | escape }}</div>
       </div>
-      <div class="p-3.5 border-r border-b border-hairline">
-        <div class="text-graphite">TESTING STANDARD</div>
-        <div class="text-ink font-semibold mt-1">Independent ISO / NABL Accredited Protocol</div>
+      <div class="p-3.5 border-r border-b border-ink">
+        <div class="text-[10px] text-graphite">PROTOCOL LAB</div>
+        <div class="text-ink font-bold mt-1">ISO / NABL Accredited Testing Facility</div>
       </div>
-      <div class="p-3.5 border-r border-b border-hairline">
-        <div class="text-graphite">BATCH RELEASE</div>
-        <div class="text-ink font-semibold mt-1">Verified prior to dispatch</div>
+      <div class="p-3.5 border-r border-b border-ink">
+        <div class="text-[10px] text-graphite">BATCH RELEASE</div>
+        <div class="text-ink font-bold mt-1">Verified prior to fulfillment</div>
       </div>
     </div>
 
@@ -86,13 +88,13 @@
     {%- if has_sun_coa or has_cln_coa -%}
       <div class="space-y-2 mb-4">
         {%- if has_sun_coa -%}
-          <a href="{{ sun_coa | escape }}" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full py-3 px-4 font-mono text-xs font-semibold flex items-center justify-between">
+          <a href="{{ sun_coa | escape }}" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full py-3 px-4 font-mono text-xs font-bold flex items-center justify-between">
             <span>DAILY SHIELD SPF 50+ LAB COA (PDF)</span>
             <span>OPEN ↗</span>
           </a>
         {%- endif -%}
         {%- if has_cln_coa -%}
-          <a href="{{ cln_coa | escape }}" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full py-3 px-4 font-mono text-xs font-semibold flex items-center justify-between">
+          <a href="{{ cln_coa | escape }}" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full py-3 px-4 font-mono text-xs font-bold flex items-center justify-between">
             <span>BALANCING CLEANSER LAB COA (PDF)</span>
             <span>OPEN ↗</span>
           </a>
@@ -102,8 +104,8 @@
 
     {%- assign raw_email = settings.support_email | strip -%}
     {%- unless raw_email == blank or raw_email contains '[' -%}
-      <p class="text-xs text-graphite leading-relaxed">
-        Batch COA PDFs and full regulatory dossiers are available on request via <span class="text-ink">{{ raw_email | escape }}</span>.
+      <p class="font-mono text-[11px] text-graphite leading-relaxed">
+        Full batch COA PDFs available via <span class="text-ink">{{ raw_email | escape }}</span>.
       </p>
     {%- endunless -%}
   </div>
