@@ -12,6 +12,10 @@
       "type": "mediqus-two-step-showcase",
       "settings": {}
     },
+    "ugc_proof": {
+      "type": "mediqus-ugc-proof",
+      "settings": {}
+    },
     "difference": {
       "type": "mediqus-difference",
       "settings": {}
@@ -25,6 +29,7 @@
     "hero",
     "authority",
     "showcase",
+    "ugc_proof",
     "difference",
     "clean_seven"
   ]

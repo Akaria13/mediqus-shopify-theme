@@ -1,0 +1,140 @@
+{%- assign mq_sunscreen = all_products['daily-shield'] -%}
+{%- assign mq_cleanser = all_products['balancing-cleanser'] -%}
+{%- assign s_avail = mq_sunscreen.available -%}
+{%- assign c_avail = mq_cleanser.available -%}
+{%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
+{%- assign duo_full_paise = mq_sunscreen.price | plus: mq_cleanser.price -%}
+{%- assign duo_price_paise = duo_full_paise | minus: duo_disc_paise -%}
+
+<section class="border-b border-ink bg-parchment text-ink">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12 border-x border-ink">
+
+    <!-- LEFT 7 COLS: Typology-Style Auto-Advancing / Interactive Video Proof Tabs (Zero Arrows) -->
+    <div class="md:col-span-7 flex flex-col justify-between bg-purewhite border-b md:border-b-0 md:border-r border-ink"
+         data-mq-auto-tabs data-tab-interval="4800">
+      <div class="px-4 sm:px-6 lg:px-8 py-4 border-b border-ink flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-mono text-[10px] tracking-[0.14em] text-amberpharma font-bold">02 // IN-USE CLINICAL PROOF</span>
+          <h2 class="font-condensed font-display mq-h2 text-ink mt-0.5">TEXTURE &amp; SUNLIGHT WEAR</h2>
+        </div>
+        <span class="font-mono text-[10px] tracking-[0.12em] text-graphite uppercase">AUTO-REEL · TAP TO INSPECT</span>
+      </div>
+
+      <div class="relative aspect-[16/10] sm:aspect-[16/9] bg-linen overflow-hidden">
+        <!-- Proof Video 0: Application Drop + Vessels -->
+        <video autoplay muted loop playsinline preload="none"
+               poster="{{ 'hero-ritual-hand.jpg' | asset_url }}"
+               data-tab-frame="0"
+               class="w-full h-full object-cover absolute inset-0 transition-opacity duration-500 opacity-100">
+          <source src="{{ section.settings.ugc_clip_1_url | default: 'mediqus-dosage-ugc.mp4' | asset_url }}" type="video/mp4">
+        </video>
+        <!-- Proof Video 1: Sunlight Fitzpatrick IV–V Zero Cast -->
+        <video autoplay muted loop playsinline preload="none"
+               poster="{{ 'ugc-sunlight-skin.jpg' | asset_url }}"
+               data-tab-frame="1"
+               class="w-full h-full object-cover absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none">
+          <source src="{{ section.settings.ugc_clip_2_url | default: 'mediqus-sunlight-ugc.mp4' | asset_url }}" type="video/mp4">
+        </video>
+        <!-- Proof Video 2: pH 5.5 Wash & Reset -->
+        <video autoplay muted loop playsinline preload="none"
+               poster="{{ 'balancing-cleanser-skin.webp' | asset_url }}"
+               data-tab-frame="2"
+               class="w-full h-full object-cover absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none">
+          <source src="{{ section.settings.ugc_clip_3_url | default: 'mediqus-cleanser-ugc.mp4' | asset_url }}" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- Clean Typology-Style Progress Switcher Strip (Zero Prev/Next Arrows) -->
+      <div class="grid grid-cols-3 divide-x divide-ink border-t border-ink bg-parchment font-mono text-[10px] sm:text-[11px]">
+        <button type="button" data-mq-tab="0"
+                class="is-active relative p-3 sm:p-4 text-left hover:bg-linen transition-colors focus:outline-none">
+          <span class="block text-[9px] text-amberpharma font-bold mb-0.5">01 // DOSAGE</span>
+          <span class="font-bold text-ink block truncate">2-FINGER EMULSION</span>
+          <span data-tab-bar class="absolute bottom-0 left-0 h-[2px] w-0 bg-amberpharma"></span>
+        </button>
+        <button type="button" data-mq-tab="1"
+                class="relative p-3 sm:p-4 text-left hover:bg-linen transition-colors focus:outline-none">
+          <span class="block text-[9px] text-amberpharma font-bold mb-0.5">02 // DAYLIGHT</span>
+          <span class="font-bold text-ink block truncate">0% CAST FITZ IV</span>
+          <span data-tab-bar class="absolute bottom-0 left-0 h-[2px] w-0 bg-amberpharma"></span>
+        </button>
+        <button type="button" data-mq-tab="2"
+                class="relative p-3 sm:p-4 text-left hover:bg-linen transition-colors focus:outline-none">
+          <span class="block text-[9px] text-amberpharma font-bold mb-0.5">03 // EVENING</span>
+          <span class="font-bold text-ink block truncate">pH 5.5 RINSE</span>
+          <span data-tab-bar class="absolute bottom-0 left-0 h-[2px] w-0 bg-amberpharma"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT 5 COLS: Sandstone ISO 24444 UV Defense Telemetry (Moved out of Scroll 1 into Proof Scroll) -->
+    <div class="md:col-span-5 bg-sand text-ink p-5 sm:p-7 lg:p-8 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.12em] font-bold text-amberpharma pb-2.5 border-b border-ink/25">
+          <span>UV DEFENSE INDEX // ISO 24444</span>
+          <span>PA++++</span>
+        </div>
+
+        <div class="flex items-end justify-between mt-4 mb-2">
+          <span class="font-condensed font-extrabold text-[84px] sm:text-[104px] lg:text-[116px] leading-[0.78] tracking-[-0.04em] text-ink">50+</span>
+          <span class="font-mono text-xs font-bold tracking-widest pb-1 text-amberpharma">BROAD SPECTRUM SPF</span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-graphite leading-relaxed mb-4">
+          Verified UVA1 + UVB absorbance from 290nm to 400nm under tropical solar flux without mineral chalkiness or silicone occlusion.
+        </p>
+
+        <div class="mb-5 border border-ink bg-purewhite/75 p-2.5">
+          <svg viewBox="0 0 280 76" class="w-full h-16 text-ink" role="img" aria-label="Broad-spectrum UV absorbance profile 290 to 400 nanometers">
+            <g stroke="currentColor" stroke-opacity="0.16" stroke-width="1">
+              <line x1="0" y1="18" x2="280" y2="18"/><line x1="0" y1="36" x2="280" y2="36"/><line x1="0" y1="54" x2="280" y2="54"/>
+              <line x1="56" y1="0" x2="56" y2="62"/><line x1="112" y1="0" x2="112" y2="62"/><line x1="168" y1="0" x2="168" y2="62"/><line x1="224" y1="0" x2="224" y2="62"/>
+            </g>
+            <path d="M 4 58 C 28 56, 38 14, 62 12 C 82 10, 96 28, 118 16 C 142 4, 162 8, 194 22 C 222 34, 248 50, 276 58"
+                  fill="none" stroke="#7A4624" stroke-width="2.25"/>
+            <text x="4" y="73" font-family="monospace" font-size="8.5" font-weight="700" fill="currentColor">290NM UVB</text>
+            <text x="115" y="73" font-family="monospace" font-size="8.5" font-weight="700" fill="#7A4624">340NM UVA</text>
+            <text x="234" y="73" font-family="monospace" font-size="8.5" font-weight="700" fill="currentColor">400NM</text>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        {%- if s_avail and c_avail -%}
+          <div class="flex items-center justify-between font-mono text-[11px] font-bold mb-2">
+            <span class="line-through text-graphite">{{ duo_full_paise | money_without_trailing_zeros }}</span>
+            <span class="text-amberpharma">PAIR &amp; SAVE ₹{{ settings.duo_discount_inr | default: 199 }}</span>
+          </div>
+        {%- endif -%}
+        <button type="button" data-mq-action="add-duo" class="w-full btn-checkout py-4 px-5 text-xs flex items-center justify-between">
+          <span>ADD DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</span>
+          <span class="font-mono text-[10px] text-brass">IN-STOCK</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MEDIQUS UGC & UV Proof",
+  "settings": [
+    {
+      "type": "url",
+      "id": "ugc_clip_1_url",
+      "label": "Proof Clip 01 MP4 URL (optional)"
+    },
+    {
+      "type": "url",
+      "id": "ugc_clip_2_url",
+      "label": "Proof Clip 02 MP4 URL (optional)"
+    },
+    {
+      "type": "url",
+      "id": "ugc_clip_3_url",
+      "label": "Proof Clip 03 MP4 URL (optional)"
+    }
+  ]
+}
+{% endschema %}

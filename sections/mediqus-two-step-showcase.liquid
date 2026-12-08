@@ -3,29 +3,43 @@
 {%- assign s_var = mq_sunscreen.selected_or_first_available_variant -%}
 {%- assign c_var = mq_cleanser.selected_or_first_available_variant -%}
 
-<section id="daily-system-showcase" class="border-b border-ink mq-grid-bg text-parchment py-12 sm:py-16">
+<section id="daily-system-showcase" class="border-b border-ink mq-grid-bg text-parchment py-7 sm:py-12">
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-wrap items-end justify-between gap-4 pb-6 mb-8 border-b border-parchment/20">
+    <div class="flex flex-wrap items-end justify-between gap-3 pb-4 mb-5 sm:mb-7 border-b border-parchment/20">
       <div>
-        <div class="font-mono text-[11px] tracking-[0.16em] text-brass font-bold mb-1.5">SYSTEM HARDWARE // CURATED KIT</div>
-        <h2 class="font-condensed font-display mq-h2 text-parchment">AM → PM FORMULATIONS</h2>
+        <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-brass font-bold mb-1">01 // AM → PM FORMULATIONS</div>
+        <h2 class="font-condensed font-display mq-h2 text-parchment">THE TWO-STEP SYSTEM</h2>
       </div>
-      <span class="font-mono text-xs text-parchment/80">PAIR BOTH FOR ₹{{ settings.duo_discount_inr | default: 199 }} DUO SAVINGS</span>
+      <span class="font-mono text-[10px] sm:text-xs text-parchment/80">PAIR BOTH FOR ₹{{ settings.duo_discount_inr | default: 199 }} DUO SAVINGS</span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 mq-fold-split gap-6 lg:gap-8">
-      <!-- Dossier 01: Alabaster White Card + Aesop/Typology Kinetic UGC Reel -->
-      <article class="bg-parchment text-ink border border-parchment/80 flex flex-col justify-between">
+    <!-- Mobile (<768px) Segmented Step Switcher (Fits Both Steps in 1 Screen Height) -->
+    <div class="grid grid-cols-2 border border-parchment/35 mb-4 md:hidden font-mono text-[10px] tracking-[0.08em]">
+      <button type="button" data-mq-action="showcase-step" data-step="0" aria-pressed="true"
+              class="py-3 px-3 text-left bg-parchment text-ink font-bold border-r border-parchment/35 transition-colors">
+        <span class="block text-[9px] text-amberpharma">01 · AM</span>
+        <span class="block truncate">DAILY SHIELD · {{ s_var.price | default: 129900 | money_without_trailing_zeros }}</span>
+      </button>
+      <button type="button" data-mq-action="showcase-step" data-step="1" aria-pressed="false"
+              class="py-3 px-3 text-left bg-ink text-parchment/85 transition-colors">
+        <span class="block text-[9px] text-brass">02 · PM</span>
+        <span class="block truncate">CLEANSER · {{ c_var.price | default: 99900 | money_without_trailing_zeros }}</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 mq-fold-split gap-5 lg:gap-8">
+      <!-- Dossier 01: Alabaster White Card + Kinetic Video/Texture Hover -->
+      <article data-showcase-card="0" class="bg-parchment text-ink border border-parchment/80 flex flex-col justify-between">
         <div>
-          <div class="px-5 py-4 border-b border-ink flex items-end justify-between gap-4 bg-purewhite">
+          <div class="px-4 sm:px-5 py-3 sm:py-4 border-b border-ink flex items-end justify-between gap-4 bg-purewhite">
             <div class="flex items-end gap-3">
-              <span class="font-condensed font-extrabold text-6xl leading-[0.8] text-ink">01</span>
+              <span class="font-condensed font-extrabold text-5xl sm:text-6xl leading-[0.8] text-ink">01</span>
               <div class="font-mono text-[10px] tracking-[0.12em] text-graphite pb-0.5">
                 <div class="font-bold text-ink">SHIELD &amp; PROTECT</div>
                 <div>50 ML AIRLESS PUMP</div>
               </div>
             </div>
-            <span class="w-3 h-3 bg-amberpharma inline-block shrink-0" aria-hidden="true"></span>
+            <span class="font-mono text-[10px] border border-ink px-2 py-0.5 font-bold text-ink">SPF 50+</span>
           </div>
 
           <div class="mq-reel-stage relative bg-linen border-b border-ink overflow-hidden aspect-[4/3]"
@@ -46,73 +60,69 @@
                    srcset="{{ 'daily-shield-texture-640.webp' | asset_url }} 640w, {{ 'daily-shield-texture.webp' | asset_url }} 1120w"
                    sizes="(min-width: 768px) 44vw, 94vw"
                    width="1120" height="836"
-                   alt="Daily Shield featherlight satin-matte texture macro on travertine"
+                   alt="Daily Shield featherlight satin-matte texture macro"
                    loading="lazy" decoding="async"
                    data-reel-frame="1"
                    class="mq-reel-beat-a absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out opacity-0">
-              <img src="{{ 'daily-shield-skin.webp' | asset_url }}"
-                   srcset="{{ 'daily-shield-skin-640.webp' | asset_url }} 640w, {{ 'daily-shield-skin.webp' | asset_url }} 1120w"
-                   sizes="(min-width: 768px) 44vw, 94vw"
-                   width="1120" height="836"
-                   alt="Unretouched Fitzpatrick III to V zero white cast real skin application"
+              <img src="{{ 'ugc-sunlight-skin.jpg' | asset_url }}"
+                   width="1120" height="840"
+                   alt="Unretouched Fitzpatrick IV zero white cast real skin application"
                    loading="lazy" decoding="async"
                    data-reel-frame="2"
                    class="mq-reel-beat-b absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out opacity-0">
-              {%- if section.settings.step1_ugc_video != blank -%}
-                <video muted loop playsinline preload="none" data-reel-video
-                       class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none">
-                  <source src="{{ section.settings.step1_ugc_video | escape }}" type="video/mp4">
-                </video>
-              {%- endif -%}
+              <video muted loop playsinline preload="none" data-reel-video
+                     class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none">
+                <source src="{{ section.settings.step1_ugc_video | default: 'mediqus-shield-ugc.mp4' | asset_url }}" type="video/mp4">
+              </video>
             </a>
 
-            <span data-reel-caption class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 bg-purewhite/90 text-ink border border-ink font-mono text-[9px] tracking-[0.12em] uppercase transition-opacity duration-200">
+            <span data-reel-caption class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 bg-purewhite/90 text-ink border border-ink font-mono text-[9px] tracking-[0.12em] uppercase">
               01 / VESSEL
             </span>
-            <button type="button" data-mq-action="cycle-reel" aria-label="Toggle Daily Shield texture and real-skin preview"
+            <button type="button" data-mq-action="cycle-reel" aria-label="Toggle Daily Shield video and texture preview"
                     class="absolute bottom-3 right-3 z-10 px-2.5 py-1.5 bg-purewhite/95 hover:bg-ink hover:text-purewhite text-ink border border-ink font-mono text-[9px] font-bold tracking-[0.1em] uppercase transition-colors">
-              ▶ TEXTURE / IN-USE
+              PLAY MOTION
             </button>
             <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-ink/15">
               <span data-reel-progress class="block h-full w-0 bg-amberpharma transition-all duration-300"></span>
             </div>
           </div>
 
-          <div class="p-6">
-            <h3 class="font-condensed font-bold text-3xl sm:text-4xl uppercase text-ink mb-2">
+          <div class="p-4 sm:p-5">
+            <h3 class="font-condensed font-bold text-2xl sm:text-3xl uppercase text-ink mb-1.5">
               <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="hover:text-amberpharma transition-colors">DAILY SHIELD SPF 50+</a>
             </h3>
-            <p class="text-sm text-graphite leading-relaxed">
+            <p class="text-xs sm:text-sm text-graphite leading-relaxed">
               45-second breathable satin-matte fluid built to survive midday sweat without silicone heaviness or chalky cast.
             </p>
           </div>
         </div>
 
-        <div class="px-6 pb-6 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div class="price-nums text-xl font-bold text-ink">{{ s_var.price | money_without_trailing_zeros }}</div>
-            <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="font-mono text-[11px] text-ink underline underline-offset-4 hover:text-amberpharma transition-colors">
-              FULL CLINICAL DOSSIER →
+            <div class="price-nums text-lg sm:text-xl font-bold text-ink">{{ s_var.price | money_without_trailing_zeros }}</div>
+            <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="font-mono text-[10px] sm:text-[11px] text-ink underline underline-offset-4 hover:text-amberpharma transition-colors">
+              PRODUCT DOSSIER
             </a>
           </div>
           {%- if mq_sunscreen.available -%}
-            <button type="button" data-mq-action="add-sku" data-variant-id="{{ s_var.id }}" class="btn-checkout px-6 min-h-[46px] text-xs">
+            <button type="button" data-mq-action="add-sku" data-variant-id="{{ s_var.id }}" class="btn-checkout px-5 min-h-[44px] text-xs">
               ADD STEP 01
             </button>
           {%- else -%}
-            <button type="button" data-mq-action="open-waitlist" data-handle="daily-shield" class="btn-secondary px-5 min-h-[46px] text-xs">
+            <button type="button" data-mq-action="open-waitlist" data-handle="daily-shield" class="btn-secondary px-5 min-h-[44px] text-xs">
               NOTIFY ME
             </button>
           {%- endif -%}
         </div>
       </article>
 
-      <!-- Dossier 02: Dark Espresso Card + Aesop/Typology Kinetic UGC Reel -->
-      <article class="bg-[#24201C] text-parchment border border-parchment/30 flex flex-col justify-between">
+      <!-- Dossier 02: Dark Espresso Card (Hidden behind mobile toggle on <768px; always side-by-side md+) -->
+      <article data-showcase-card="1" class="hidden md:flex bg-[#24201C] text-parchment border border-parchment/30 flex-col justify-between">
         <div>
-          <div class="px-5 py-4 border-b border-parchment/20 flex items-end justify-between gap-4 bg-ink">
+          <div class="px-4 sm:px-5 py-3 sm:py-4 border-b border-parchment/20 flex items-end justify-between gap-4 bg-ink">
             <div class="flex items-end gap-3">
-              <span class="font-condensed font-extrabold text-6xl leading-[0.8] text-brass">02</span>
+              <span class="font-condensed font-extrabold text-5xl sm:text-6xl leading-[0.8] text-brass">02</span>
               <div class="font-mono text-[10px] tracking-[0.12em] text-parchment/80 pb-0.5">
                 <div class="font-bold text-parchment">WASH &amp; RESET</div>
                 <div>150 ML APOTHECARY PUMP</div>
@@ -151,49 +161,47 @@
                    loading="lazy" decoding="async"
                    data-reel-frame="2"
                    class="mq-reel-beat-b absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out opacity-0">
-              {%- if section.settings.step2_ugc_video != blank -%}
-                <video muted loop playsinline preload="none" data-reel-video
-                       class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none">
-                  <source src="{{ section.settings.step2_ugc_video | escape }}" type="video/mp4">
-                </video>
-              {%- endif -%}
+              <video muted loop playsinline preload="none" data-reel-video
+                     class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none">
+                <source src="{{ section.settings.step2_ugc_video | default: 'mediqus-cleanser-ugc.mp4' | asset_url }}" type="video/mp4">
+              </video>
             </a>
 
-            <span data-reel-caption class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 bg-ink/90 text-parchment border border-parchment/35 font-mono text-[9px] tracking-[0.12em] uppercase transition-opacity duration-200">
+            <span data-reel-caption class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 bg-ink/90 text-parchment border border-parchment/35 font-mono text-[9px] tracking-[0.12em] uppercase">
               01 / VESSEL
             </span>
-            <button type="button" data-mq-action="cycle-reel" aria-label="Toggle Balancing Cleanser texture and skin wash preview"
+            <button type="button" data-mq-action="cycle-reel" aria-label="Toggle Balancing Cleanser video and skin wash preview"
                     class="absolute bottom-3 right-3 z-10 px-2.5 py-1.5 bg-ink/95 hover:bg-parchment hover:text-ink text-parchment border border-parchment/45 font-mono text-[9px] font-bold tracking-[0.1em] uppercase transition-colors">
-              ▶ TEXTURE / IN-USE
+              PLAY MOTION
             </button>
             <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-parchment/15">
               <span data-reel-progress class="block h-full w-0 bg-brass transition-all duration-300"></span>
             </div>
           </div>
 
-          <div class="p-6">
-            <h3 class="font-condensed font-bold text-3xl sm:text-4xl uppercase text-parchment mb-2">
+          <div class="p-4 sm:p-5">
+            <h3 class="font-condensed font-bold text-2xl sm:text-3xl uppercase text-parchment mb-1.5">
               <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="hover:text-brass transition-colors">BALANCING CLEANSER</a>
             </h3>
-            <p class="text-sm text-parchment/80 leading-relaxed">
+            <p class="text-xs sm:text-sm text-parchment/80 leading-relaxed">
               Sulfate-free cushioned gel matrix lifting photostable UV filters and urban sebum in one wash with zero barrier rebound.
             </p>
           </div>
         </div>
 
-        <div class="px-6 pb-6 pt-4 border-t border-parchment/15 flex flex-wrap items-center justify-between gap-4">
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-parchment/15 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div class="price-nums text-xl font-bold text-parchment">{{ c_var.price | money_without_trailing_zeros }}</div>
-            <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="font-mono text-[11px] text-parchment underline underline-offset-4 hover:text-brass transition-colors">
-              FULL CLINICAL DOSSIER →
+            <div class="price-nums text-lg sm:text-xl font-bold text-parchment">{{ c_var.price | money_without_trailing_zeros }}</div>
+            <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="font-mono text-[10px] sm:text-[11px] text-parchment underline underline-offset-4 hover:text-brass transition-colors">
+              PRODUCT DOSSIER
             </a>
           </div>
           {%- if mq_cleanser.available -%}
-            <button type="button" data-mq-action="add-sku" data-variant-id="{{ c_var.id }}" class="bg-parchment text-ink border border-parchment hover:bg-sand hover:border-sand font-mono font-bold uppercase tracking-[0.08em] px-6 min-h-[46px] text-xs transition-colors">
+            <button type="button" data-mq-action="add-sku" data-variant-id="{{ c_var.id }}" class="bg-parchment text-ink border border-parchment hover:bg-sand hover:border-sand font-mono font-bold uppercase tracking-[0.08em] px-5 min-h-[44px] text-xs transition-colors">
               ADD STEP 02
             </button>
           {%- else -%}
-            <button type="button" data-mq-action="open-waitlist" data-handle="balancing-cleanser" class="border border-parchment/60 text-parchment hover:bg-parchment hover:text-ink font-mono px-5 min-h-[46px] text-xs">
+            <button type="button" data-mq-action="open-waitlist" data-handle="balancing-cleanser" class="border border-parchment/60 text-parchment hover:bg-parchment hover:text-ink font-mono px-5 min-h-[44px] text-xs">
               NOTIFY ME
             </button>
           {%- endif -%}

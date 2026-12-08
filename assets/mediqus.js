@@ -347,7 +347,7 @@
       '<span class="price-nums text-base font-semibold text-ink">' + (isSyncing ? '<span class="sync-dots">···</span>' : fmtINR(cartState.total_price)) + '</span>' +
       '</div>' +
       '<form action="' + esc(cartActionPath) + '" method="post" novalidate class="m-0">' +
-      '<button type="submit" name="checkout" data-cart-action="checkout" ' + (isSyncing ? 'disabled' : '') + ' class="w-full btn-checkout gokwik-checkout py-4 text-xs font-semibold text-center block ' + (isSyncing ? 'pointer-events-none opacity-60' : '') + '">' + (isSyncing ? 'UPDATING BAG...' : 'CHECKOUT →') + '</button>' +
+      '<button type="submit" name="checkout" data-cart-action="checkout" ' + (isSyncing ? 'disabled' : '') + ' class="w-full btn-checkout gokwik-checkout py-4 text-xs font-semibold text-center block ' + (isSyncing ? 'pointer-events-none opacity-60' : '') + '">' + (isSyncing ? 'UPDATING BAG...' : 'PROCEED TO CHECKOUT') + '</button>' +
       '</form>' +
       '<div class="mt-2.5 text-center font-mono text-[11px] text-graphite">UPI, Cards &amp; NetBanking · Dispatches within 24 hrs</div>';
   }
@@ -834,6 +834,7 @@
     else if (action === 'toggle-acc') { window.mqToggleAccordion(trigger); }
     else if (action === 'set-tone') { window.mqSetSkinTone(trigger.getAttribute('data-tone-btn'), trigger); }
     else if (action === 'cycle-reel') { window.mqCycleMediaReel(trigger); }
+    else if (action === 'showcase-step') { window.mqSetShowcaseStep(Number(trigger.getAttribute('data-step'))); }
     else if (action === 'toggle-recover') { window.mqToggleRecover(trigger.getAttribute('data-recover-show') === 'true'); }
     else if (action === 'toggle-new-address') { const p = document.getElementById('address-new-panel'); if (p) p.classList.toggle('hidden'); }
     else if (action === 'toggle-edit-address') { const p = document.getElementById('address-edit-' + trigger.getAttribute('data-address-id')); if (p) p.classList.toggle('hidden'); }
@@ -924,6 +925,81 @@
     });
   }
 
+  window.mqSetShowcaseStep = function (stepIdx) {
+    document.querySelectorAll('[data-mq-action="showcase-step"]').forEach(function (btn) {
+      const active = Number(btn.getAttribute('data-step')) === stepIdx;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.classList.toggle('bg-parchment', active);
+      btn.classList.toggle('text-ink', active);
+      btn.classList.toggle('font-bold', active);
+      btn.classList.toggle('bg-ink', !active);
+      btn.classList.toggle('text-parchment/85', !active);
+    });
+    document.querySelectorAll('[data-showcase-card]').forEach(function (card) {
+      const active = Number(card.getAttribute('data-showcase-card')) === stepIdx;
+      card.classList.toggle('hidden', !active);
+      card.classList.toggle('flex', active);
+    });
+  };
+
+  function setAutoTab(wrap, idx, userTriggered) {
+    const tabs = wrap.querySelectorAll('[data-mq-tab]');
+    const frames = wrap.querySelectorAll('[data-tab-frame]');
+    const heroVid = wrap.querySelector('[data-tab-video]');
+    tabs.forEach(function (t) {
+      const active = Number(t.getAttribute('data-mq-tab')) === idx;
+      t.classList.toggle('is-active', active);
+    });
+    if (heroVid) {
+      // Hero keeps smooth continuous film unless user explicitly inspects a chapter still
+      const showStill = Boolean(userTriggered && idx > 0);
+      heroVid.classList.toggle('opacity-100', !showStill);
+      heroVid.classList.toggle('opacity-0', showStill);
+      frames.forEach(function (f) {
+        const match = showStill && Number(f.getAttribute('data-tab-frame')) === idx;
+        f.classList.toggle('opacity-100', match);
+        f.classList.toggle('opacity-0', !match);
+      });
+    } else {
+      frames.forEach(function (f) {
+        const match = Number(f.getAttribute('data-tab-frame')) === idx;
+        f.classList.toggle('opacity-100', match);
+        f.classList.toggle('opacity-0', !match);
+        f.classList.toggle('pointer-events-none', !match);
+        if (f.tagName === 'VIDEO') {
+          if (match) f.play().catch(function () {});
+          else f.pause();
+        }
+      });
+    }
+    wrap.setAttribute('data-tab-current', String(idx));
+  }
+
+  function initAutoTabs() {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-mq-auto-tabs]').forEach(function (wrap) {
+      const tabs = wrap.querySelectorAll('[data-mq-tab]');
+      if (!tabs.length) return;
+      const ms = Number(wrap.getAttribute('data-tab-interval')) || 4500;
+      let timer = null;
+      const startLoop = function () {
+        if (reduced || timer) return;
+        timer = setInterval(function () {
+          const cur = Number(wrap.getAttribute('data-tab-current') || '0');
+          setAutoTab(wrap, (cur + 1) % tabs.length, false);
+        }, ms);
+      };
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          if (timer) { clearInterval(timer); timer = null; }
+          setAutoTab(wrap, Number(tab.getAttribute('data-mq-tab')), true);
+        });
+      });
+      setAutoTab(wrap, 0, false);
+      startLoop();
+    });
+  }
+
   window.mqToggleRecover = function (show) {
     const login = document.getElementById('customer-login-panel');
     const recover = document.getElementById('customer-recover-panel');
@@ -935,6 +1011,7 @@
     const gfonts = document.getElementById('mq-gfonts-css');
     if (gfonts && gfonts.media !== 'all') gfonts.media = 'all';
     initMediaReels();
+    initAutoTabs();
     if (window.location.hash === '#recover') window.mqToggleRecover(true);
     const drawer = document.getElementById('cart-drawer');
     if (drawer) drawer.addEventListener('click', handleDrawerClick);

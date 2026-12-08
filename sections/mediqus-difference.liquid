@@ -4,52 +4,49 @@
 {%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
 
 <section class="border-b border-ink bg-parchment">
-  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
-    <!-- Left Apothecary Amber OBJECTIVE Block -->
-    <div class="lg:col-span-5 bg-amberpharma text-purewhite p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-ink">
+    <div class="lg:col-span-5 bg-amberpharma text-purewhite p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between">
       <div>
-        <div class="flex items-start justify-between gap-4 mb-6">
-          <div class="font-mono text-[11px] font-bold tracking-[0.14em] text-sand">03 // OBJECTIVE</div>
-          <!-- Registration Crosshair Graphic -->
-          <svg width="36" height="36" viewBox="0 0 36 36" class="text-sand/75 shrink-0" aria-hidden="true">
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <div class="font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.14em] text-sand">03 // FORMULATION ARCHITECTURE</div>
+          <svg width="28" height="28" viewBox="0 0 36 36" class="text-sand/75 shrink-0" aria-hidden="true">
             <path d="M2 8V2H8M28 2H34V8M34 28V34H28M8 34H2V28" fill="none" stroke="currentColor" stroke-width="1.5"/>
             <line x1="18" y1="8" x2="18" y2="28" stroke="currentColor" stroke-width="1.2"/>
             <line x1="8" y1="18" x2="28" y2="18" stroke="currentColor" stroke-width="1.2"/>
           </svg>
         </div>
 
-        <h2 class="font-condensed font-display mq-h2 text-purewhite mb-4">
+        <h2 class="font-condensed font-display mq-h2 text-purewhite mb-3">
           WHY TYPICAL FORMULAS FAIL REAL HEAT.
         </h2>
-        <p class="text-sm text-purewhite/90 leading-relaxed max-w-md mb-8">
-          Most daily skincare relies on silicone slip or aggressive sulfates that feel acceptable indoors, then break down under noon sun and humidity.
+        <p class="text-xs sm:text-sm text-purewhite/90 leading-relaxed max-w-md mb-6">
+          Most daily skincare relies on silicone slip or aggressive sulfates that break down under midday humidity.
         </p>
       </div>
 
-      <button type="button" data-mq-action="add-duo" class="w-full sm:w-auto bg-purewhite text-ink border border-ink hover:bg-sand font-mono font-bold uppercase tracking-[0.08em] px-7 min-h-[52px] text-xs flex items-center justify-between gap-4 transition-colors">
+      <button type="button" data-mq-action="add-duo" class="w-full sm:w-auto bg-purewhite text-ink border border-ink hover:bg-sand font-mono font-bold uppercase tracking-[0.08em] px-6 min-h-[46px] text-xs flex items-center justify-between gap-4 transition-colors">
         <span>START WITH THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</span>
-        <span>→</span>
+        <span class="text-amberpharma">01 + 02</span>
       </button>
     </div>
 
-    <!-- Right Comparative Engineering Matrix -->
-    <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center bg-purewhite">
-      <div class="grid grid-cols-2 pb-3 border-b-2 border-ink font-mono text-[11px] font-bold tracking-[0.12em] uppercase">
-        <span class="text-graphite">CONVENTIONAL SHORTCUT</span>
-        <span class="text-ink pl-4 sm:pl-6">MEDIQUS ARCHITECTURE</span>
+    <div class="lg:col-span-7 p-4 sm:p-8 lg:p-10 flex flex-col justify-center bg-purewhite">
+      <div class="grid grid-cols-2 pb-2.5 border-b-2 border-ink font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.1em] uppercase">
+        <span class="text-graphite">CONVENTIONAL</span>
+        <span class="text-ink pl-3 sm:pl-6">MEDIQUS STANDARD</span>
       </div>
       <div class="divide-y divide-hairline">
-        <div class="grid grid-cols-2 py-5 gap-4 sm:gap-6">
-          <div class="text-xs sm:text-sm text-graphite leading-relaxed">Occlusive silicone slip that traps perspiration and pills during reapplication.</div>
-          <div class="text-xs sm:text-sm text-ink font-medium pl-4 sm:pl-6 border-l border-ink/20 leading-relaxed">Refined bio-derived emollients allowing breathable pores and sweat release.</div>
+        <div class="grid grid-cols-2 py-3.5 sm:py-4 gap-3 sm:gap-6">
+          <div class="text-xs text-graphite leading-snug">Occlusive silicones that trap heat and pill.</div>
+          <div class="text-xs sm:text-sm text-ink font-medium pl-3 sm:pl-6 border-l border-ink/20 leading-snug">Breathable bio-emollients built for humid sweat release.</div>
         </div>
-        <div class="grid grid-cols-2 py-5 gap-4 sm:gap-6">
-          <div class="text-xs sm:text-sm text-graphite leading-relaxed">Ashen mineral film turning chalky grey-violet across deeper complexions.</div>
-          <div class="text-xs sm:text-sm text-ink font-medium pl-4 sm:pl-6 border-l border-ink/20 leading-relaxed">Refractive-matched modern organic filters vanishing invisibly in one blend.</div>
+        <div class="grid grid-cols-2 py-3.5 sm:py-4 gap-3 sm:gap-6">
+          <div class="text-xs text-graphite leading-snug">Ashen mineral haze on brown &amp; deep skin.</div>
+          <div class="text-xs sm:text-sm text-ink font-medium pl-3 sm:pl-6 border-l border-ink/20 leading-snug">Refractive-matched UV filters leaving zero grey cast.</div>
         </div>
-        <div class="grid grid-cols-2 py-5 gap-4 sm:gap-6">
-          <div class="text-xs sm:text-sm text-graphite leading-relaxed">Anionic sulfate stripping that compromises lipids and forces midday oil rebound.</div>
-          <div class="text-xs sm:text-sm text-ink font-medium pl-4 sm:pl-6 border-l border-ink/20 leading-relaxed">Amphoteric and glucoside cleansing removing filters gently in a single wash.</div>
+        <div class="grid grid-cols-2 py-3.5 sm:py-4 gap-3 sm:gap-6">
+          <div class="text-xs text-graphite leading-snug">Sulfate stripping triggering oil rebound.</div>
+          <div class="text-xs sm:text-sm text-ink font-medium pl-3 sm:pl-6 border-l border-ink/20 leading-snug">Amino-glucoside wash resetting acid mantle at pH 5.5.</div>
         </div>
       </div>
     </div>
