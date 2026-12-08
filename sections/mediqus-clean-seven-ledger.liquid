@@ -1,69 +1,55 @@
-<section class="mq-grid-bg text-parchment border-b border-ink">
-  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center border-x border-parchment/15">
-    <div class="lg:col-span-5 p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-parchment/15 flex flex-col justify-between">
+{%- assign mq_sunscreen = all_products['daily-shield'] -%}
+{%- assign mq_cleanser = all_products['balancing-cleanser'] -%}
+{%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
+{%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
+
+<section class="bg-linen text-ink border-b border-ink">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12 border-x border-ink items-stretch">
+
+    <!-- Human Brand / Studio Anchor Portrait (4:5 Drop-In Slot for Brand Face / Shoot) -->
+    <div class="md:col-span-5 lg:col-span-5 bg-sand border-b md:border-b-0 md:border-r border-ink overflow-hidden">
+      <div class="aspect-[4/5] md:h-full w-full relative">
+        <img src="{{ 'brand-face-portrait.jpg' | asset_url }}"
+             width="1000" height="1250"
+             alt="Behind MEDIQUS — calm clinical daily formulations on sunlit stone"
+             loading="lazy" decoding="async"
+             class="w-full h-full object-cover">
+        <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-ink text-parchment font-mono text-[9px] tracking-[0.12em]">
+          BEHIND THE SYSTEM // CLEAN_07
+        </span>
+      </div>
+    </div>
+
+    <!-- Concise Credibility Anchor (2 Short Lines, Zero Reading Bloat) -->
+    <div class="md:col-span-7 lg:col-span-7 p-6 sm:p-10 lg:p-14 bg-parchment flex flex-col justify-between gap-6">
       <div>
-        <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-brass font-bold mb-2">04 // CLEAN SEVEN™ AUDIT</div>
-        <h2 class="font-condensed font-display mq-h2 text-parchment mb-3">
-          WHAT WE LEAVE OUT IS JUST AS INTENTIONAL.
+        <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-amberpharma font-bold mb-3">
+          04 // BUILT FOR INDIAN HUMIDITY
+        </div>
+        <h2 class="font-condensed font-display mq-h1 text-ink mb-4">
+          CALM FORMULAS.<br>ZERO NOISE.
         </h2>
-        <p class="text-xs sm:text-sm text-parchment/85 leading-relaxed mb-5 max-w-md">
-          Seven common shortcuts excluded from every bottle—clinical UV &amp; barrier performance with zero compromise.
+        <p class="text-sm sm:text-base text-graphite leading-relaxed max-w-lg">
+          We launched with just two essentials because consistency beats ten-step hype. Every batch is patch-tested, silicone-free, fragrance-free, and engineered for real climate durability.
         </p>
       </div>
-      <div>
-        <a href="/pages/philosophy" class="border border-parchment/80 text-parchment hover:bg-brass hover:border-brass hover:text-ink font-mono text-xs font-bold tracking-[0.1em] px-5 min-h-[44px] transition-colors inline-flex items-center">
-          READ FULL MANIFESTO
+
+      <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-hairline">
+        <button type="button" data-mq-action="add-duo" class="btn-checkout px-6 min-h-[48px] text-xs">
+          START THE 2-STEP ROUTINE — {{ duo_price_paise | money_without_trailing_zeros }}
+        </button>
+        <a href="/pages/philosophy" class="btn-secondary px-5 min-h-[48px] text-xs inline-flex items-center">
+          OUR PHILOSOPHY
         </a>
       </div>
     </div>
 
-    <div class="lg:col-span-7 p-4 sm:p-8 lg:p-10">
-      <div class="bg-parchment text-ink border border-parchment">
-        <div class="divide-y divide-hairline">
-          <a href="/pages/philosophy#clean-seven-row-01" class="w-full px-4 sm:px-6 py-2.5 sm:py-3.5 text-left ledger-row group grid grid-cols-[1.75rem_1fr] sm:grid-cols-[2.25rem_215px_1fr] items-center gap-x-3 gap-y-0.5">
-            <span class="font-mono text-[11px] tracking-widest text-graphite group-hover:text-amberpharma font-bold">01</span>
-            <span class="font-mono text-[11px] sm:text-xs font-bold text-ink">NO <span class="strike">SILICONES</span></span>
-            <span class="col-start-2 sm:col-start-auto text-[11px] sm:text-xs text-graphite leading-snug">No occlusive slip shortcuts.</span>
-          </a>
-          <a href="/pages/philosophy#clean-seven-row-02" class="w-full px-4 sm:px-6 py-2.5 sm:py-3.5 text-left ledger-row group grid grid-cols-[1.75rem_1fr] sm:grid-cols-[2.25rem_215px_1fr] items-center gap-x-3 gap-y-0.5">
-            <span class="font-mono text-[11px] tracking-widest text-graphite group-hover:text-amberpharma font-bold">02</span>
-            <span class="font-mono text-[11px] sm:text-xs font-bold text-ink">NO <span class="strike">PEGS &amp; DERIVATIVES</span></span>
-            <span class="col-start-2 sm:col-start-auto text-[11px] sm:text-xs text-graphite leading-snug">Modern emulsification without legacy compromise.</span>
-          </a>
-          <a href="/pages/philosophy#clean-seven-row-03" class="w-full px-4 sm:px-6 py-2.5 sm:py-3.5 text-left ledger-row group grid grid-cols-[1.75rem_1fr] sm:grid-cols-[2.25rem_215px_1fr] items-center gap-x-3 gap-y-0.5">
-            <span class="font-mono text-[11px] tracking-widest text-graphite group-hover:text-amberpharma font-bold">03</span>
-            <span class="font-mono text-[11px] sm:text-xs font-bold text-ink">NO <span class="strike">PARABENS</span></span>
-            <span class="col-start-2 sm:col-start-auto text-[11px] sm:text-xs text-graphite leading-snug">Targeted preservation matched to pH.</span>
-          </a>
-          <a href="/pages/philosophy#clean-seven-row-04" class="w-full px-4 sm:px-6 py-2.5 sm:py-3.5 text-left ledger-row group grid grid-cols-[1.75rem_1fr] sm:grid-cols-[2.25rem_215px_1fr] items-center gap-x-3 gap-y-0.5">
-            <span class="font-mono text-[11px] tracking-widest text-graphite group-hover:text-amberpharma font-bold">04</span>
-            <span class="font-mono text-[11px] sm:text-xs font-bold text-ink">NO <span class="strike">SULFATES (SLS / SLES)</span></span>
-            <span class="col-start-2 sm:col-start-auto text-[11px] sm:text-xs text-graphite leading-snug">Clean skin should never feel tight.</span>
-          </a>
-          <a href="/pages/philosophy#clean-seven-row-05" class="w-full px-4 sm:px-6 py-2.5 sm:py-3.5 text-left ledger-row group grid grid-cols-[1.75rem_1fr] sm:grid-cols-[2.25rem_215px_1fr] items-center gap-x-3 gap-y-0.5">
-            <span class="font-mono text-[11px] tracking-widest text-graphite group-hover:text-amberpharma font-bold">05</span>
-            <span class="font-mono text-[11px] sm:text-xs font-bold text-ink">NO <span class="strike">FRAGRANCE &amp; DYES</span></span>
-            <span class="col-start-2 sm:col-start-auto text-[11px] sm:text-xs text-graphite leading-snug">Zero perfume masking. Zero decorative dyes.</span>
-          </a>
-          <a href="/pages/philosophy#clean-seven-row-06" class="w-full px-4 sm:px-6 py-2.5 sm:py-3.5 text-left ledger-row group grid grid-cols-[1.75rem_1fr] sm:grid-cols-[2.25rem_215px_1fr] items-center gap-x-3 gap-y-0.5">
-            <span class="font-mono text-[11px] tracking-widest text-graphite group-hover:text-amberpharma font-bold">06</span>
-            <span class="font-mono text-[11px] sm:text-xs font-bold text-ink">NO <span class="strike">ESSENTIAL OILS</span></span>
-            <span class="col-start-2 sm:col-start-auto text-[11px] sm:text-xs text-graphite leading-snug">Natural does not automatically mean gentle.</span>
-          </a>
-          <a href="/pages/philosophy#clean-seven-row-07" class="w-full px-4 sm:px-6 py-2.5 sm:py-3.5 text-left ledger-row group grid grid-cols-[1.75rem_1fr] sm:grid-cols-[2.25rem_215px_1fr] items-center gap-x-3 gap-y-0.5">
-            <span class="font-mono text-[11px] tracking-widest text-graphite group-hover:text-amberpharma font-bold">07</span>
-            <span class="font-mono text-[11px] sm:text-xs font-bold text-ink">NO <span class="strike">DRYING ALCOHOLS</span></span>
-            <span class="col-start-2 sm:col-start-auto text-[11px] sm:text-xs text-graphite leading-snug">Fast set without lipid dehydration.</span>
-          </a>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "MEDIQUS Clean Seven Audit",
+  "name": "MEDIQUS Brand Anchor",
   "settings": []
 }
 {% endschema %}

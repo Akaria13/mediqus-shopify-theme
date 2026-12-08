@@ -7,46 +7,46 @@
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-wrap items-end justify-between gap-3 pb-4 mb-5 sm:mb-7 border-b border-parchment/20">
       <div>
-        <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-brass font-bold mb-1">01 // AM → PM FORMULATIONS</div>
-        <h2 class="font-condensed font-display mq-h2 text-parchment">THE TWO-STEP SYSTEM</h2>
+        <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-brass font-bold mb-1">01 // THE TWO-STEP ANSWER</div>
+        <h2 class="font-condensed font-display mq-h2 text-parchment">PROTECT BY DAY. RESET BY NIGHT.</h2>
       </div>
-      <span class="font-mono text-[10px] sm:text-xs text-parchment/80">PAIR BOTH FOR ₹{{ settings.duo_discount_inr | default: 199 }} DUO SAVINGS</span>
+      <span class="font-mono text-[10px] sm:text-xs text-parchment/80">DESIGNED TO WORK TOGETHER · SAVE ₹{{ settings.duo_discount_inr | default: 199 }}</span>
     </div>
 
-    <!-- Mobile (<768px) Segmented Step Switcher (Fits Both Steps in 1 Screen Height) -->
+    <!-- Mobile (<768px) Segmented Switcher -->
     <div class="grid grid-cols-2 border border-parchment/35 mb-4 md:hidden font-mono text-[10px] tracking-[0.08em]">
       <button type="button" data-mq-action="showcase-step" data-step="0" aria-pressed="true"
               class="py-3 px-3 text-left bg-parchment text-ink font-bold border-r border-parchment/35 transition-colors">
-        <span class="block text-[9px] text-amberpharma">01 · AM</span>
-        <span class="block truncate">DAILY SHIELD · {{ s_var.price | default: 129900 | money_without_trailing_zeros }}</span>
+        <span class="block text-[9px] text-amberpharma">AM // PROTECT</span>
+        <span class="block truncate">01 SHIELD · {{ s_var.price | default: 129900 | money_without_trailing_zeros }}</span>
       </button>
       <button type="button" data-mq-action="showcase-step" data-step="1" aria-pressed="false"
               class="py-3 px-3 text-left bg-ink text-parchment/85 transition-colors">
-        <span class="block text-[9px] text-brass">02 · PM</span>
-        <span class="block truncate">CLEANSER · {{ c_var.price | default: 99900 | money_without_trailing_zeros }}</span>
+        <span class="block text-[9px] text-brass">PM // RESET</span>
+        <span class="block truncate">02 CLEANSER · {{ c_var.price | default: 99900 | money_without_trailing_zeros }}</span>
       </button>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 mq-fold-split gap-5 lg:gap-8">
-      <!-- Dossier 01: Alabaster White Card + Kinetic Video/Texture Hover -->
+      <!-- Dossier 01: AM Answer -->
       <article data-showcase-card="0" class="bg-parchment text-ink border border-parchment/80 flex flex-col justify-between">
         <div>
           <div class="px-4 sm:px-5 py-3 sm:py-4 border-b border-ink flex items-end justify-between gap-4 bg-purewhite">
             <div class="flex items-end gap-3">
               <span class="font-condensed font-extrabold text-5xl sm:text-6xl leading-[0.8] text-ink">01</span>
               <div class="font-mono text-[10px] tracking-[0.12em] text-graphite pb-0.5">
-                <div class="font-bold text-ink">SHIELD &amp; PROTECT</div>
+                <div class="font-bold text-ink">MORNING SHIELD</div>
                 <div>50 ML AIRLESS PUMP</div>
               </div>
             </div>
-            <span class="font-mono text-[10px] border border-ink px-2 py-0.5 font-bold text-ink">SPF 50+</span>
+            <span class="font-mono text-[10px] border border-ink px-2 py-0.5 font-bold text-ink">SPF 50+ PA++++</span>
           </div>
 
           <div class="mq-reel-stage relative bg-linen border-b border-ink overflow-hidden aspect-[4/3]"
                data-mq-reel
                data-caption-0="01 / VESSEL"
-               data-caption-1="02 / TEXTURE · 45S MATTE"
-               data-caption-2="03 / SKIN PROOF · 0% CAST">
+               data-caption-1="02 / 45S SATIN DRY-DOWN"
+               data-caption-2="03 / DAYLIGHT · 0% CAST">
             <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="block relative w-full h-full focus:outline-none">
               <img src="{{ 'showcase-daily-shield.webp' | asset_url }}"
                    srcset="{{ 'showcase-daily-shield-720.webp' | asset_url }} 720w, {{ 'showcase-daily-shield.webp' | asset_url }} 1200w"
@@ -60,13 +60,13 @@
                    srcset="{{ 'daily-shield-texture-640.webp' | asset_url }} 640w, {{ 'daily-shield-texture.webp' | asset_url }} 1120w"
                    sizes="(min-width: 768px) 44vw, 94vw"
                    width="1120" height="836"
-                   alt="Daily Shield featherlight satin-matte texture macro"
+                   alt="Daily Shield weightless satin-matte emulsion macro"
                    loading="lazy" decoding="async"
                    data-reel-frame="1"
                    class="mq-reel-beat-a absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out opacity-0">
               <img src="{{ 'ugc-sunlight-skin.jpg' | asset_url }}"
                    width="1120" height="840"
-                   alt="Unretouched Fitzpatrick IV zero white cast real skin application"
+                   alt="Real sunlight Fitzpatrick IV finish with zero white cast"
                    loading="lazy" decoding="async"
                    data-reel-frame="2"
                    class="mq-reel-beat-b absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out opacity-0">
@@ -79,9 +79,9 @@
             <span data-reel-caption class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 bg-purewhite/90 text-ink border border-ink font-mono text-[9px] tracking-[0.12em] uppercase">
               01 / VESSEL
             </span>
-            <button type="button" data-mq-action="cycle-reel" aria-label="Toggle Daily Shield video and texture preview"
+            <button type="button" data-mq-action="cycle-reel" aria-label="Toggle Daily Shield texture and real-skin preview"
                     class="absolute bottom-3 right-3 z-10 px-2.5 py-1.5 bg-purewhite/95 hover:bg-ink hover:text-purewhite text-ink border border-ink font-mono text-[9px] font-bold tracking-[0.1em] uppercase transition-colors">
-              PLAY MOTION
+              TEXTURE VIEW
             </button>
             <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-ink/15">
               <span data-reel-progress class="block h-full w-0 bg-amberpharma transition-all duration-300"></span>
@@ -93,7 +93,7 @@
               <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="hover:text-amberpharma transition-colors">DAILY SHIELD SPF 50+</a>
             </h3>
             <p class="text-xs sm:text-sm text-graphite leading-relaxed">
-              45-second breathable satin-matte fluid built to survive midday sweat without silicone heaviness or chalky cast.
+              Ends heavy afternoon sheen and grey cast—sets in 45 seconds cleanly under 38°C+ sun.
             </p>
           </div>
         </div>
@@ -117,25 +117,25 @@
         </div>
       </article>
 
-      <!-- Dossier 02: Dark Espresso Card (Hidden behind mobile toggle on <768px; always side-by-side md+) -->
+      <!-- Dossier 02: PM Answer (Equal Visual Authority) -->
       <article data-showcase-card="1" class="hidden md:flex bg-[#24201C] text-parchment border border-parchment/30 flex-col justify-between">
         <div>
           <div class="px-4 sm:px-5 py-3 sm:py-4 border-b border-parchment/20 flex items-end justify-between gap-4 bg-ink">
             <div class="flex items-end gap-3">
               <span class="font-condensed font-extrabold text-5xl sm:text-6xl leading-[0.8] text-brass">02</span>
               <div class="font-mono text-[10px] tracking-[0.12em] text-parchment/80 pb-0.5">
-                <div class="font-bold text-parchment">WASH &amp; RESET</div>
+                <div class="font-bold text-parchment">EVENING RESET</div>
                 <div>150 ML APOTHECARY PUMP</div>
               </div>
             </div>
-            <span class="font-mono text-[10px] border border-parchment/35 px-2 py-0.5 text-parchment/90">pH 5.5</span>
+            <span class="font-mono text-[10px] border border-parchment/35 px-2 py-0.5 text-parchment/90">pH 5.5 · BARRIER SAFE</span>
           </div>
 
           <div class="mq-reel-stage relative bg-ink border-b border-parchment/20 overflow-hidden aspect-[4/3]"
                data-mq-reel
                data-caption-0="01 / VESSEL"
-               data-caption-1="02 / GEL TEXTURE"
-               data-caption-2="03 / IN-USE · pH 5.5">
+               data-caption-1="02 / CUSHIONED GEL"
+               data-caption-2="03 / 1-RINSE CLEAN">
             <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="block relative w-full h-full focus:outline-none">
               <img src="{{ 'showcase-balancing-cleanser.webp' | asset_url }}"
                    srcset="{{ 'showcase-balancing-cleanser-720.webp' | asset_url }} 720w, {{ 'showcase-balancing-cleanser.webp' | asset_url }} 1200w"
@@ -157,7 +157,7 @@
                    srcset="{{ 'balancing-cleanser-skin-640.webp' | asset_url }} 640w, {{ 'balancing-cleanser-skin.webp' | asset_url }} 1120w"
                    sizes="(min-width: 768px) 44vw, 94vw"
                    width="1120" height="836"
-                   alt="Balancing Cleanser real skin single-rinse application by stone basin"
+                   alt="Balancing Cleanser gentle single-rinse application by stone basin"
                    loading="lazy" decoding="async"
                    data-reel-frame="2"
                    class="mq-reel-beat-b absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out opacity-0">
@@ -170,9 +170,9 @@
             <span data-reel-caption class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 bg-ink/90 text-parchment border border-parchment/35 font-mono text-[9px] tracking-[0.12em] uppercase">
               01 / VESSEL
             </span>
-            <button type="button" data-mq-action="cycle-reel" aria-label="Toggle Balancing Cleanser video and skin wash preview"
+            <button type="button" data-mq-action="cycle-reel" aria-label="Toggle Balancing Cleanser texture and skin wash preview"
                     class="absolute bottom-3 right-3 z-10 px-2.5 py-1.5 bg-ink/95 hover:bg-parchment hover:text-ink text-parchment border border-parchment/45 font-mono text-[9px] font-bold tracking-[0.1em] uppercase transition-colors">
-              PLAY MOTION
+              TEXTURE VIEW
             </button>
             <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-parchment/15">
               <span data-reel-progress class="block h-full w-0 bg-brass transition-all duration-300"></span>
@@ -184,7 +184,7 @@
               <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="hover:text-brass transition-colors">BALANCING CLEANSER</a>
             </h3>
             <p class="text-xs sm:text-sm text-parchment/80 leading-relaxed">
-              Sulfate-free cushioned gel matrix lifting photostable UV filters and urban sebum in one wash with zero barrier rebound.
+              Dissolves photostable SPF filters and sweat in one gentle wash—zero sulfate stripping or tight rebound.
             </p>
           </div>
         </div>

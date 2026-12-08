@@ -942,36 +942,52 @@
     });
   };
 
-  function setAutoTab(wrap, idx, userTriggered) {
+  function bindVideoReveal(vid) {
+    if (!vid || vid._mqRevealBound) return;
+    vid._mqRevealBound = true;
+    const reveal = function () {
+      if (vid.readyState >= 2) {
+        vid.classList.remove('opacity-0');
+        vid.classList.add('opacity-100');
+      }
+    };
+    vid.addEventListener('playing', reveal);
+    vid.addEventListener('canplay', reveal);
+    vid.addEventListener('error', function () {
+      vid.classList.remove('opacity-100');
+      vid.classList.add('opacity-0');
+    });
+  }
+
+  function setAutoTab(wrap, idx) {
     const tabs = wrap.querySelectorAll('[data-mq-tab]');
     const frames = wrap.querySelectorAll('[data-tab-frame]');
-    const heroVid = wrap.querySelector('[data-tab-video]');
     tabs.forEach(function (t) {
       const active = Number(t.getAttribute('data-mq-tab')) === idx;
       t.classList.toggle('is-active', active);
+      const bar = t.querySelector('[data-tab-bar]');
+      if (bar && active) {
+        bar.style.animation = 'none';
+        void bar.offsetWidth;
+        bar.style.animation = '';
+      }
     });
-    if (heroVid) {
-      // Hero keeps smooth continuous film unless user explicitly inspects a chapter still
-      const showStill = Boolean(userTriggered && idx > 0);
-      heroVid.classList.toggle('opacity-100', !showStill);
-      heroVid.classList.toggle('opacity-0', showStill);
-      frames.forEach(function (f) {
-        const match = showStill && Number(f.getAttribute('data-tab-frame')) === idx;
-        f.classList.toggle('opacity-100', match);
-        f.classList.toggle('opacity-0', !match);
-      });
-    } else {
-      frames.forEach(function (f) {
-        const match = Number(f.getAttribute('data-tab-frame')) === idx;
-        f.classList.toggle('opacity-100', match);
-        f.classList.toggle('opacity-0', !match);
-        f.classList.toggle('pointer-events-none', !match);
-        if (f.tagName === 'VIDEO') {
-          if (match) f.play().catch(function () {});
-          else f.pause();
+    frames.forEach(function (f) {
+      const match = Number(f.getAttribute('data-tab-frame')) === idx;
+      f.classList.toggle('opacity-100', match);
+      f.classList.toggle('opacity-0', !match);
+      f.classList.toggle('pointer-events-none', !match);
+      const vid = f.tagName === 'VIDEO' ? f : f.querySelector('video');
+      if (vid) {
+        bindVideoReveal(vid);
+        if (match) {
+          if (vid.readyState === 0) vid.load();
+          vid.play().catch(function () {});
+        } else {
+          vid.pause();
         }
-      });
-    }
+      }
+    });
     wrap.setAttribute('data-tab-current', String(idx));
   }
 
@@ -986,16 +1002,17 @@
         if (reduced || timer) return;
         timer = setInterval(function () {
           const cur = Number(wrap.getAttribute('data-tab-current') || '0');
-          setAutoTab(wrap, (cur + 1) % tabs.length, false);
+          setAutoTab(wrap, (cur + 1) % tabs.length);
         }, ms);
       };
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
           if (timer) { clearInterval(timer); timer = null; }
-          setAutoTab(wrap, Number(tab.getAttribute('data-mq-tab')), true);
+          setAutoTab(wrap, Number(tab.getAttribute('data-mq-tab')));
+          startLoop();
         });
       });
-      setAutoTab(wrap, 0, false);
+      setAutoTab(wrap, 0);
       startLoop();
     });
   }

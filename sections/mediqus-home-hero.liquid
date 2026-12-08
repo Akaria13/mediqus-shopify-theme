@@ -9,49 +9,57 @@
 <section class="border-b border-ink bg-parchment text-ink">
   <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12 border-x border-ink mq-hero-shell">
 
-    <!-- MEDIA COLUMN (Mobile/Duo first for immediate visual context; Desktop right 6 cols) -->
+    <!-- MEDIA COLUMN: Synchronized 3-Chapter Auto-Slider with Always-Painted Poster Images + Layering MP4s -->
     <div class="order-1 md:order-2 md:col-span-6 lg:col-span-7 bg-linen relative overflow-hidden border-b md:border-b-0 md:border-l border-ink mq-hero-media flex flex-col justify-end"
          data-mq-auto-tabs data-tab-interval="4500">
 
-      <!-- Default Continuous Auto-Playing Aesop × Typology Editorial Video -->
-      <video autoplay muted loop playsinline preload="metadata"
-             poster="{{ 'daily-duo-hero.jpg' | asset_url }}"
-             data-tab-video
-             class="w-full h-full object-cover absolute inset-0 transition-opacity duration-500 opacity-100">
-        {%- if section.settings.hero_video_url != blank -%}
-          <source src="{{ section.settings.hero_video_url | escape }}" type="video/mp4">
-        {%- endif -%}
-        <source src="{{ 'mediqus-hero-film.mp4' | asset_url }}" type="video/mp4">
-      </video>
+      <!-- Chapter 0: Two Vessels Studio (AM + PM Together) -->
+      <div data-tab-frame="0" class="absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
+        <img src="{{ 'daily-duo-hero.webp' | asset_url }}"
+             srcset="{{ 'daily-duo-hero-720.webp' | asset_url }} 720w, {{ 'daily-duo-hero.webp' | asset_url }} 1440w"
+             sizes="(min-width: 768px) 55vw, 100vw"
+             width="1440" height="804"
+             alt="MEDIQUS 01 Daily Shield SPF 50+ and 02 Balancing Cleanser pH 5.5 on travertine"
+             loading="eager" fetchpriority="high" decoding="sync"
+             class="w-full h-full object-cover">
+        <video autoplay muted loop playsinline preload="metadata"
+               class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none">
+          <source src="{{ section.settings.hero_video_url | default: 'mediqus-hero-film.mp4' | asset_url }}" type="video/mp4">
+        </video>
+      </div>
 
-      <!-- Individual Chapter Stills (Shown on manual chapter tap or zero-video fallback) -->
-      <img src="{{ 'daily-duo-hero.webp' | asset_url }}"
-           srcset="{{ 'daily-duo-hero-720.webp' | asset_url }} 720w, {{ 'daily-duo-hero.webp' | asset_url }} 1440w"
-           sizes="(min-width: 768px) 55vw, 100vw"
-           width="1440" height="804"
-           alt="MEDIQUS 01 Daily Shield SPF 50+ and 02 Balancing Cleanser pH 5.5 on travertine"
-           loading="eager" fetchpriority="high" decoding="sync"
-           data-tab-frame="0"
-           class="absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500">
-      <img src="{{ 'hero-ritual-hand.jpg' | asset_url }}"
-           width="1200" height="675"
-           alt="Daily Shield weightless emulsion application beside amber glass cleanser"
-           loading="lazy" decoding="async"
-           data-tab-frame="1"
-           class="absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500">
-      <img src="{{ 'ugc-sunlight-skin.jpg' | asset_url }}"
-           width="1120" height="840"
-           alt="Breathable satin-matte SPF 50+ finish in direct daylight with zero white cast"
-           loading="lazy" decoding="async"
-           data-tab-frame="2"
-           class="absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500">
+      <!-- Chapter 1: Texture & Two-Bottle Application -->
+      <div data-tab-frame="1" class="absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
+        <img src="{{ 'hero-ritual-hand.jpg' | asset_url }}"
+             width="1200" height="675"
+             alt="Weightless satin-matte emulsion texture beside amber glass Balancing Cleanser"
+             loading="eager" decoding="async"
+             class="w-full h-full object-cover">
+        <video muted loop playsinline preload="none"
+               class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none">
+          <source src="{{ 'mediqus-dosage-ugc.mp4' | asset_url }}" type="video/mp4">
+        </video>
+      </div>
 
-      <!-- Subtle Minimal Chapter Bar (Zero Slider Arrows) -->
+      <!-- Chapter 2: Real Daylight Zero White Cast -->
+      <div data-tab-frame="2" class="absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
+        <img src="{{ 'ugc-sunlight-skin.jpg' | asset_url }}"
+             width="1120" height="840"
+             alt="Unretouched Fitzpatrick IV daylight skin with breathable zero-cast finish"
+             loading="eager" decoding="async"
+             class="w-full h-full object-cover">
+        <video muted loop playsinline preload="none"
+               class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none">
+          <source src="{{ 'mediqus-sunlight-ugc.mp4' | asset_url }}" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- Synced Hairline Progress Tabs (Zero Outdated Arrows) -->
       <div class="relative z-10 bg-ink/85 backdrop-blur-sm text-parchment border-t border-parchment/20 grid grid-cols-3 divide-x divide-parchment/15 font-mono text-[9.5px] sm:text-[10px] tracking-[0.08em]">
         <button type="button" data-mq-tab="0"
                 class="is-active relative px-2.5 sm:px-4 py-2.5 text-left uppercase transition-colors hover:text-brass focus:outline-none">
-          <span class="block text-parchment/65 text-[8.5px]">01 // STUDIO</span>
-          <span class="font-bold text-parchment truncate block">TWO VESSELS</span>
+          <span class="block text-parchment/65 text-[8.5px]">01 // SYSTEM</span>
+          <span class="font-bold text-parchment truncate block">AM + PM DUO</span>
           <span data-tab-bar class="absolute bottom-0 left-0 h-[2px] w-0 bg-brass"></span>
         </button>
         <button type="button" data-mq-tab="1"
@@ -69,30 +77,30 @@
       </div>
     </div>
 
-    <!-- EDITORIAL TYPOGRAPHY & PRIMARY ACTION (Mobile bottom above-fold; Desktop left 6/5 cols) -->
+    <!-- CURIOSITY / QUESTION-LED EDITORIAL LOCKUP -->
     <div class="order-2 md:order-1 md:col-span-6 lg:col-span-5 p-4 xs:p-5 sm:p-8 lg:p-10 flex flex-col justify-between gap-4 sm:gap-6 bg-parchment">
       <div>
-        <div class="flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-amberpharma font-bold pb-2.5 sm:pb-3 border-b border-hairline mb-3 sm:mb-6">
+        <div class="flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-amberpharma font-bold pb-2.5 sm:pb-3 border-b border-hairline mb-3 sm:mb-5">
           <span>DAILY SYSTEM // 01 + 02</span>
           <span class="text-graphite font-normal">SPF 50+ · pH 5.5</span>
         </div>
 
         <h1 class="font-condensed font-display mq-hero-word text-ink mb-2.5 sm:mb-4">
-          CLINICAL RIGOR.<br>WEIGHTLESS WEAR.
+          GREASY SPF?<br>STRIPPED SKIN?<br>WHY SETTLE FOR EITHER?
         </h1>
 
-        <p class="text-xs sm:text-sm text-graphite leading-relaxed max-w-md mb-4 sm:mb-6">
-          Two calm barrier-first formulations engineered for Indian heat and humidity—broad-spectrum UVA/UVB protection with zero white cast and a single-wash amino cleanse.
+        <p class="text-xs sm:text-sm text-graphite leading-relaxed max-w-md mb-3 sm:mb-6">
+          High protection that melts in weightlessly every morning, paired with one calm wash that lifts it cleanly at night—built for real Indian heat.
         </p>
 
         <div class="hidden sm:grid grid-cols-2 gap-3 border-y border-hairline py-3 font-mono text-[10px] tracking-[0.06em] mb-2">
           <div>
-            <span class="block text-graphite">01 SHIELD</span>
-            <span class="font-bold text-ink">ISO 24444 · PA++++</span>
+            <span class="block text-graphite">01 MORNING ANSWER</span>
+            <span class="font-bold text-ink">ZERO WHITE CAST · 45S MATTE</span>
           </div>
           <div class="border-l border-hairline pl-3">
-            <span class="block text-graphite">02 CLEANSER</span>
-            <span class="font-bold text-ink">pH 5.5 · SULFATE-FREE</span>
+            <span class="block text-graphite">02 EVENING ANSWER</span>
+            <span class="font-bold text-ink">1-WASH LIFT · ZERO TIGHTNESS</span>
           </div>
         </div>
       </div>
@@ -101,7 +109,7 @@
         {%- if s_avail and c_avail -%}
           <div class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold mb-2">
             <span class="text-graphite">
-              DUO <span class="line-through ml-1">{{ duo_full_paise | money_without_trailing_zeros }}</span>
+              2-STEP DUO <span class="line-through ml-1">{{ duo_full_paise | money_without_trailing_zeros }}</span>
             </span>
             <span class="text-amberpharma">SAVE ₹{{ settings.duo_discount_inr | default: 199 }} AUTOMATICALLY</span>
           </div>
@@ -110,9 +118,9 @@
         <button type="button" data-mq-action="add-duo" class="w-full btn-checkout py-3.5 sm:py-4 px-5 text-xs flex items-center justify-between">
           <span>
             {%- if s_avail and c_avail -%}
-              SHOP DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}
+              SHOP THE 2-STEP DUO — {{ duo_price_paise | money_without_trailing_zeros }}
             {%- else -%}
-              EXPLORE THE DAILY SYSTEM
+              EXPLORE THE 2-STEP SYSTEM
             {%- endif -%}
           </span>
           <span class="font-mono text-[10px] tracking-[0.12em] text-brass">01 + 02</span>
