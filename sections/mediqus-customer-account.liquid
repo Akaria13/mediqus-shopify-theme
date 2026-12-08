@@ -1,0 +1,288 @@
+{%- assign mq_sunscreen = all_products['daily-shield'] -%}
+{%- assign mq_cleanser = all_products['balancing-cleanser'] -%}
+{%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
+{%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
+{%- assign use_preview = false -%}
+{%- if customer == blank -%}
+  {%- if request.design_mode or section.settings.preview_sample_data -%}
+    {%- assign use_preview = true -%}
+  {%- endif -%}
+{%- endif -%}
+
+<div class="border-b border-ink bg-purewhite">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] text-graphite">
+    <div>
+      <a href="{{ routes.root_url }}" class="hover:text-ink underline-offset-4 hover:underline">HOME</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink font-bold">ACCOUNT DOSSIER</span>
+    </div>
+    <a href="{{ routes.account_logout_url }}" class="text-ink font-bold hover:text-amberpharma underline underline-offset-4 transition-colors">SIGN OUT →</a>
+  </div>
+</div>
+
+<!-- Obsidian Espresso Member Telemetry Header -->
+<section class="mq-grid-bg text-parchment border-b border-ink">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pb-12">
+    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.14em] text-parchment/80 mb-2">
+      <span class="text-brass font-bold">01. DISPENSARY ACCOUNT{% if use_preview %} // DESIGN PREVIEW{% endif %}</span>
+      <span>
+        {%- if customer -%}
+          MEMBER // {{ customer.email | upcase | escape }}
+        {%- elsif use_preview -%}
+          MEMBER // AARAV.MEHTA@EXAMPLE.IN
+        {%- else -%}
+          MEMBER PORTAL
+        {%- endif -%}
+      </span>
+    </div>
+    <div class="mq-ruler border-t border-parchment/20 mb-8 relative flex items-center justify-center" aria-hidden="true">
+      <span class="font-mono text-[10px] text-parchment/70 bg-ink px-1">+</span>
+    </div>
+
+    <h1 class="font-condensed font-display mq-h1 text-parchment mb-8">
+      {%- if customer and customer.first_name != blank -%}
+        WELCOME BACK, {{ customer.first_name | upcase | escape }}.
+      {%- elsif use_preview -%}
+        WELCOME BACK, AARAV.
+      {%- else -%}
+        DISPENSARY ACCOUNT.
+      {%- endif -%}
+    </h1>
+
+    <div class="border border-parchment/20 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-parchment/20 bg-[#24201C]">
+      <div class="p-5">
+        <div class="font-mono text-[10px] tracking-[0.14em] text-parchment/80 mb-1.5"><span class="text-brass">[01]</span> DISPATCH RECORDS</div>
+        <div class="font-condensed font-bold text-3xl text-parchment price-nums">
+          {%- if customer -%}{{ customer.orders_count | default: 0 }}{%- elsif use_preview -%}2{%- else -%}0{%- endif -%}
+        </div>
+      </div>
+      <div class="p-5">
+        <div class="font-mono text-[10px] tracking-[0.14em] text-parchment/80 mb-1.5"><span class="text-brass">[02]</span> SAVED ADDRESSES</div>
+        <div class="font-condensed font-bold text-3xl text-parchment price-nums">
+          {%- if customer -%}{{ customer.addresses_count | default: 0 }}{%- elsif use_preview -%}1{%- else -%}0{%- endif -%}
+        </div>
+      </div>
+      <div class="p-5">
+        <div class="font-mono text-[10px] tracking-[0.14em] text-parchment/80 mb-1.5"><span class="text-brass">[03]</span> DAILY REGIME</div>
+        <div class="font-condensed font-bold text-3xl text-parchment uppercase">01 SHIELD + 02 WASH</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Asymmetric Order Ledger & Saved Address Terminal -->
+<section class="bg-parchment border-b border-ink">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-ink">
+    <!-- Left 8 Cols: Order History Ledger -->
+    <div class="lg:col-span-8 p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-ink">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-4 mb-6 border-b border-ink">
+        <div>
+          <div class="font-mono text-[11px] tracking-[0.14em] text-amberpharma font-bold mb-1">02 // DISPATCH &amp; ORDER LEDGER</div>
+          <h2 class="font-condensed font-bold text-3xl sm:text-4xl uppercase text-ink">ORDER HISTORY</h2>
+        </div>
+        <span class="font-mono text-xs text-graphite">
+          {%- if customer -%}{{ customer.orders_count | default: 0 }} TOTAL ORDERS{%- elsif use_preview -%}2 SAMPLE DISPATCHES{%- else -%}0 TOTAL ORDERS{%- endif -%}
+        </span>
+      </div>
+
+      {%- if customer -%}
+        {%- paginate customer.orders by 10 -%}
+          {%- if customer.orders.size > 0 -%}
+            <!-- Mobile Stacked Cards (< sm) -->
+            <div class="sm:hidden border border-ink bg-purewhite divide-y divide-ink font-mono text-xs">
+              {%- for order in customer.orders -%}
+                <a href="{{ order.customer_url }}" class="block p-4 hover:bg-parchment transition-colors">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-bold text-amberpharma underline underline-offset-4">{{ order.name }}</span>
+                    <span class="px-2 py-0.5 border border-ink bg-parchment text-[10px] font-bold uppercase">{{ order.fulfillment_status_label }}</span>
+                  </div>
+                  <div class="flex items-center justify-between text-graphite">
+                    <span>{{ order.created_at | time_tag: format: 'date' }} · {{ order.financial_status_label | upcase }}</span>
+                    <span class="font-bold text-ink price-nums">{{ order.total_net_amount | money_without_trailing_zeros }}</span>
+                  </div>
+                </a>
+              {%- endfor -%}
+            </div>
+
+            <!-- Desktop Order Ledger (sm+) -->
+            <div class="hidden sm:block border border-ink bg-purewhite overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-ink bg-linen font-mono text-[10px] tracking-[0.12em] uppercase text-ink">
+                    <th class="py-3.5 px-4 border-r border-hairline">ORDER</th>
+                    <th class="py-3.5 px-4 border-r border-hairline">DATE</th>
+                    <th class="py-3.5 px-4 border-r border-hairline">PAYMENT</th>
+                    <th class="py-3.5 px-4 border-r border-hairline">FULFILLMENT</th>
+                    <th class="py-3.5 px-4 text-right">TOTAL</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-hairline font-mono text-xs">
+                  {%- for order in customer.orders -%}
+                    <tr class="hover:bg-parchment transition-colors">
+                      <td class="py-4 px-4 border-r border-hairline font-bold">
+                        <a href="{{ order.customer_url }}" class="text-amberpharma underline underline-offset-4 hover:text-ink">{{ order.name }}</a>
+                      </td>
+                      <td class="py-4 px-4 border-r border-hairline text-graphite whitespace-nowrap">{{ order.created_at | time_tag: format: 'date' }}</td>
+                      <td class="py-4 px-4 border-r border-hairline text-ink uppercase">{{ order.financial_status_label }}</td>
+                      <td class="py-4 px-4 border-r border-hairline uppercase">
+                        <span class="inline-block px-2 py-0.5 border border-ink bg-parchment text-[10px] font-bold">{{ order.fulfillment_status_label }}</span>
+                      </td>
+                      <td class="py-4 px-4 text-right font-bold text-ink price-nums whitespace-nowrap">{{ order.total_net_amount | money_without_trailing_zeros }}</td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+
+            {%- if paginate.pages > 1 -%}
+              <nav class="mt-6 flex items-center justify-between font-mono text-xs" aria-label="Order pagination">
+                {%- if paginate.previous -%}
+                  <a href="{{ paginate.previous.url }}" class="btn-secondary px-4 py-2.5">← PREVIOUS</a>
+                {%- else -%}
+                  <span></span>
+                {%- endif -%}
+                <span class="text-graphite">PAGE {{ paginate.current_page }} OF {{ paginate.pages }}</span>
+                {%- if paginate.next -%}
+                  <a href="{{ paginate.next.url }}" class="btn-secondary px-4 py-2.5">NEXT →</a>
+                {%- else -%}
+                  <span></span>
+                {%- endif -%}
+              </nav>
+            {%- endif -%}
+          {%- else -%}
+            <div class="border border-ink bg-purewhite p-8 sm:p-10">
+              <div class="font-mono text-[10px] tracking-[0.14em] text-graphite mb-2">LEDGER EMPTY</div>
+              <h3 class="font-condensed font-bold text-3xl uppercase text-ink mb-2">NO DISPATCH RECORDS YET.</h3>
+              <p class="text-sm text-graphite leading-relaxed max-w-md mb-6">
+                Completed orders, courier tracking details, and reorder links appear here automatically after your first order.
+              </p>
+              <button type="button" data-mq-action="add-duo" class="btn-primary px-6 py-4 text-xs">
+                START WITH THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }} →
+              </button>
+            </div>
+          {%- endif -%}
+        {%- endpaginate -%}
+      {%- elsif use_preview -%}
+        <!-- Mobile Stacked Cards (< sm) -->
+        <div class="sm:hidden border border-ink bg-purewhite divide-y divide-ink font-mono text-xs">
+          <a href="{{ routes.account_url }}/order" class="block p-4 hover:bg-parchment transition-colors">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-bold text-amberpharma underline underline-offset-4">#MDQ-1042</span>
+              <span class="px-2 py-0.5 border border-ink bg-parchment text-[10px] font-bold">DELIVERED</span>
+            </div>
+            <div class="flex items-center justify-between text-graphite">
+              <span>Dec 04, 2026 · PAID</span>
+              <span class="font-bold text-ink price-nums">₹2,099</span>
+            </div>
+          </a>
+          <a href="{{ routes.account_url }}/order" class="block p-4 hover:bg-parchment transition-colors">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-bold text-amberpharma underline underline-offset-4">#MDQ-1019</span>
+              <span class="px-2 py-0.5 border border-ink bg-linen text-[10px] font-bold">FULFILLED</span>
+            </div>
+            <div class="flex items-center justify-between text-graphite">
+              <span>Oct 18, 2026 · PAID</span>
+              <span class="font-bold text-ink price-nums">₹1,299</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Table (sm+) -->
+        <div class="hidden sm:block border border-ink bg-purewhite overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-ink bg-linen font-mono text-[10px] tracking-[0.12em] uppercase text-ink">
+                <th class="py-3.5 px-4 border-r border-hairline">ORDER</th>
+                <th class="py-3.5 px-4 border-r border-hairline">DATE</th>
+                <th class="py-3.5 px-4 border-r border-hairline">PAYMENT</th>
+                <th class="py-3.5 px-4 border-r border-hairline">FULFILLMENT</th>
+                <th class="py-3.5 px-4 text-right">TOTAL</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline font-mono text-xs">
+              <tr class="hover:bg-parchment transition-colors">
+                <td class="py-4 px-4 border-r border-hairline font-bold"><a href="{{ routes.account_url }}/order" class="text-amberpharma underline underline-offset-4 hover:text-ink">#MDQ-1042</a></td>
+                <td class="py-4 px-4 border-r border-hairline text-graphite whitespace-nowrap">Dec 04, 2026</td>
+                <td class="py-4 px-4 border-r border-hairline text-ink uppercase">PAID</td>
+                <td class="py-4 px-4 border-r border-hairline uppercase"><span class="inline-block px-2 py-0.5 border border-ink bg-parchment text-[10px] font-bold">DELIVERED</span></td>
+                <td class="py-4 px-4 text-right font-bold text-ink price-nums whitespace-nowrap">₹2,099</td>
+              </tr>
+              <tr class="hover:bg-parchment transition-colors">
+                <td class="py-4 px-4 border-r border-hairline font-bold"><a href="{{ routes.account_url }}/order" class="text-amberpharma underline underline-offset-4 hover:text-ink">#MDQ-1019</a></td>
+                <td class="py-4 px-4 border-r border-hairline text-graphite whitespace-nowrap">Oct 18, 2026</td>
+                <td class="py-4 px-4 border-r border-hairline text-ink uppercase">PAID</td>
+                <td class="py-4 px-4 border-r border-hairline uppercase"><span class="inline-block px-2 py-0.5 border border-ink bg-linen text-[10px] font-bold">FULFILLED</span></td>
+                <td class="py-4 px-4 text-right font-bold text-ink price-nums whitespace-nowrap">₹1,299</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      {%- else -%}
+        <div class="border border-ink bg-purewhite p-8 sm:p-10">
+          <div class="font-mono text-[10px] tracking-[0.14em] text-graphite mb-2">SIGN IN REQUIRED</div>
+          <h3 class="font-condensed font-bold text-3xl uppercase text-ink mb-2">SIGN IN TO VIEW DISPATCH RECORDS.</h3>
+          <a href="{{ routes.account_login_url }}" class="btn-primary inline-block px-6 py-4 text-xs mt-4">SIGN IN TO ACCOUNT →</a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Right 4 Cols: Saved Destination + Rapid Replenishment Card -->
+    <div class="lg:col-span-4 flex flex-col divide-y divide-ink bg-purewhite">
+      <div class="p-6 sm:p-8 flex-1">
+        <div class="font-mono text-[11px] tracking-[0.14em] text-amberpharma font-bold mb-2">03 // PRIMARY DESTINATION</div>
+        <h2 class="font-condensed font-bold text-2xl sm:text-3xl uppercase text-ink mb-4">ACCOUNT DETAILS</h2>
+        <div class="text-sm text-graphite leading-relaxed mb-6">
+          {%- if customer -%}
+            <div class="font-bold text-ink mb-1">{{ customer.name | escape }}</div>
+            <div class="font-mono text-xs mb-3">{{ customer.email | escape }}</div>
+            {%- if customer.default_address -%}
+              <div class="border-t border-hairline pt-3 text-xs leading-relaxed">
+                {{ customer.default_address | format_address }}
+              </div>
+            {%- else -%}
+              <div class="border-t border-hairline pt-3 font-mono text-xs text-graphite">No default address saved yet.</div>
+            {%- endif -%}
+          {%- elsif use_preview -%}
+            <div class="font-bold text-ink mb-1">Aarav Mehta</div>
+            <div class="font-mono text-xs mb-3">aarav.mehta@example.in</div>
+            <div class="border-t border-hairline pt-3 text-xs leading-relaxed">
+              402 Horizon Crest, Pali Hill<br>Bandra West, Mumbai 400050<br>Maharashtra, India
+            </div>
+          {%- else -%}
+            <div class="font-mono text-xs text-graphite">Sign in to manage addresses.</div>
+          {%- endif -%}
+        </div>
+        <a href="{{ routes.account_addresses_url }}" class="btn-secondary w-full py-3.5 px-4 text-xs flex items-center justify-between">
+          <span>MANAGE ADDRESSES ({%- if customer -%}{{ customer.addresses_count | default: 0 }}{%- elsif use_preview -%}1{%- else -%}0{%- endif -%})</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <div class="p-6 sm:p-8 bg-sand text-ink">
+        <div class="font-mono text-[10px] tracking-[0.14em] text-amberpharma font-bold mb-1.5">04 // 1-CLICK REFILL</div>
+        <h3 class="font-condensed font-bold text-3xl uppercase text-ink mb-2">RESTOCK THE DUO</h3>
+        <p class="text-xs text-graphite leading-relaxed mb-5">
+          01 Daily Shield SPF 50+ (50 ml) + 02 Balancing Cleanser pH 5.5 (150 ml). Save ₹{{ settings.duo_discount_inr | default: 199 }} automatically.
+        </p>
+        <button type="button" data-mq-action="add-duo" class="btn-primary w-full py-3.5 px-4 text-xs flex items-center justify-between">
+          <span>ADD DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MEDIQUS Customer Account",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "preview_sample_data",
+      "label": "Show design sample data when signed out",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

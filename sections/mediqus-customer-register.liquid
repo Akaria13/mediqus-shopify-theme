@@ -1,0 +1,77 @@
+<div class="border-b border-ink bg-purewhite">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] text-graphite">
+    <div>
+      <a href="{{ routes.root_url }}" class="hover:text-ink underline-offset-4 hover:underline">HOME</a>
+      <span class="mx-2">/</span>
+      <a href="{{ routes.account_login_url }}" class="hover:text-ink underline-offset-4 hover:underline">ACCOUNT</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink font-bold">REGISTER</span>
+    </div>
+    <span class="hidden sm:inline">CLEAN_07 // MEMBER REGISTRY</span>
+  </div>
+</div>
+
+<section class="border-b border-ink bg-parchment">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-ink">
+    <div class="lg:col-span-5 mq-grid-bg text-parchment p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between">
+      <div>
+        <div class="font-mono text-[11px] tracking-[0.14em] text-brass font-bold mb-2">01 // DISPENSARY PROFILE</div>
+        <h1 class="font-condensed font-display mq-h1 text-parchment mb-4">CREATE YOUR PROFILE.</h1>
+        <p class="text-sm text-parchment/85 leading-relaxed max-w-sm">
+          Store shipping addresses across India and view complete order history and fulfillment status in one structured dossier.
+        </p>
+      </div>
+      <div class="pt-6 border-t border-parchment/15 font-mono text-xs text-parchment/80 space-y-2 mt-8">
+        <div>ALREADY REGISTERED?</div>
+        <a href="{{ routes.account_login_url }}" class="inline-block text-brass font-bold underline underline-offset-4 hover:text-parchment">SIGN IN TO YOUR ACCOUNT →</a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 p-6 sm:p-10 lg:p-14 bg-purewhite">
+      <div class="max-w-lg">
+        <div class="font-mono text-[11px] tracking-[0.14em] text-amberpharma font-bold mb-6">02 // CREDENTIALS</div>
+        {%- form 'create_customer', novalidate: 'novalidate', class: 'space-y-5' -%}
+          {%- if form.errors -%}
+            <div class="border border-amberpharma bg-sand p-4 font-mono text-xs text-ink" role="alert">
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="reg-first" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-2">FIRST NAME</label>
+              <input id="reg-first" name="customer[first_name]" type="text" autocomplete="given-name" value="{{ form.first_name | escape }}"
+                     class="w-full px-3.5 py-3 bg-parchment border border-ink font-sans text-sm focus:bg-purewhite">
+            </div>
+            <div>
+              <label for="reg-last" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-2">LAST NAME</label>
+              <input id="reg-last" name="customer[last_name]" type="text" autocomplete="family-name" value="{{ form.last_name | escape }}"
+                     class="w-full px-3.5 py-3 bg-parchment border border-ink font-sans text-sm focus:bg-purewhite">
+            </div>
+          </div>
+
+          <div>
+            <label for="reg-email" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-2">EMAIL ADDRESS *</label>
+            <input id="reg-email" name="customer[email]" type="email" autocomplete="email" autocorrect="off" autocapitalize="off" required value="{{ form.email | escape }}"
+                   class="w-full px-3.5 py-3 bg-parchment border border-ink font-mono text-sm focus:bg-purewhite">
+          </div>
+
+          <div>
+            <label for="reg-pass" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-2">PASSWORD *</label>
+            <input id="reg-pass" name="customer[password]" type="password" autocomplete="new-password" required
+                   class="w-full px-3.5 py-3 bg-parchment border border-ink font-mono text-sm focus:bg-purewhite">
+          </div>
+
+          <button type="submit" class="btn-primary w-full py-4 text-xs text-center">CREATE ACCOUNT →</button>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MEDIQUS Customer Register",
+  "settings": []
+}
+{% endschema %}

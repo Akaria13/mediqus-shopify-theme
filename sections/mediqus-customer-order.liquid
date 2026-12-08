@@ -1,0 +1,144 @@
+{%- assign use_preview = false -%}
+{%- if order == blank -%}
+  {%- if request.design_mode or section.settings.preview_sample_data -%}
+    {%- assign use_preview = true -%}
+  {%- endif -%}
+{%- endif -%}
+
+<div class="border-b border-ink bg-purewhite">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] text-graphite">
+    <div>
+      <a href="{{ routes.root_url }}" class="hover:text-ink underline-offset-4 hover:underline">HOME</a>
+      <span class="mx-2">/</span>
+      <a href="{{ routes.account_url }}" class="hover:text-ink underline-offset-4 hover:underline">ACCOUNT</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink font-bold">{% if order %}{{ order.name }}{% else %}#MDQ-1042{% endif %}</span>
+    </div>
+    <a href="{{ routes.account_url }}" class="text-ink font-bold hover:text-amberpharma">← ALL ORDERS</a>
+  </div>
+</div>
+
+<section class="border-b border-ink bg-parchment">
+  <div class="max-w-[1440px] mx-auto border-x border-ink">
+    <div class="mq-grid-bg text-parchment p-6 sm:p-10 lg:p-12 border-b border-ink">
+      <div class="font-mono text-[11px] tracking-[0.14em] text-brass font-bold mb-2">
+        ORDER DOSSIER // {% if order %}{{ order.name }}{% elsif use_preview %}#MDQ-1042{% endif %}
+      </div>
+      <h1 class="font-condensed font-display mq-h1 text-parchment mb-2">
+        {%- if order -%}ORDER {{ order.name }}{%- elsif use_preview -%}ORDER #MDQ-1042{%- else -%}ORDER DETAILS{%- endif -%}
+      </h1>
+      <p class="font-mono text-xs text-parchment/80">
+        {%- if order -%}
+          PLACED {{ order.created_at | time_tag: format: 'date' }} · {{ order.financial_status_label | upcase }} · {{ order.fulfillment_status_label | upcase }}
+        {%- elsif use_preview -%}
+          PLACED DEC 04, 2026 · PAID · DELIVERED
+        {%- endif -%}
+      </p>
+      {%- if order and order.cancelled -%}
+        <div class="mt-4 border border-brass bg-[#24201C] px-4 py-3 font-mono text-xs text-brass">
+          ORDER CANCELLED ON {{ order.cancelled_at | time_tag: format: 'date' }}{% if order.cancel_reason_label != blank %} ({{ order.cancel_reason_label | escape }}){% endif %}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-8 p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-ink">
+        <div class="border border-ink bg-purewhite overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-ink bg-linen font-mono text-[10px] tracking-[0.12em] uppercase text-ink">
+                <th class="py-3.5 px-4 border-r border-hairline">FORMULATION</th>
+                <th class="py-3.5 px-4 border-r border-hairline text-right">PRICE</th>
+                <th class="py-3.5 px-4 border-r border-hairline text-right">QTY</th>
+                <th class="py-3.5 px-4 text-right">TOTAL</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline font-mono text-xs">
+              {%- if order -%}
+                {%- for line_item in order.line_items -%}
+                  <tr>
+                    <td class="py-4 px-4 border-r border-hairline">
+                      <div class="font-bold text-ink">{{ line_item.title | escape }}</div>
+                      {%- if line_item.fulfillment and line_item.fulfillment.tracking_url -%}
+                        <a href="{{ line_item.fulfillment.tracking_url }}" class="text-amberpharma underline underline-offset-4 text-[11px] inline-block mt-1">
+                          TRACK DISPATCH {{ line_item.fulfillment.tracking_number | escape }} →
+                        </a>
+                      {%- endif -%}
+                    </td>
+                    <td class="py-4 px-4 border-r border-hairline text-right price-nums">{{ line_item.final_price | money_without_trailing_zeros }}</td>
+                    <td class="py-4 px-4 border-r border-hairline text-right price-nums">{{ line_item.quantity }}</td>
+                    <td class="py-4 px-4 text-right font-bold price-nums">{{ line_item.final_line_price | money_without_trailing_zeros }}</td>
+                  </tr>
+                {%- endfor -%}
+              {%- elsif use_preview -%}
+                <tr>
+                  <td class="py-4 px-4 border-r border-hairline"><div class="font-bold text-ink">Mediqus Daily Shield — 50 ML</div></td>
+                  <td class="py-4 px-4 border-r border-hairline text-right price-nums">₹1,299</td>
+                  <td class="py-4 px-4 border-r border-hairline text-right price-nums">1</td>
+                  <td class="py-4 px-4 text-right font-bold price-nums">₹1,299</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-4 border-r border-hairline"><div class="font-bold text-ink">Mediqus Balancing Cleanser — 150 ML</div></td>
+                  <td class="py-4 px-4 border-r border-hairline text-right price-nums">₹999</td>
+                  <td class="py-4 px-4 border-r border-hairline text-right price-nums">1</td>
+                  <td class="py-4 px-4 text-right font-bold price-nums">₹999</td>
+                </tr>
+              {%- endif -%}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 border border-ink bg-purewhite p-5 font-mono text-xs space-y-2.5 max-w-sm ml-auto">
+          {%- if order -%}
+            <div class="flex justify-between text-graphite"><span>SUBTOTAL</span><span>{{ order.line_items_subtotal_price | money_without_trailing_zeros }}</span></div>
+            {%- for discount_application in order.discount_applications -%}
+              <div class="flex justify-between text-olive font-bold"><span>{{ discount_application.title | upcase | escape }}</span><span>−{{ discount_application.total_allocated_amount | money_without_trailing_zeros }}</span></div>
+            {%- endfor -%}
+            {%- for shipping_method in order.shipping_methods -%}
+              <div class="flex justify-between text-graphite"><span>{{ shipping_method.title | upcase | escape }}</span><span>{{ shipping_method.price | money_without_trailing_zeros }}</span></div>
+            {%- endfor -%}
+            <div class="flex justify-between text-sm font-bold text-ink pt-3 border-t border-ink"><span>TOTAL</span><span class="price-nums">{{ order.total_net_amount | money_without_trailing_zeros }}</span></div>
+          {%- elsif use_preview -%}
+            <div class="flex justify-between text-graphite"><span>SUBTOTAL</span><span>₹2,298</span></div>
+            <div class="flex justify-between text-olive font-bold"><span>DAILY DUO SAVINGS</span><span>−₹199</span></div>
+            <div class="flex justify-between text-graphite"><span>EXPRESS SHIPPING</span><span class="text-olive">FREE</span></div>
+            <div class="flex justify-between text-sm font-bold text-ink pt-3 border-t border-ink"><span>TOTAL</span><span class="price-nums">₹2,099</span></div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-col divide-y divide-ink bg-purewhite">
+        <div class="p-6 sm:p-8">
+          <div class="font-mono text-[10px] tracking-[0.14em] text-amberpharma font-bold mb-2">SHIPPING ADDRESS</div>
+          {%- if order and order.shipping_address -%}
+            <div class="text-xs text-graphite leading-relaxed">{{ order.shipping_address | format_address }}</div>
+          {%- elsif use_preview -%}
+            <div class="text-xs text-graphite leading-relaxed">Aarav Mehta<br>402 Horizon Crest, Pali Hill<br>Bandra West, Mumbai 400050</div>
+          {%- endif -%}
+        </div>
+        <div class="p-6 sm:p-8">
+          <div class="font-mono text-[10px] tracking-[0.14em] text-amberpharma font-bold mb-2">BILLING ADDRESS</div>
+          {%- if order and order.billing_address -%}
+            <div class="text-xs text-graphite leading-relaxed">{{ order.billing_address | format_address }}</div>
+          {%- elsif use_preview -%}
+            <div class="text-xs text-graphite leading-relaxed">Same as shipping destination</div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MEDIQUS Customer Order",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "preview_sample_data",
+      "label": "Show sample order preview when unavailable",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

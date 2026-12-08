@@ -1,0 +1,152 @@
+{%- assign mq_sunscreen = all_products['daily-shield'] -%}
+{%- assign mq_cleanser = all_products['balancing-cleanser'] -%}
+{%- assign duo_disc_paise = settings.duo_discount_inr | default: 199 | times: 100 -%}
+{%- assign duo_price_paise = mq_sunscreen.price | plus: mq_cleanser.price | minus: duo_disc_paise -%}
+
+<div class="border-b border-ink bg-purewhite">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] text-graphite">
+    <div>
+      <a href="{{ routes.root_url }}" class="hover:text-ink underline-offset-4 hover:underline">HOME</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink font-bold">ACCOUNT SIGN IN</span>
+    </div>
+    <span class="hidden sm:inline">DISPENSARY ACCESS // ARCHIVE</span>
+  </div>
+</div>
+
+<section class="border-b border-ink bg-parchment">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-ink">
+    <!-- Left 6 Cols: Obsidian Espresso Sign-In & Password Recovery -->
+    <div class="lg:col-span-6 mq-grid-bg text-parchment p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.14em] text-parchment/80 mb-2">
+          <span class="text-brass font-bold">01 // DISPENSARY ACCESS</span>
+          <span>CUSTOMER PORTAL</span>
+        </div>
+        <div class="mq-ruler border-t border-parchment/20 mb-8 relative flex items-center justify-center" aria-hidden="true">
+          <span class="font-mono text-[10px] text-parchment/70 bg-ink px-1">+</span>
+        </div>
+
+        <div id="customer-login-panel">
+          <h1 class="font-condensed font-display mq-h1 text-parchment mb-3">MEMBER SIGN IN.</h1>
+          <p class="text-sm text-parchment/85 leading-relaxed max-w-lg mb-8">
+            Access dispatch records, tracking updates, saved delivery addresses, and rapid routine replenishment.
+          </p>
+
+          {%- form 'customer_login', novalidate: 'novalidate', class: 'max-w-lg space-y-5' -%}
+            {%- if form.errors -%}
+              <div class="border border-brass bg-[#24201C] px-4 py-3 font-mono text-xs text-brass" role="alert">
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+
+            <div>
+              <label for="customer-email" class="block font-mono text-[10px] tracking-[0.14em] text-parchment/80 mb-2">EMAIL ADDRESS *</label>
+              <input id="customer-email" name="customer[email]" type="email" autocomplete="email" autocorrect="off" autocapitalize="off" required
+                     placeholder="you@domain.com"
+                     class="w-full px-3.5 py-3.5 bg-parchment text-ink border border-parchment font-mono text-sm focus:bg-purewhite">
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="customer-password" class="block font-mono text-[10px] tracking-[0.14em] text-parchment/80">PASSWORD *</label>
+                <button type="button" data-mq-action="toggle-recover" data-recover-show="true"
+                        class="font-mono text-[10px] tracking-[0.1em] text-brass hover:underline underline-offset-4">
+                  FORGOT PASSWORD?
+                </button>
+              </div>
+              <input id="customer-password" name="customer[password]" type="password" autocomplete="current-password" required
+                     placeholder="••••••••"
+                     class="w-full px-3.5 py-3.5 bg-parchment text-ink border border-parchment font-mono text-sm focus:bg-purewhite">
+            </div>
+
+            <button type="submit" class="w-full bg-parchment text-ink border border-parchment hover:bg-sand hover:border-sand font-mono font-bold tracking-[0.08em] uppercase py-4 text-xs transition-colors">
+              SIGN IN TO DISPENSARY →
+            </button>
+          {%- endform -%}
+        </div>
+
+        <!-- Inline Password Recovery Form -->
+        <div id="customer-recover-panel" class="hidden">
+          <h2 class="font-condensed font-display mq-h1 text-parchment mb-3">RESET PASSWORD.</h2>
+          <p class="text-sm text-parchment/85 leading-relaxed max-w-lg mb-8">
+            Enter your account email below. We will send a single link to reset your password.
+          </p>
+
+          {%- form 'recover_customer_password', class: 'max-w-lg space-y-5' -%}
+            {%- if form.posted_successfully? -%}
+              <div class="border border-brass bg-[#24201C] px-4 py-3 font-mono text-xs text-brass" role="status">
+                Reset instructions have been sent if an account matches that email.
+              </div>
+            {%- endif -%}
+            {%- if form.errors -%}
+              <div class="border border-brass bg-[#24201C] px-4 py-3 font-mono text-xs text-brass" role="alert">
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+
+            <div>
+              <label for="recover-email" class="block font-mono text-[10px] tracking-[0.14em] text-parchment/80 mb-2">ACCOUNT EMAIL *</label>
+              <input id="recover-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="off" required
+                     placeholder="you@domain.com"
+                     class="w-full px-3.5 py-3.5 bg-parchment text-ink border border-parchment font-mono text-sm focus:bg-purewhite">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" data-mq-action="toggle-recover" data-recover-show="false"
+                      class="border border-parchment/60 text-parchment hover:bg-parchment hover:text-ink font-mono font-bold py-3.5 text-xs transition-colors">
+                ← BACK TO SIGN IN
+              </button>
+              <button type="submit" class="bg-parchment text-ink border border-parchment hover:bg-sand font-mono font-bold py-3.5 text-xs transition-colors">
+                SEND RESET LINK →
+              </button>
+            </div>
+          {%- endform -%}
+        </div>
+      </div>
+
+      <div class="mt-10 pt-5 border-t border-parchment/15 font-mono text-[11px] text-parchment/80 flex flex-wrap justify-between gap-2">
+        <span>GUEST CHECKOUT ALWAYS AVAILABLE</span>
+        <span>INDIA EXPRESS // 24H DISPATCH</span>
+      </div>
+    </div>
+
+    <!-- Right 6 Cols: New Registry + Sandstone Rapid Daily Duo Replenishment -->
+    <div class="lg:col-span-6 flex flex-col divide-y divide-ink">
+      <div class="p-6 sm:p-10 lg:p-12 bg-purewhite flex-1 flex flex-col justify-between">
+        <div>
+          <div class="font-mono text-[11px] tracking-[0.14em] text-amberpharma font-bold mb-2">02 // NEW REGISTRY</div>
+          <h2 class="font-condensed font-bold text-3xl sm:text-4xl uppercase text-ink mb-3">FIRST TIME AT MEDIQUS?</h2>
+          <p class="text-sm text-graphite leading-relaxed mb-6">
+            Creating a profile keeps your delivery addresses, batch dispatch records, and past formulations indexed in one place—while Express Checkout always stays guest-friendly.
+          </p>
+        </div>
+        <a href="{{ routes.account_register_url }}" class="btn-secondary w-full py-4 px-6 text-xs text-center inline-flex items-center justify-between">
+          <span>CREATE MEMBER PROFILE</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <div class="p-6 sm:p-10 lg:p-12 bg-sand text-ink flex flex-col justify-between">
+        <div>
+          <div class="font-mono text-[11px] tracking-[0.14em] text-amberpharma font-bold mb-2">03 // RAPID REPLENISHMENT</div>
+          <h2 class="font-condensed font-bold text-3xl sm:text-4xl uppercase text-ink mb-2">THE ESSENTIAL TWO</h2>
+          <p class="text-xs sm:text-sm text-graphite leading-relaxed mb-6">
+            01 Daily Shield SPF 50+ (50 ml) + 02 Balancing Cleanser pH 5.5 (150 ml). Save ₹{{ settings.duo_discount_inr | default: 199 }} automatically when paired.
+          </p>
+        </div>
+        <button type="button" data-mq-action="add-duo" class="btn-primary w-full py-4 px-6 text-xs flex items-center justify-between">
+          <span>SHOP THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MEDIQUS Customer Login",
+  "settings": []
+}
+{% endschema %}

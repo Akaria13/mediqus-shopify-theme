@@ -834,6 +834,9 @@
     else if (action === 'toggle-acc') { window.mqToggleAccordion(trigger); }
     else if (action === 'set-tone') { window.mqSetSkinTone(trigger.getAttribute('data-tone-btn'), trigger); }
     else if (action === 'cycle-reel') { window.mqCycleMediaReel(trigger); }
+    else if (action === 'toggle-recover') { window.mqToggleRecover(trigger.getAttribute('data-recover-show') === 'true'); }
+    else if (action === 'toggle-new-address') { const p = document.getElementById('address-new-panel'); if (p) p.classList.toggle('hidden'); }
+    else if (action === 'toggle-edit-address') { const p = document.getElementById('address-edit-' + trigger.getAttribute('data-address-id')); if (p) p.classList.toggle('hidden'); }
   });
 
   document.addEventListener('submit', function (e) {
@@ -921,10 +924,18 @@
     });
   }
 
+  window.mqToggleRecover = function (show) {
+    const login = document.getElementById('customer-login-panel');
+    const recover = document.getElementById('customer-recover-panel');
+    if (login) login.classList.toggle('hidden', show);
+    if (recover) recover.classList.toggle('hidden', !show);
+  };
+
   document.addEventListener('DOMContentLoaded', function () {
     const gfonts = document.getElementById('mq-gfonts-css');
     if (gfonts && gfonts.media !== 'all') gfonts.media = 'all';
     initMediaReels();
+    if (window.location.hash === '#recover') window.mqToggleRecover(true);
     const drawer = document.getElementById('cart-drawer');
     if (drawer) drawer.addEventListener('click', handleDrawerClick);
     document.querySelectorAll('[data-mq-touch-gallery]').forEach(function (stage) {

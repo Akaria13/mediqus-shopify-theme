@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "mediqus-customer-account",
+      "settings": {
+        "preview_sample_data": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

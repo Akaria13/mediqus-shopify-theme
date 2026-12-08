@@ -1,0 +1,34 @@
+<section class="border-b border-ink bg-parchment py-12 sm:py-16">
+  <div class="max-w-lg mx-auto px-4">
+    <div class="border border-ink bg-purewhite p-6 sm:p-10">
+      <div class="font-mono text-[11px] tracking-[0.14em] text-amberpharma font-bold mb-2">PROFILE ACTIVATION</div>
+      <h1 class="font-condensed font-display mq-h2 text-ink mb-3">ACTIVATE ACCOUNT</h1>
+      <p class="text-sm text-graphite leading-relaxed mb-6">Create a password to complete activation for your MEDIQUS Dispensary account.</p>
+
+      {%- form 'activate_customer_password', class: 'space-y-4' -%}
+        {%- if form.errors -%}
+          <div class="border border-amberpharma bg-sand p-3 font-mono text-xs text-ink" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div>
+          <label for="act-pw" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-1.5">PASSWORD *</label>
+          <input id="act-pw" name="customer[password]" type="password" autocomplete="new-password" required class="w-full px-3.5 py-3 bg-parchment border border-ink font-mono text-sm">
+        </div>
+        <div>
+          <label for="act-pw-confirm" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-1.5">CONFIRM PASSWORD *</label>
+          <input id="act-pw-confirm" name="customer[password_confirmation]" type="password" autocomplete="new-password" required class="w-full px-3.5 py-3 bg-parchment border border-ink font-mono text-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <button type="submit" name="decline" class="btn-secondary py-3.5 text-xs">DECLINE</button>
+          <button type="submit" class="btn-primary py-3.5 text-xs">ACTIVATE →</button>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MEDIQUS Activate Account",
+  "settings": []
+}
+{% endschema %}

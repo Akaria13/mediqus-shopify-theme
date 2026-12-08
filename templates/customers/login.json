@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "mediqus-customer-login",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

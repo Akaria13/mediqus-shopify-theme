@@ -1,0 +1,121 @@
+<div class="border-b border-ink bg-purewhite">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] text-graphite">
+    <div>
+      <a href="{{ routes.root_url }}" class="hover:text-ink underline-offset-4 hover:underline">HOME</a>
+      <span class="mx-2">/</span>
+      <a href="{{ routes.account_url }}" class="hover:text-ink underline-offset-4 hover:underline">ACCOUNT</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink font-bold">ADDRESSES</span>
+    </div>
+    <a href="{{ routes.account_url }}" class="text-ink font-bold hover:text-amberpharma">← BACK TO ACCOUNT</a>
+  </div>
+</div>
+
+<section class="border-b border-ink bg-parchment py-10 sm:py-14">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 pb-6 mb-8 border-b-2 border-ink">
+      <div>
+        <div class="font-mono text-[11px] tracking-[0.14em] text-amberpharma font-bold mb-1.5">SAVED DESTINATIONS</div>
+        <h1 class="font-condensed font-display mq-h1 text-ink">DELIVERY ADDRESSES</h1>
+      </div>
+      <button type="button" data-mq-action="toggle-new-address" class="btn-primary px-6 py-3.5 text-xs">
+        + ADD NEW ADDRESS
+      </button>
+    </div>
+
+    <div id="address-new-panel" class="hidden border border-ink bg-purewhite p-6 sm:p-8 mb-8 max-w-2xl">
+      <div class="font-mono text-[11px] tracking-[0.14em] text-amberpharma font-bold mb-4">NEW ADDRESS RECORD</div>
+      {%- form 'customer_address', customer.new_address, class: 'space-y-4' -%}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="addr-new-fn" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-1">FIRST NAME</label>
+            <input id="addr-new-fn" name="address[first_name]" type="text" value="{{ form.first_name | escape }}" class="w-full px-3 py-2.5 bg-parchment border border-ink text-sm">
+          </div>
+          <div>
+            <label for="addr-new-ln" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-1">LAST NAME</label>
+            <input id="addr-new-ln" name="address[last_name]" type="text" value="{{ form.last_name | escape }}" class="w-full px-3 py-2.5 bg-parchment border border-ink text-sm">
+          </div>
+        </div>
+        <div>
+          <label for="addr-new-a1" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-1">ADDRESS LINE 1</label>
+          <input id="addr-new-a1" name="address[address1]" type="text" value="{{ form.address1 | escape }}" class="w-full px-3 py-2.5 bg-parchment border border-ink text-sm">
+        </div>
+        <div>
+          <label for="addr-new-a2" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-1">APARTMENT / SUITE</label>
+          <input id="addr-new-a2" name="address[address2]" type="text" value="{{ form.address2 | escape }}" class="w-full px-3 py-2.5 bg-parchment border border-ink text-sm">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="addr-new-city" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-1">CITY</label>
+            <input id="addr-new-city" name="address[city]" type="text" value="{{ form.city | escape }}" class="w-full px-3 py-2.5 bg-parchment border border-ink text-sm">
+          </div>
+          <div>
+            <label for="addr-new-zip" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-1">PINCODE / ZIP</label>
+            <input id="addr-new-zip" name="address[zip]" type="text" value="{{ form.zip | escape }}" class="w-full px-3 py-2.5 bg-parchment border border-ink font-mono text-sm">
+          </div>
+          <div>
+            <label for="addr-new-phone" class="block font-mono text-[10px] tracking-[0.14em] text-graphite mb-1">PHONE</label>
+            <input id="addr-new-phone" name="address[phone]" type="tel" value="{{ form.phone | escape }}" class="w-full px-3 py-2.5 bg-parchment border border-ink font-mono text-sm">
+          </div>
+        </div>
+        <div class="flex items-center gap-3 pt-2">
+          {{ form.set_as_default_checkbox }}
+          <label for="address_default_address_new" class="font-mono text-xs text-ink">SET AS PRIMARY ADDRESS</label>
+        </div>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button type="submit" class="btn-primary px-6 py-3 text-xs">SAVE ADDRESS →</button>
+          <button type="button" data-mq-action="toggle-new-address" class="btn-secondary px-5 py-3 text-xs">CANCEL</button>
+        </div>
+      {%- endform -%}
+    </div>
+
+    {%- paginate customer.addresses by 12 -%}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {%- for address in customer.addresses -%}
+          <div class="border border-ink bg-purewhite p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.12em] pb-3 mb-4 border-b border-hairline">
+                <span class="text-graphite font-bold">ADDRESS {{ forloop.index }}</span>
+                {%- if address == customer.default_address -%}
+                  <span class="bg-amberpharma text-purewhite px-2 py-0.5 font-bold">DEFAULT</span>
+                {%- endif -%}
+              </div>
+              <div class="text-sm text-ink leading-relaxed mb-6">
+                {{ address | format_address }}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 pt-4 border-t border-hairline font-mono text-xs">
+              <button type="button" data-mq-action="toggle-edit-address" data-address-id="{{ address.id }}" class="btn-secondary px-4 py-2 text-[11px]">EDIT</button>
+              <form method="post" action="{{ address.url }}" class="m-0">
+                <input type="hidden" name="_method" value="delete">
+                <button type="submit" class="text-graphite hover:text-ink underline underline-offset-4 px-2 py-2 text-[11px]">DELETE</button>
+              </form>
+            </div>
+
+            <div id="address-edit-{{ address.id }}" class="hidden mt-5 pt-5 border-t border-ink">
+              {%- form 'customer_address', address, class: 'space-y-3' -%}
+                <input name="address[address1]" type="text" value="{{ form.address1 | escape }}" class="w-full px-3 py-2 bg-parchment border border-ink text-xs" aria-label="Address line 1">
+                <div class="grid grid-cols-2 gap-2">
+                  <input name="address[city]" type="text" value="{{ form.city | escape }}" class="w-full px-3 py-2 bg-parchment border border-ink text-xs" aria-label="City">
+                  <input name="address[zip]" type="text" value="{{ form.zip | escape }}" class="w-full px-3 py-2 bg-parchment border border-ink font-mono text-xs" aria-label="Pincode">
+                </div>
+                <div class="flex gap-2">
+                  <button type="submit" class="btn-primary px-4 py-2 text-[11px]">UPDATE</button>
+                  <button type="button" data-mq-action="toggle-edit-address" data-address-id="{{ address.id }}" class="btn-secondary px-3 py-2 text-[11px]">CLOSE</button>
+                </div>
+              {%- endform -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MEDIQUS Addresses",
+  "settings": []
+}
+{% endschema %}
