@@ -5,28 +5,28 @@
 
 <section class="border-b border-ink bg-parchment">
   <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
-    <!-- Left Signal Orange OBJECTIVE Block (SL24 Plate 02 Style) -->
-    <div class="lg:col-span-5 bg-uv text-ink p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between">
+    <!-- Left Apothecary Amber OBJECTIVE Block -->
+    <div class="lg:col-span-5 bg-amberpharma text-purewhite p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between">
       <div>
         <div class="flex items-start justify-between gap-4 mb-6">
-          <div class="font-mono text-[11px] font-bold tracking-[0.14em]">03 // OBJECTIVE</div>
+          <div class="font-mono text-[11px] font-bold tracking-[0.14em] text-sand">03 // OBJECTIVE</div>
           <!-- Registration Crosshair Graphic -->
-          <svg width="36" height="36" viewBox="0 0 36 36" class="text-ink shrink-0" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 36 36" class="text-sand/75 shrink-0" aria-hidden="true">
             <path d="M2 8V2H8M28 2H34V8M34 28V34H28M8 34H2V28" fill="none" stroke="currentColor" stroke-width="1.5"/>
             <line x1="18" y1="8" x2="18" y2="28" stroke="currentColor" stroke-width="1.2"/>
             <line x1="8" y1="18" x2="28" y2="18" stroke="currentColor" stroke-width="1.2"/>
           </svg>
         </div>
 
-        <h2 class="font-condensed font-display mq-h2 text-ink mb-4">
+        <h2 class="font-condensed font-display mq-h2 text-purewhite mb-4">
           WHY TYPICAL FORMULAS FAIL REAL HEAT.
         </h2>
-        <p class="text-sm text-ink/90 leading-relaxed max-w-md mb-8">
+        <p class="text-sm text-purewhite/90 leading-relaxed max-w-md mb-8">
           Most daily skincare relies on silicone slip or aggressive sulfates that feel acceptable indoors, then break down under noon sun and humidity.
         </p>
       </div>
 
-      <button type="button" data-mq-action="add-duo" class="w-full sm:w-auto btn-checkout px-7 min-h-[52px] text-xs flex items-center justify-between gap-4">
+      <button type="button" data-mq-action="add-duo" class="w-full sm:w-auto bg-purewhite text-ink border border-ink hover:bg-sand font-mono font-bold uppercase tracking-[0.08em] px-7 min-h-[52px] text-xs flex items-center justify-between gap-4 transition-colors">
         <span>START WITH THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</span>
         <span>→</span>
       </button>

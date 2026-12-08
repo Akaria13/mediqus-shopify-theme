@@ -8,7 +8,7 @@
 <div id="sticky-cro-bar" class="sticky-cro-bar fixed bottom-0 left-0 right-0 z-30 bg-ink text-parchment border-t border-ink translate-y-full opacity-0 pointer-events-none">
   <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2.5 sm:gap-4">
     <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
-      <span class="hidden sm:inline-block font-mono text-[10px] px-2 py-1 bg-uv text-ink font-bold uppercase tracking-wider shrink-0">{{ sticky_step }}</span>
+      <span class="hidden sm:inline-block font-mono text-[10px] px-2 py-1 bg-amberpharma text-purewhite font-bold uppercase tracking-wider shrink-0">{{ sticky_step }}</span>
       <div class="truncate">
         <div class="font-condensed text-lg sm:text-xl font-bold uppercase tracking-wide leading-none truncate">{{ product.title | remove: 'Mediqus ' }}</div>
         <div id="sticky-cro-sub" class="font-mono text-[10px] text-parchment/85 mt-0.5 truncate"><span>{% if product.handle == 'daily-shield' %}50 ML{% else %}150 ML{% endif %}</span><span class="hidden sm:inline">{% if product.handle == 'daily-shield' %} · AIRLESS PUMP{% else %} · PUMP BOTTLE{% endif %}</span><span id="sticky-cro-bag-qty"></span></div>
@@ -22,7 +22,7 @@
         <span class="price-nums text-sm sm:text-base font-bold text-parchment">{{ sticky_var.price | money_without_trailing_zeros }}</span>
       </div>
       {%- if product.available -%}
-        <button id="sticky-cro-btn" type="button" data-mq-action="add-pdp" data-variant-id="{{ sticky_var.id }}" class="btn-primary px-4 sm:px-6 min-h-[44px] text-xs font-bold">
+        <button id="sticky-cro-btn" type="button" data-mq-action="add-pdp" data-variant-id="{{ sticky_var.id }}" class="bg-parchment text-ink border border-parchment hover:bg-sand font-mono px-4 sm:px-6 min-h-[44px] text-xs font-bold transition-colors">
           ADD TO BAG
         </button>
       {%- else -%}

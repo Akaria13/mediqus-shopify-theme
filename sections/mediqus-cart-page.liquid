@@ -7,7 +7,7 @@
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-wrap items-end justify-between gap-4 pb-6 mb-8 border-b-2 border-ink">
       <div>
-        <div class="font-mono text-[11px] tracking-[0.14em] text-uv font-bold mb-1.5">APOTHECARY BAG [{{ cart.item_count }}]</div>
+        <div class="font-mono text-[11px] tracking-[0.14em] text-amberpharma font-bold mb-1.5">APOTHECARY BAG [{{ cart.item_count }}]</div>
         <h1 class="font-condensed font-display mq-h1 text-ink">YOUR DAILY SYSTEM BAG</h1>
       </div>
       <a href="{{ routes.root_url }}" class="btn-secondary px-5 py-3 text-xs">← CONTINUE</a>
@@ -55,16 +55,16 @@
 
         <div class="lg:col-span-4 border border-ink bg-ink text-parchment p-6 flex flex-col justify-between">
           <div class="space-y-3 font-mono text-xs">
-            <div class="text-[10px] text-uv tracking-[0.14em] font-bold mb-4">ORDER_SUMMARY</div>
-            <div class="flex justify-between text-parchment/75"><span>SUBTOTAL</span><span>{{ subtotal_orig | money_without_trailing_zeros }}</span></div>
+            <div class="text-[10px] text-brass tracking-[0.14em] font-bold mb-4">ORDER_SUMMARY</div>
+            <div class="flex justify-between text-parchment/80"><span>SUBTOTAL</span><span>{{ subtotal_orig | money_without_trailing_zeros }}</span></div>
             {%- if cart.total_discount > 0 -%}
-              <div class="flex justify-between text-uv font-bold"><span>DAILY DUO SAVINGS</span><span>−{{ cart.total_discount | money_without_trailing_zeros }}</span></div>
+              <div class="flex justify-between text-brass font-bold"><span>DAILY DUO SAVINGS</span><span>−{{ cart.total_discount | money_without_trailing_zeros }}</span></div>
             {%- endif -%}
-            <div class="flex justify-between text-parchment/75 pb-3"><span>EXPRESS SHIPPING</span><span class="text-parchment font-bold">FREE</span></div>
+            <div class="flex justify-between text-parchment/80 pb-3"><span>EXPRESS SHIPPING</span><span class="text-parchment font-bold">FREE</span></div>
             <div class="flex justify-between font-mono text-base font-bold pt-4 border-t border-parchment/25 mb-6"><span>TOTAL</span><span class="price-nums">{{ cart.total_price | money_without_trailing_zeros }}</span></div>
           </div>
           <form action="{{ routes.cart_url }}" method="post" novalidate class="m-0">
-            <button type="submit" name="checkout" class="w-full btn-primary gokwik-checkout py-4 text-xs text-center block">CHECKOUT →</button>
+            <button type="submit" name="checkout" class="w-full bg-parchment text-ink border border-parchment hover:bg-sand gokwik-checkout py-4 font-mono font-bold tracking-[0.08em] uppercase text-xs text-center block transition-colors">CHECKOUT →</button>
           </form>
         </div>
       </div>

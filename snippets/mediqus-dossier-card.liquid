@@ -1,22 +1,22 @@
 <div class="w-full max-w-md mx-auto border border-parchment/30 bg-ink text-parchment max-h-full overflow-hidden">
-  <div class="px-4 py-3 border-b border-parchment/20 bg-[#181818] flex items-center justify-between font-mono text-[10px] lg:text-xs tracking-[0.12em]">
-    <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 bg-uv" aria-hidden="true"></span><span>CLINICAL VERIFICATION DOSSIER</span></span>
-    <span class="text-uv font-bold">{% if is_sun %}REF · 01{% else %}REF · 02{% endif %}</span>
+  <div class="px-4 py-3 border-b border-parchment/20 bg-[#24201C] flex items-center justify-between font-mono text-[10px] lg:text-xs tracking-[0.12em]">
+    <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 bg-brass" aria-hidden="true"></span><span>CLINICAL VERIFICATION DOSSIER</span></span>
+    <span class="text-brass font-bold">{% if is_sun %}REF · 01{% else %}REF · 02{% endif %}</span>
   </div>
   <div class="divide-y divide-parchment/15 font-mono text-[10px] lg:text-xs">
     {%- if is_sun -%}
       <div class="px-4 py-2.5 lg:py-3 flex items-center justify-between gap-2"><span class="text-parchment/80 truncate">IN-VIVO SPF 50+ PA++++</span><span class="font-bold text-right shrink-0 text-parchment">ISO 24444 / 24442 PASSED</span></div>
-      <div class="px-4 py-2.5 lg:py-3 flex items-center justify-between gap-2"><span class="text-parchment/80 truncate">PATCH TOLERANCE</span><span class="font-bold text-right shrink-0 text-uv">{{ settings.patch_test_verdict | default: 'NON-IRRITANT · PASSED' | escape }}</span></div>
+      <div class="px-4 py-2.5 lg:py-3 flex items-center justify-between gap-2"><span class="text-parchment/80 truncate">PATCH TOLERANCE</span><span class="font-bold text-right shrink-0 text-brass">{{ settings.patch_test_verdict | default: 'NON-IRRITANT · PASSED' | escape }}</span></div>
       <div class="px-4 py-2.5 lg:py-3 flex items-center justify-between gap-2"><span class="text-parchment/80 truncate">CLEAN SEVEN™ AUDIT</span><span class="font-bold text-right shrink-0 text-parchment">7 / 7 EXCLUDED</span></div>
       <div class="px-4 py-2.5 lg:py-3 flex items-center justify-between gap-2"><span class="text-parchment/80 truncate">CLIMATE PROFILE</span><span class="font-bold text-right shrink-0 text-parchment">38°C+ HUMID CALIBRATED</span></div>
     {%- else -%}
       <div class="px-4 py-2.5 lg:py-3 flex items-center justify-between gap-2"><span class="text-parchment/80 truncate">pH 5.5 BARRIER INTEGRITY</span><span class="font-bold text-right shrink-0 text-parchment">VERIFIED · NON-STRIPPING</span></div>
-      <div class="px-4 py-2.5 lg:py-3 flex items-center justify-between gap-2"><span class="text-parchment/80 truncate">PATCH TOLERANCE</span><span class="font-bold text-right shrink-0 text-uv">{{ settings.patch_test_verdict | default: 'NON-IRRITANT · PASSED' | escape }}</span></div>
+      <div class="px-4 py-2.5 lg:py-3 flex items-center justify-between gap-2"><span class="text-parchment/80 truncate">PATCH TOLERANCE</span><span class="font-bold text-right shrink-0 text-brass">{{ settings.patch_test_verdict | default: 'NON-IRRITANT · PASSED' | escape }}</span></div>
       <div class="px-4 py-2.5 lg:py-3 flex items-center justify-between gap-2"><span class="text-parchment/80 truncate">CLEAN SEVEN™ AUDIT</span><span class="font-bold text-right shrink-0 text-parchment">7 / 7 EXCLUDED</span></div>
       <div class="px-4 py-2.5 lg:py-3 flex items-center justify-between gap-2"><span class="text-parchment/80 truncate">SPF REMOVAL</span><span class="font-bold text-right shrink-0 text-parchment">SINGLE-RINSE CALIBRATED</span></div>
     {%- endif -%}
   </div>
-  <div class="px-4 py-2.5 border-t border-parchment/20 bg-[#181818] font-mono text-[10px] tracking-wider text-parchment/80 flex justify-between">
+  <div class="px-4 py-2.5 border-t border-parchment/20 bg-[#24201C] font-mono text-[10px] tracking-wider text-parchment/80 flex justify-between">
     <span>BATCH RELEASE: VERIFIED</span>
     <span>MEDIQUS LAB</span>
   </div>

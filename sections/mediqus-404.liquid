@@ -19,14 +19,14 @@
   <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 lg:min-h-[520px]">
     <div class="p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between bg-ink text-parchment">
       <div>
-        <div class="font-mono text-[11px] tracking-[0.16em] text-uv font-bold mb-4">404 // ROUTE UNMAPPED</div>
+        <div class="font-mono text-[11px] tracking-[0.16em] text-brass font-bold mb-4">404 // ROUTE UNMAPPED</div>
         <h1 class="font-condensed font-display mq-h1-404 text-parchment mb-5">PAGE NOT FOUND.</h1>
-        <p class="text-sm text-parchment/75 leading-relaxed max-w-md mb-6">
+        <p class="text-sm text-parchment/85 leading-relaxed max-w-md mb-6">
           The link you requested has moved or expired. Your apothecary bag state remains preserved.
         </p>
       </div>
       <div class="flex flex-col sm:flex-row gap-3 pt-6 border-t border-parchment/20">
-        <button type="button" data-mq-action="add-duo" class="btn-primary px-6 py-4 text-xs text-center">SHOP THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</button>
+        <button type="button" data-mq-action="add-duo" class="bg-parchment text-ink border border-parchment hover:bg-sand font-mono font-bold px-6 py-4 text-xs text-center transition-colors">SHOP THE DAILY DUO — {{ duo_price_paise | money_without_trailing_zeros }}</button>
         <a href="{{ routes.root_url }}" class="border border-parchment/60 text-parchment hover:bg-parchment hover:text-ink font-mono font-bold px-6 py-4 text-xs text-center inline-flex items-center justify-center transition-colors">RETURN HOME</a>
       </div>
     </div>
@@ -38,24 +38,24 @@
       </div>
       <div class="flex-1 flex flex-col divide-y divide-ink bg-purewhite">
         <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="w-full flex-1 px-6 sm:px-10 lg:px-12 py-5 text-left hover:bg-parchment transition-colors group grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3">
-          <span class="font-mono text-xs text-uv font-bold">01</span>
+          <span class="font-mono text-xs text-amberpharma font-bold">01</span>
           <div><div class="font-mono text-xs font-bold tracking-[0.06em] text-ink">DAILY SHIELD</div><div class="text-xs text-graphite mt-0.5">50 ML · {{ mq_sunscreen.price | money_without_trailing_zeros }}</div></div>
-          <span class="text-right font-mono text-xs text-ink group-hover:text-uv">→</span>
+          <span class="text-right font-mono text-xs text-ink group-hover:text-amberpharma">→</span>
         </a>
         <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="w-full flex-1 px-6 sm:px-10 lg:px-12 py-5 text-left hover:bg-parchment transition-colors group grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3">
-          <span class="font-mono text-xs text-uv font-bold">02</span>
+          <span class="font-mono text-xs text-amberpharma font-bold">02</span>
           <div><div class="font-mono text-xs font-bold tracking-[0.06em] text-ink">BALANCING CLEANSER</div><div class="text-xs text-graphite mt-0.5">150 ML · {{ mq_cleanser.price | money_without_trailing_zeros }}</div></div>
-          <span class="text-right font-mono text-xs text-ink group-hover:text-uv">→</span>
+          <span class="text-right font-mono text-xs text-ink group-hover:text-amberpharma">→</span>
         </a>
         <a href="/pages/philosophy" class="w-full flex-1 px-6 sm:px-10 lg:px-12 py-5 text-left hover:bg-parchment transition-colors group grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3">
-          <span class="font-mono text-xs text-uv font-bold">03</span>
+          <span class="font-mono text-xs text-amberpharma font-bold">03</span>
           <div><div class="font-mono text-xs font-bold tracking-[0.06em] text-ink">CLEAN SEVEN™ MANIFESTO</div><div class="text-xs text-graphite mt-0.5">Our formulation standard</div></div>
-          <span class="text-right font-mono text-xs text-ink group-hover:text-uv">→</span>
+          <span class="text-right font-mono text-xs text-ink group-hover:text-amberpharma">→</span>
         </a>
         <a href="{{ routes.account_url }}" class="w-full flex-1 px-6 sm:px-10 lg:px-12 py-5 text-left hover:bg-parchment transition-colors group grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3">
-          <span class="font-mono text-xs text-uv font-bold">04</span>
+          <span class="font-mono text-xs text-amberpharma font-bold">04</span>
           <div><div class="font-mono text-xs font-bold tracking-[0.06em] text-ink">ACCOUNT &amp; ORDERS</div><div class="text-xs text-graphite mt-0.5">Order status &amp; tracking</div></div>
-          <span class="text-right font-mono text-xs text-ink group-hover:text-uv">→</span>
+          <span class="text-right font-mono text-xs text-ink group-hover:text-amberpharma">→</span>
         </a>
       </div>
       {%- unless clean_email == blank or clean_email contains '[' -%}

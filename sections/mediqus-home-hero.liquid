@@ -76,45 +76,53 @@
           </div>
         </div>
 
-        <!-- Center Flush Vessel Photography (Zero Padding Walls) -->
-        <div class="sm:col-span-7 bg-linen relative overflow-hidden min-h-[240px] sm:min-h-[280px]">
+        <!-- Center Flush Vessel Photography + Aesop Texture Crossfade on Hover -->
+        <div class="sm:col-span-7 bg-linen relative overflow-hidden min-h-[240px] sm:min-h-[280px] group/heroImg">
           <img src="{{ 'daily-duo-hero.webp' | asset_url }}"
                srcset="{{ 'daily-duo-hero-720.webp' | asset_url }} 720w, {{ 'daily-duo-hero.webp' | asset_url }} 1440w"
                sizes="(min-width: 1024px) 38vw, 94vw"
                width="1440" height="804"
                alt="MEDIQUS 01 Daily Shield SPF 50+ PA++++ and 02 Balancing Cleanser pH 5.5"
                loading="eager" fetchpriority="high" decoding="sync"
-               class="w-full h-full object-cover">
+               class="w-full h-full object-cover transition-opacity duration-500 ease-out group-hover/heroImg:opacity-0">
+          <img src="{{ 'texture-macro-still-life.webp' | asset_url }}"
+               width="1200" height="896"
+               alt="MEDIQUS Daily System textures: crystalline pH 5.5 gel droplet and satin-matte SPF 50+ emulsion"
+               loading="lazy" decoding="async"
+               class="hidden sm:block absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 ease-out group-hover/heroImg:opacity-100">
+          <span class="hidden sm:inline-block pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 bg-purewhite/90 text-ink border border-ink font-mono text-[9px] tracking-[0.14em] uppercase opacity-0 transition-opacity duration-300 group-hover/heroImg:opacity-100">
+            TEXTURE STUDY · 01 + 02
+          </span>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT 4 COLS: High-Voltage Signal Orange Conversion Block + Dark Solo Step Selectors -->
+    <!-- RIGHT 4 COLS: Mid-Luxury Sandstone UV Index Module + Deep Espresso Solo Selectors -->
     <div class="lg:col-span-4 flex flex-col border-t lg:border-t-0 border-ink">
-      <!-- Signal Orange 50+ UV Module -->
-      <div class="bg-uv text-ink p-5 sm:p-6 flex-1 flex flex-col justify-between border-b border-ink">
+      <!-- Warm Travertine Sandstone 50+ UV Module -->
+      <div class="bg-sand text-ink p-5 sm:p-6 flex-1 flex flex-col justify-between border-b border-ink">
         <div>
-          <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.12em] font-bold pb-2 border-b border-ink/30">
+          <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.12em] font-bold text-amberpharma pb-2 border-b border-ink/25">
             <span>UV DEFENSE INDEX // ISO 24444</span>
             <span>PA++++</span>
           </div>
 
           <div class="flex items-end justify-between mt-3 mb-2">
             <span class="font-condensed font-extrabold text-[104px] sm:text-[120px] xl:text-[134px] leading-[0.76] tracking-[-0.04em] text-ink">50+</span>
-            <span class="font-mono text-xs font-bold tracking-widest pb-1">SPF</span>
+            <span class="font-mono text-xs font-bold tracking-widest pb-1 text-amberpharma">SPF</span>
           </div>
 
           <!-- Broad-Spectrum Absorbance Plot SVG (290nm–400nm) -->
-          <div class="mt-3 mb-4 border border-ink bg-uv/50 p-2">
+          <div class="mt-3 mb-4 border border-ink bg-purewhite/65 p-2">
             <svg viewBox="0 0 280 76" class="w-full h-16 text-ink" role="img" aria-label="Broad-spectrum UV absorbance profile 290 to 400 nanometers">
-              <g stroke="currentColor" stroke-opacity="0.22" stroke-width="1">
+              <g stroke="currentColor" stroke-opacity="0.16" stroke-width="1">
                 <line x1="0" y1="18" x2="280" y2="18"/><line x1="0" y1="36" x2="280" y2="36"/><line x1="0" y1="54" x2="280" y2="54"/>
                 <line x1="56" y1="0" x2="56" y2="62"/><line x1="112" y1="0" x2="112" y2="62"/><line x1="168" y1="0" x2="168" y2="62"/><line x1="224" y1="0" x2="224" y2="62"/>
               </g>
               <path d="M 4 58 C 28 56, 38 14, 62 12 C 82 10, 96 28, 118 16 C 142 4, 162 8, 194 22 C 222 34, 248 50, 276 58"
-                    fill="none" stroke="currentColor" stroke-width="2"/>
+                    fill="none" stroke="#7A4624" stroke-width="2.25"/>
               <text x="4" y="73" font-family="monospace" font-size="8.5" font-weight="700" fill="currentColor">290NM UVB</text>
-              <text x="115" y="73" font-family="monospace" font-size="8.5" font-weight="700" fill="currentColor">340NM UVA</text>
+              <text x="115" y="73" font-family="monospace" font-size="8.5" font-weight="700" fill="#7A4624">340NM UVA</text>
               <text x="234" y="73" font-family="monospace" font-size="8.5" font-weight="700" fill="currentColor">400NM</text>
             </svg>
           </div>
@@ -123,8 +131,8 @@
         <div>
           {%- if s_avail and c_avail -%}
             <div class="flex items-center justify-between font-mono text-[11px] font-bold mb-2">
-              <span class="line-through opacity-75">{{ duo_full_paise | money_without_trailing_zeros }}</span>
-              <span>SAVE ₹{{ settings.duo_discount_inr | default: 199 }} AUTOMATICALLY</span>
+              <span class="line-through text-graphite">{{ duo_full_paise | money_without_trailing_zeros }}</span>
+              <span class="text-amberpharma">SAVE ₹{{ settings.duo_discount_inr | default: 199 }} AUTOMATICALLY</span>
             </div>
           {%- endif -%}
           <button type="button" data-mq-action="add-duo" class="w-full btn-checkout py-4 px-5 text-xs flex items-center justify-between">
@@ -144,12 +152,12 @@
         </div>
       </div>
 
-      <!-- Dark Obsidian Solo Step Selector -->
+      <!-- Dark Espresso Solo Step Selector -->
       <div class="bg-ink text-parchment grid grid-cols-2 divide-x divide-parchment/15">
         <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="p-4 hover:bg-parchment hover:text-ink transition-colors group flex flex-col justify-between">
           <div class="flex items-start justify-between mb-2">
             <span class="font-condensed font-extrabold text-4xl leading-none">01</span>
-            <span class="font-mono text-xs text-uv group-hover:text-ink">↘</span>
+            <span class="font-mono text-xs text-brass group-hover:text-amberpharma">↘</span>
           </div>
           <div class="font-mono text-[10px] tracking-wider uppercase leading-snug">
             <div class="font-bold">DAILY SHIELD</div>
@@ -159,7 +167,7 @@
         <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="p-4 hover:bg-parchment hover:text-ink transition-colors group flex flex-col justify-between">
           <div class="flex items-start justify-between mb-2">
             <span class="font-condensed font-extrabold text-4xl leading-none">02</span>
-            <span class="font-mono text-xs text-uv group-hover:text-ink">↘</span>
+            <span class="font-mono text-xs text-brass group-hover:text-amberpharma">↘</span>
           </div>
           <div class="font-mono text-[10px] tracking-wider uppercase leading-snug">
             <div class="font-bold">CLEANSER</div>

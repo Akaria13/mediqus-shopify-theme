@@ -144,21 +144,21 @@
     const otherAddon = Math.max(0, (otherProd.pricePaise || 99900) - DUO_DISC * 100);
 
     if (hasSun && hasCln) {
-      if (eyebrow) { eyebrow.textContent = '[✓] DAILY DUO IN BAG'; eyebrow.classList.add('text-uv'); }
+      if (eyebrow) { eyebrow.textContent = '[✓] DAILY DUO IN BAG'; eyebrow.classList.add('text-brass'); }
       if (titleEl) titleEl.textContent = 'Both AM Shield & PM Reset are in your bag';
       if (descEl) descEl.textContent = '₹' + DUO_DISC + ' duo discount + free express shipping apply automatically at checkout.';
       btn.textContent = 'OPEN APOTHECARY BAG →';
       btn.setAttribute('data-mq-action', 'open-cart');
       btn.removeAttribute('data-variant-id');
     } else if (hasCur && !hasOther) {
-      if (eyebrow) { eyebrow.textContent = curProd.title.toUpperCase() + ' IN BAG // SAVE ₹' + DUO_DISC; eyebrow.classList.add('text-uv'); }
+      if (eyebrow) { eyebrow.textContent = curProd.title.toUpperCase() + ' IN BAG // SAVE ₹' + DUO_DISC; eyebrow.classList.add('text-brass'); }
       if (titleEl) titleEl.textContent = 'Add ' + otherProd.title + ' to complete your duo';
       if (descEl) descEl.textContent = 'Pay ' + fmtINR(otherAddon) + ' (instead of ' + fmtINR(otherProd.pricePaise) + ') for ' + otherProd.title + ' and unlock ₹' + DUO_DISC + ' savings.';
       btn.textContent = '+ ADD ' + otherProd.title.toUpperCase() + ' — ' + fmtINR(otherAddon);
       btn.setAttribute('data-mq-action', 'add-sku');
       btn.setAttribute('data-variant-id', String(otherProd.variantId));
     } else {
-      if (eyebrow) { eyebrow.textContent = 'COMPLETE SYSTEM // SAVE ₹' + DUO_DISC; eyebrow.classList.add('text-uv'); }
+      if (eyebrow) { eyebrow.textContent = 'COMPLETE SYSTEM // SAVE ₹' + DUO_DISC; eyebrow.classList.add('text-brass'); }
       if (titleEl) titleEl.textContent = 'Pair with ' + otherProd.title;
       if (descEl) descEl.textContent = 'Add ' + otherProd.title + ' for ' + fmtINR(otherAddon) + ' (instead of ' + fmtINR(otherProd.pricePaise) + '). Unlocks The Daily Duo + automatic checkout savings.';
       btn.textContent = '+ COMPLETE THE DAILY DUO — ' + fmtINR(duoPaise) + ' TOTAL';
@@ -191,8 +191,8 @@
       if (!btn) return;
       btn.classList.toggle('bg-ink', count > 0);
       btn.classList.toggle('text-parchment', count > 0);
-      btn.classList.toggle('hover:bg-uv', count > 0);
-      btn.classList.toggle('hover:text-ink', count > 0);
+      btn.classList.toggle('hover:bg-amberpharma', count > 0);
+      btn.classList.toggle('hover:text-purewhite', count > 0);
       btn.classList.toggle('bg-parchment', count === 0);
       btn.classList.toggle('text-ink', count === 0);
       btn.classList.toggle('hover:bg-ink', count === 0);
@@ -200,7 +200,7 @@
     });
     const dot = document.getElementById('nav-bag-dot');
     if (dot) {
-      dot.classList.toggle('bg-uv', count > 0);
+      dot.classList.toggle('bg-brass', count > 0);
       dot.classList.toggle('bg-ink/30', count === 0);
     }
     updatePdpCrossSell();
@@ -264,7 +264,7 @@
         '<div class="flex items-center gap-3 mb-3">' +
         (clnThumb ? '<div class="w-12 h-12 bg-parchment border border-ink shrink-0 overflow-hidden"><img src="' + esc(clnThumb) + '" width="200" height="200" alt="MEDIQUS Balancing Cleanser" class="w-full h-full object-cover"></div>' : '') +
         '<div class="min-w-0">' +
-        '<div class="font-mono text-[10px] bg-uv text-ink font-bold inline-block px-1.5 py-0.5 tracking-wider mb-1">PAIR STEP 02 // SAVE ₹' + DUO_DISC + '</div>' +
+        '<div class="font-mono text-[10px] bg-amberpharma text-purewhite font-bold inline-block px-1.5 py-0.5 tracking-wider mb-1">PAIR STEP 02 // SAVE ₹' + DUO_DISC + '</div>' +
         '<div class="text-sm font-bold truncate">Balancing Cleanser (150 ml)</div>' +
         '<div class="text-xs text-graphite mt-0.5">Completes The Daily Duo (' + fmtINR(duoPricePaise) + ' total)</div>' +
         '</div></div>' +
@@ -278,7 +278,7 @@
         '<div class="flex items-center gap-3 mb-3">' +
         (sunThumb ? '<div class="w-12 h-12 bg-parchment border border-ink shrink-0 overflow-hidden"><img src="' + esc(sunThumb) + '" width="200" height="200" alt="MEDIQUS Daily Shield SPF 50+" class="w-full h-full object-cover"></div>' : '') +
         '<div class="min-w-0">' +
-        '<div class="font-mono text-[10px] bg-uv text-ink font-bold inline-block px-1.5 py-0.5 tracking-wider mb-1">PAIR STEP 01 // SAVE ₹' + DUO_DISC + '</div>' +
+        '<div class="font-mono text-[10px] bg-amberpharma text-purewhite font-bold inline-block px-1.5 py-0.5 tracking-wider mb-1">PAIR STEP 01 // SAVE ₹' + DUO_DISC + '</div>' +
         '<div class="text-sm font-bold truncate">Daily Shield SPF 50+ (50 ml)</div>' +
         '<div class="text-xs text-graphite mt-0.5">Completes The Daily Duo (' + fmtINR(duoPricePaise) + ' total)</div>' +
         '</div></div>' +
@@ -672,12 +672,12 @@
     };
     document.querySelectorAll('[data-tone-btn]').forEach(function (b) {
       const active = b === btn;
-      b.classList.toggle('border-uv', active);
-      b.classList.toggle('bg-[#1C1C1C]', active);
+      b.classList.toggle('border-brass', active);
+      b.classList.toggle('bg-[#24201C]', active);
       b.classList.toggle('border-parchment/30', !active);
       b.classList.toggle('bg-ink', !active);
       var lbl = b.querySelector('.font-bold');
-      if (lbl) lbl.classList.toggle('text-uv', active);
+      if (lbl) lbl.classList.toggle('text-brass', active);
     });
     const out = document.getElementById('skin-tone-verdict');
     if (out && copy[tone]) out.textContent = copy[tone];
@@ -833,6 +833,7 @@
     else if (action === 'slide-to') { window.mqSetSlide(Number(trigger.getAttribute('data-slide-idx')), false); }
     else if (action === 'toggle-acc') { window.mqToggleAccordion(trigger); }
     else if (action === 'set-tone') { window.mqSetSkinTone(trigger.getAttribute('data-tone-btn'), trigger); }
+    else if (action === 'cycle-reel') { window.mqCycleMediaReel(trigger); }
   });
 
   document.addEventListener('submit', function (e) {
@@ -842,9 +843,88 @@
     if (kind === 'pincode') window.mqCheckPincode(e);
   });
 
+  function setReelBeat(stage, beatIdx) {
+    if (!stage) return;
+    stage.setAttribute('data-reel-idx', String(beatIdx));
+    const cap = stage.querySelector('[data-reel-caption]');
+    if (cap) cap.textContent = stage.getAttribute('data-caption-' + beatIdx) || '';
+    const prog = stage.querySelector('[data-reel-progress]');
+    if (prog) prog.style.width = beatIdx === 0 ? '0%' : (beatIdx === 1 ? '50%' : '100%');
+    stage.querySelectorAll('[data-reel-frame]').forEach(function (img) {
+      const match = Number(img.getAttribute('data-reel-frame')) === beatIdx;
+      img.classList.toggle('opacity-100', match);
+      img.classList.toggle('opacity-0', !match);
+      img.classList.toggle('is-current', match);
+    });
+  }
+
+  function startMediaReel(stage) {
+    if (!stage || stage._mqTimer) return;
+    const vid = stage.querySelector('[data-reel-video]');
+    if (vid && vid.querySelector('source')) {
+      vid.classList.remove('opacity-0');
+      vid.classList.add('opacity-100');
+      vid.play().catch(function () {});
+      return;
+    }
+    stage.classList.add('is-playing');
+    setReelBeat(stage, 1);
+    stage._mqTimer = setInterval(function () {
+      const cur = Number(stage.getAttribute('data-reel-idx') || '0');
+      setReelBeat(stage, cur === 1 ? 2 : 1);
+    }, 2300);
+  }
+
+  function stopMediaReel(stage) {
+    if (!stage) return;
+    if (stage._mqTimer) {
+      clearInterval(stage._mqTimer);
+      stage._mqTimer = null;
+    }
+    stage.classList.remove('is-playing');
+    const vid = stage.querySelector('[data-reel-video]');
+    if (vid) {
+      vid.pause();
+      vid.classList.remove('opacity-100');
+      vid.classList.add('opacity-0');
+    }
+    setReelBeat(stage, 0);
+  }
+
+  window.mqCycleMediaReel = function (btn) {
+    const stage = btn && btn.closest('[data-mq-reel]');
+    if (!stage) return;
+    if (stage._mqTimer) {
+      clearInterval(stage._mqTimer);
+      stage._mqTimer = null;
+    }
+    const next = (Number(stage.getAttribute('data-reel-idx') || '0') + 1) % 3;
+    stage._mqManual = next > 0;
+    stage.classList.toggle('is-playing', next > 0);
+    setReelBeat(stage, next);
+  };
+
+  function initMediaReels() {
+    document.querySelectorAll('[data-mq-reel]').forEach(function (stage) {
+      const link = stage.querySelector('a');
+      if (link) {
+        link.addEventListener('pointerenter', function (e) {
+          if (e.pointerType !== 'touch' && window.matchMedia('(hover: hover)').matches) {
+            stage._mqManual = false;
+            startMediaReel(stage);
+          }
+        });
+      }
+      stage.addEventListener('mouseleave', function () {
+        if (!stage._mqManual) stopMediaReel(stage);
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     const gfonts = document.getElementById('mq-gfonts-css');
     if (gfonts && gfonts.media !== 'all') gfonts.media = 'all';
+    initMediaReels();
     const drawer = document.getElementById('cart-drawer');
     if (drawer) drawer.addEventListener('click', handleDrawerClick);
     document.querySelectorAll('[data-mq-touch-gallery]').forEach(function (stage) {

@@ -20,7 +20,7 @@
       <span class="hidden sm:inline text-parchment/85">PROTOCOL // FREE EXPRESS SHIPPING ACROSS INDIA</span>
       <span class="sm:hidden text-parchment/85">FREE EXPRESS SHIPPING</span>
       <span class="text-parchment inline-flex items-center gap-1.5 sm:gap-2">
-        <span class="w-1.5 h-1.5 bg-uv inline-block shrink-0" aria-hidden="true"></span>
+        <span class="w-1.5 h-1.5 bg-brass inline-block shrink-0" aria-hidden="true"></span>
         <span class="hidden sm:inline">DUO SAVINGS: ₹{{ settings.duo_discount_inr | default: 199 }} OFF · ₹{{ mq_duo_formatted }}</span>
         <span class="sm:hidden">DUO: SAVE ₹{{ settings.duo_discount_inr | default: 199 }} (₹{{ mq_duo_formatted }})</span>
       </span>
@@ -31,7 +31,7 @@
   <header class="bg-parchment border-b border-ink">
     <div class="max-w-[1440px] mx-auto h-14 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
       <a href="{{ routes.root_url }}" class="flex items-center gap-3 focus:outline-none group shrink-0">
-        <span class="font-sans text-lg font-extrabold tracking-[0.18em] text-ink group-hover:text-uv transition-colors">MEDIQUS</span>
+        <span class="font-sans text-lg font-extrabold tracking-[0.18em] text-ink group-hover:text-amberpharma transition-colors">MEDIQUS</span>
         <span class="hidden xl:inline-block font-mono text-[10px] tracking-[0.14em] text-graphite border-l border-ink/25 pl-3 whitespace-nowrap">
           CLEAN_07 // LAB
         </span>
@@ -41,12 +41,12 @@
       <nav class="hidden lg:flex items-center h-full font-mono text-[11px] tracking-[0.1em]" aria-label="Primary Navigation">
         <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}"
            class="h-full px-5 border-l border-hairline flex items-center gap-1.5 whitespace-nowrap transition-colors {% if product.handle == 'daily-shield' %}bg-ink text-parchment font-bold{% else %}text-ink hover:bg-linen{% endif %}">
-          <span class="{% if product.handle == 'daily-shield' %}text-uv{% else %}text-uv{% endif %} font-bold">01</span>
+          <span class="{% if product.handle == 'daily-shield' %}text-brass{% else %}text-amberpharma{% endif %} font-bold">01</span>
           <span>DAILY SHIELD</span>
         </a>
         <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}"
            class="h-full px-5 border-l border-hairline flex items-center gap-1.5 whitespace-nowrap transition-colors {% if product.handle == 'balancing-cleanser' %}bg-ink text-parchment font-bold{% else %}text-ink hover:bg-linen{% endif %}">
-          <span class="text-uv font-bold">02</span>
+          <span class="{% if product.handle == 'balancing-cleanser' %}text-brass{% else %}text-amberpharma{% endif %} font-bold">02</span>
           <span>CLEANSER</span>
         </a>
         <a href="/pages/philosophy"
@@ -62,8 +62,8 @@
           {%- endif -%}
         </a>
         <button id="nav-bag-btn" type="button" data-mq-action="open-cart" aria-label="Open bag"
-                class="h-full px-6 border-l border-ink font-mono text-[11px] tracking-[0.1em] font-bold transition-colors inline-flex items-center gap-2 whitespace-nowrap {% if cart.item_count > 0 %}bg-ink text-parchment hover:bg-uv hover:text-ink{% else %}bg-parchment text-ink hover:bg-ink hover:text-parchment{% endif %}">
-          <span id="nav-bag-dot" class="w-1.5 h-1.5 {% if cart.item_count > 0 %}bg-uv{% else %}bg-ink/30{% endif %}" aria-hidden="true"></span>
+                class="h-full px-6 border-l border-ink font-mono text-[11px] tracking-[0.1em] font-bold transition-colors inline-flex items-center gap-2 whitespace-nowrap {% if cart.item_count > 0 %}bg-ink text-parchment hover:bg-amberpharma hover:text-purewhite{% else %}bg-parchment text-ink hover:bg-ink hover:text-parchment{% endif %}">
+          <span id="nav-bag-dot" class="w-1.5 h-1.5 {% if cart.item_count > 0 %}bg-brass{% else %}bg-ink/30{% endif %}" aria-hidden="true"></span>
           <span>BAG</span>
           <span id="nav-bag-count">[{{ cart.item_count }}]</span>
         </button>
@@ -87,11 +87,11 @@
     <div id="mobile-menu" class="hidden lg:hidden border-t border-ink bg-parchment font-mono text-xs tracking-wider">
       <a href="{{ mq_sunscreen.url | default: '/products/daily-shield' }}" class="w-full text-left px-4 py-4 border-b border-hairline hover:bg-linen flex items-center justify-between">
         <span>01 // DAILY SHIELD SPF 50+ (50 ML)</span>
-        <span class="text-uv font-bold">AM</span>
+        <span class="text-amberpharma font-bold">AM</span>
       </a>
       <a href="{{ mq_cleanser.url | default: '/products/balancing-cleanser' }}" class="w-full text-left px-4 py-4 border-b border-hairline hover:bg-linen flex items-center justify-between">
         <span>02 // BALANCING CLEANSER pH 5.5 (150 ML)</span>
-        <span class="text-uv font-bold">PM</span>
+        <span class="text-amberpharma font-bold">PM</span>
       </a>
       <a href="/pages/philosophy" class="block w-full text-left px-4 py-4 border-b border-hairline hover:bg-linen">
         PHILOSOPHY — CLEAN SEVEN™ MANIFESTO
